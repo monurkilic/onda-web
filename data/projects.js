@@ -173,7 +173,7 @@ export const listings = [
       { src: '/listings/golbasi-koparan/temsili.jpg', caption: 'Temsili görsel – yapay zeka ile üretilmiştir, gerçek bir proje çizimi değildir.' },
     ],
     instagramUrl: 'https://www.instagram.com/reel/Ddi3tqDI-3D/',
-    note: 'Bilgiler genel tanıtım amaçlıdır; güncel fiyat, hisse durumu ve tapu detayları için iletişime geçiniz. Temsili görsel, arazinin gelecekteki olası kullanımını canlandırmak amacıyla yapay zeka ile üretilmiştir.',
+    note: 'Bu ilan, S.S. Sur Yaşam Konut Yapı Kooperatifi yönetiminde yer alan M. Onur Kılıç tarafından yayınlanmaktadır. Bilgiler genel tanıtım amaçlıdır; güncel fiyat, hisse durumu ve tapu detayları için iletişime geçiniz. Temsili görsel, arazinin gelecekteki olası kullanımını canlandırmak amacıyla yapay zeka ile üretilmiştir.',
   },
 ];
 

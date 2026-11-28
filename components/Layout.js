@@ -125,6 +125,7 @@ export default function Layout({ children }) {
       {/* HEADER SECTION */}
       <nav style={{padding: '20px 30px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(189,30,36,0.1)', background: '#111111', position: 'sticky', top: 0, zIndex: 1000}}>
         <a href="/" style={{display: 'flex', alignItems: 'center', gap: '15px', textDecoration: 'none'}}>
+          <img src="/KellerWilliams_Prim_Logo_RGB-rev.png" style={{height: '32px', objectFit: 'contain'}} alt="Keller Williams" />
           <span style={{color: '#ffffff', fontWeight: '900', letterSpacing: '2px', fontSize: '1.05rem', textTransform: 'uppercase'}}>M. ONUR KILIÇ</span>
         </a>
         
@@ -170,8 +171,8 @@ export default function Layout({ children }) {
         </div>
 
         <p style={{fontSize: '0.72rem', opacity: 0.6, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.8', margin: '0 0 10px 0'}}>
-          M. Onur Kılıç · MYK Seviye 5 Sorumlu Emlak Danışmanı belgesi · Belge No: {MYK_BELGE_NO}<br />
-          Görüşme yeri: Keller Williams Borsa ofisi, Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara
+          M. Onur Kılıç · Keller Williams Borsa · MYK Seviye 5 Sorumlu Emlak Danışmanı belgesi · Belge No: {MYK_BELGE_NO}<br />
+          Ofisler: Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara · Oran, One Tower, Kudüs Cad., Çankaya/Ankara
           {KW_YETKI_BELGE_NO && <><br />İlanlar Keller Williams Borsa yetkisiyle yayınlanır · Yetki Belgesi No: {KW_YETKI_BELGE_NO}</>}
         </p>
         <p style={{fontSize: '0.72rem', opacity: 0.5, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.7'}}>

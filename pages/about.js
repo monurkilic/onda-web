@@ -5,7 +5,7 @@ export default function About() {
     <>
       <Head>
         <title>Hakkımda | M. Onur Kılıç</title>
-        <meta name="description" content="M. Onur Kılıç: MYK Seviye 5 belgeli; arsa, konut ve yatırım projelerinde şeffaf, hesaba dayalı danışmanlık." />
+        <meta name="description" content="M. Onur Kılıç, Keller Williams Borsa ekibinden, MYK Seviye 5 belgeli; arsa, konut ve yatırım projelerinde şeffaf, hesaba dayalı danışmanlık." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -138,12 +138,12 @@ export default function About() {
       <main className="about-page">
         <header className="about-header">
           <h1 className="about-title">M. Onur Kılıç</h1>
-          <p className="about-subtitle">Gayrimenkul ve Yatırım · MYK Seviye 5 belgeli</p>
+          <p className="about-subtitle">Keller Williams Borsa · MYK Seviye 5 belgeli</p>
         </header>
 
         <section>
           <p className="story-text">
-            Mayıs 2026’dan bu yana Ankara Beytepe’de, <span className="highlight">Keller Williams Borsa</span>’nın projelerini pazarlıyorum.
+            Mayıs 2026’dan bu yana <span className="highlight">Keller Williams Borsa</span> ekibindeyim; Beytepe ve Oran (One Tower) ofislerinden çalışıyorum.
             Arsa, konut ve yatırım projelerinde hem mülkünü satmak isteyenlere hem de doğru yatırımı arayanlara yol gösteriyorum.
             MYK Seviye 5 Sorumlu Emlak Danışmanı belgesine sahibim.
           </p>
@@ -177,7 +177,7 @@ export default function About() {
           </div>
           <div className="vision-item">
             <h3>PAZARLAMA</h3>
-            <p>Profesyonel görsel, video ve sosyal medya ile mülkünüzü doğru alıcıya ulaştırırım.</p>
+            <p>Profesyonel görsel, video ve sosyal medya ile mülkünüzü Keller Williams ağı üzerinden doğru alıcıya ulaştırırım.</p>
           </div>
           <div className="vision-item">
             <h3>TEK MUHATAP</h3>
@@ -187,7 +187,7 @@ export default function About() {
 
         <footer className="footer-sig">
           <span className="sig-name">M. Onur Kılıç</span>
-          <span className="sig-title">Gayrimenkul ve Yatırım</span>
+          <span className="sig-title">Keller Williams Borsa</span>
         </footer>
 
         <div style={{ marginTop: '80px', textAlign: 'center' }}>

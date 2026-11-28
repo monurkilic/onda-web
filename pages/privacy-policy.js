@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
             ve bu site üzerinden kurulan iletişim kanalları aracılığıyla paylaşılan kişisel verilerin nasıl işlendiğini açıklar.
           </p>
           <p>
-            <strong>Veri sorumlusu:</strong> M. Onur Kılıç<br />
+            <strong>Veri sorumlusu:</strong> M. Onur Kılıç (Keller Williams Borsa ekibi)<br />
             <strong>Adres:</strong> Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara<br />
             <strong>E-posta:</strong> <a href="mailto:hello@monurkilic.com">hello@monurkilic.com</a> · <strong>Telefon:</strong> 0541 640 69 09
           </p>

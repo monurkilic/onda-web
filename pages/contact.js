@@ -5,7 +5,7 @@ export default function Contact() {
     <>
       <Head>
         <title>İletişim | M. Onur Kılıç</title>
-        <meta name="description" content="M. Onur Kılıç ile iletişime geçin: Beytepe / Ankara. WhatsApp, telefon ve e-posta." />
+        <meta name="description" content="M. Onur Kılıç ile iletişime geçin: Keller Williams Borsa Beytepe ve Oran (One Tower) ofisleri. WhatsApp, telefon ve e-posta." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -47,18 +47,19 @@ export default function Contact() {
             </p>
             
             <div className="info-item">
-              <h3>DANIŞMAN</h3>
+              <h3>İLETİŞİM KİŞİSİ</h3>
               <p>M. Onur Kılıç</p>
             </div>
 
             <div className="info-item">
-              <h3>GÖRÜŞME YERİ</h3>
-              <p>Keller Williams Borsa ofisi (Beytepe)</p>
+              <h3>OFİS</h3>
+              <p>Keller Williams Borsa</p>
             </div>
 
             <div className="info-item">
-              <h3>ADRES</h3>
-              <p style={{ fontWeight: '500', opacity: 0.9 }}>Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara</p>
+              <h3>ADRESLER</h3>
+              <p style={{ fontWeight: '500', opacity: 0.9 }}><strong>Beytepe:</strong> Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara</p>
+              <p style={{ fontWeight: '500', opacity: 0.9, marginTop: '8px' }}><strong>Oran:</strong> One Tower, Kudüs Cad., Oran, Çankaya/Ankara</p>
             </div>
 
             <div className="info-item">
