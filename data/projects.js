@@ -43,16 +43,17 @@ const projects = [
     type: 'Sterlin Bazlı Kira Geliri',
     location: 'İngiltere / Hartlepool',
     price: '£119.000',
-    summary: '£119.000 tüm masraflar dahil · Yıllık £11.400 kira · 7 yıllık kurumsal kira sözleşmesi · Freehold tapu',
+    summary: '£119.000 tüm masraflar dahil · Yıllık £11.400 kira · Belediyeyle 7 yıllık kira sözleşmesi · Freehold tapu',
     description: [
       'Kuzey İngiltere’de, Hartlepool’da social housing (sosyal konut) modeline uygun hale getirilmiş, aile kiracı profiline yönelik terraced house tipi konutlar. Mülkler yenilenip kurumsal kiralamaya hazır şekilde teslim edilir.',
-      'Kira, şahıslarla değil kurumsal bir kiracıyla yapılan 7 yıllık sözleşmeye (lease) bağlıdır ve İngiltere’nin enflasyon endeksi CPI’a göre artar. Kira geliri sterlin bazlıdır; mülk yönetimi profesyonel olarak yürütülür.',
+      'Kiracı doğrudan İngiliz belediyesidir: kira, şahıslarla değil belediyeyle yapılan 7 yıllık sözleşmeye (lease) bağlıdır ve İngiltere’nin enflasyon endeksi CPI’a göre artar. Kira geliri sterlin bazlıdır; mülk yönetimi profesyonel olarak yürütülür.',
       'Tapu freehold’dur: konutla birlikte oturduğu arsanın da tam mülkiyeti yatırımcıya geçer. 3 odalı ve 2 odalı iki mülk tipi bulunur, ikisinin de fiyatı ve kirası aynıdır.',
     ],
     facts: [
       { label: 'Satış Fiyatı', value: '£119.000 (masraflar dahil)' },
       { label: 'Yıllık Kira', value: '£11.400' },
       { label: 'Brüt Kira Getirisi', value: '≈ %9,6' },
+      { label: 'Kiracı', value: 'İngiliz belediyesi' },
       { label: 'Kira Sözleşmesi', value: '7 yıl, CPI artışlı' },
       { label: 'Tapu', value: 'Freehold (konut + arsa)' },
       { label: 'Mülk Tipi', value: '3 veya 2 odalı terraced house' },
@@ -62,6 +63,7 @@ const projects = [
     gallery: [
       { src: '/projects/ingiltere-hartlepool/konut.jpg', caption: 'Hartlepool’daki konutlardan biri' },
     ],
+    instagramUrl: 'https://www.instagram.com/reel/DZcbrgEIs2u/',
     note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Belirtilen getiri brüttür; İngiltere’deki vergiler, sigorta ve yönetim giderleri ile döviz kuru riski ayrıca değerlendirilmelidir. Bilgiler genel tanıtım amaçlıdır ve yatırım tavsiyesi değildir.',
   },
 ];
@@ -96,6 +98,7 @@ export const listings = [
       { src: '/listings/golbasi-koparan/konum.jpg', caption: 'Proje alanı ve çevresi' },
       { src: '/listings/golbasi-koparan/temsili.jpg', caption: 'Temsili görsel – yapay zeka ile üretilmiştir, gerçek bir proje çizimi değildir.' },
     ],
+    instagramUrl: 'https://www.instagram.com/reel/Ddi3tqDI-3D/',
     note: 'Bilgiler genel tanıtım amaçlıdır; güncel fiyat, hisse durumu ve tapu detayları için iletişime geçiniz. Temsili görsel, arazinin gelecekteki olası kullanımını canlandırmak amacıyla yapay zeka ile üretilmiştir.',
   },
 ];
