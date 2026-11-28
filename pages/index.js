@@ -163,6 +163,7 @@ export default function Home({ posts, igPosts, properties }) {
         }
         
         .window-info { padding: 20px; text-align: left; }
+        .ig-play { position: absolute; top: 12px; right: 12px; z-index: 2; background: rgba(0,0,0,0.55); color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
         .project-badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: #bd1e24; color: #fff; font-size: 0.65rem; font-weight: 800; letter-spacing: 1px; padding: 5px 10px; border-radius: 2px; }
         .window-card-title { color: #fff; font-size: 0.95rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; transition: color 0.3s ease; line-height: 1.4; }
         .window-card:hover .window-card-title { color: #bd1e24; }
@@ -290,11 +291,8 @@ export default function Home({ posts, igPosts, properties }) {
             {igPosts.slice(0, 3).map((post) => (
               <a key={post.id} href={post.permalink} target="_blank" rel="noreferrer" className="window-card">
                 <div className="window-media" style={{aspectRatio: '1/1', height: '300px'}}>
-                  {post.media_type === "VIDEO" ? (
-                    <video src={post.media_url} autoPlay muted loop playsInline />
-                  ) : (
-                    <img src={post.media_url} alt="M. Onur Kılıç" />
-                  )}
+                  <img src={post.image} alt={post.caption ? post.caption.slice(0, 80) : 'M. Onur Kılıç Instagram paylaşımı'} loading="lazy" />
+                  {post.isVideo && <span className="ig-play" aria-hidden="true">▶</span>}
                 </div>
                 <div className="window-info">
                   <p style={{ color: '#ccc', fontSize: '0.75rem', lineHeight: '1.5', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', margin: 0, fontWeight: '500' }}>
@@ -340,10 +338,24 @@ export async function getStaticProps() {
   try {
     const igId = process.env.NEXT_PUBLIC_IG_ID;
     const token = process.env.IG_ACCESS_TOKEN;
-    const response = await fetch(`https://graph.facebook.com/v20.0/${igId}/media?fields=id,media_url,permalink,media_type,caption&limit=3&access_token=${token}`);
-    const igData = await response.json();
-    igPosts = igData.data || [];
-  } catch (err) { console.error(err); }
+    if (igId && token) {
+      const response = await fetch(`https://graph.facebook.com/v21.0/${igId}/media?fields=id,media_url,thumbnail_url,permalink,media_type,caption&limit=3&access_token=${token}`);
+      const igData = await response.json();
+      if (igData.error) {
+        console.error('[instagram] API hatası:', igData.error.code, igData.error.type, igData.error.message);
+      }
+      igPosts = (igData.data || []).map((p) => ({
+        id: p.id,
+        permalink: p.permalink,
+        caption: p.caption || null,
+        // Video/reel için hafif kapak görseli kullanılır
+        image: p.media_type === 'VIDEO' ? (p.thumbnail_url || null) : (p.media_url || null),
+        isVideo: p.media_type === 'VIDEO',
+      })).filter((p) => p.image);
+    } else {
+      console.error('[instagram] NEXT_PUBLIC_IG_ID veya IG_ACCESS_TOKEN tanımlı değil');
+    }
+  } catch (err) { console.error('[instagram] istek başarısız:', err); }
 
   return { props: { posts, igPosts, properties }, revalidate: 60 };
 }
