@@ -66,6 +66,45 @@ const projects = [
     instagramUrl: 'https://www.instagram.com/reel/DZcbrgEIs2u/',
     note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Belirtilen getiri brüttür; İngiltere’deki vergiler, sigorta ve yönetim giderleri ile döviz kuru riski ayrıca değerlendirilmelidir. Bilgiler genel tanıtım amaçlıdır ve yatırım tavsiyesi değildir.',
   },
+  {
+    slug: 'infinity-candarli',
+    title: 'Infinity Çandarlı',
+    type: '1+1 ve 2+1 Rezidans',
+    location: 'İzmir / Dikili / Çandarlı',
+    summary: 'Ege’de 9 blok, 153 daireli site · 1+1 ve 2+1 seçenekler · Nisan–Temmuz 2027 teslim · Esnek ödeme planı',
+    description: [
+      'Infinity Çandarlı, İzmir Dikili’ye bağlı Çandarlı Mahallesi’nde, 6.189,99 m² arsa üzerinde 9 blok ve 153 daireden oluşan bir site projesidir. Bloklar 4 katlıdır; 1+1 ve 2+1 daire seçenekleri bulunur.',
+      'Sitede açık havuz ve havuz başı bar, zeytin ağaçlı peyzaj, her blokta elektrikli araç şarj istasyonu, 7/24 güvenlik ve concierge hizmeti planlanmıştır. Site sakinleri için özel sahil kullanımı ve sahile servis (shuttle) sunulur.',
+      'Projenin tapusu ve yapı ruhsatı hazırdır; teslim Nisan–Temmuz 2027 olarak planlanmıştır. Lansmana özel esnek ödeme planları mevcuttur.',
+    ],
+    facts: [
+      { label: 'Daire Tipleri', value: '1+1 ve 2+1' },
+      { label: 'Site', value: '9 blok · 153 daire · 4 kat' },
+      { label: 'Arsa Alanı', value: '6.189,99 m²' },
+      { label: 'Ada / Parsel', value: '318 / 1' },
+      { label: 'Tapu ve Ruhsat', value: 'Hazır' },
+      { label: 'Teslim', value: 'Nisan – Temmuz 2027' },
+      { label: 'Ödeme', value: 'Esnek ödeme planı' },
+      { label: 'Fiyat', value: 'Güncel stok ve fiyat için iletişime geçin' },
+    ],
+    distances: [
+      { label: 'Çandarlı Merkez', value: '10 km' },
+      { label: 'Dikili Merkez', value: '23 km' },
+      { label: 'Ayvalık', value: '63 km' },
+      { label: 'İzmir', value: '98 km' },
+      { label: 'Edremit Havalimanı', value: '98 km' },
+      { label: 'Adnan Menderes Havalimanı', value: '130 km' },
+    ],
+    cover: '/projects/infinity-candarli/kus-bakisi.jpg',
+    gallery: [
+      { src: '/projects/infinity-candarli/kus-bakisi.jpg', caption: 'Mimari görselleştirme' },
+      { src: '/projects/infinity-candarli/havuz.jpg', caption: 'Havuz alanı – mimari görselleştirme' },
+      { src: '/projects/infinity-candarli/bolge.jpg', caption: 'Çandarlı bölgesi' },
+      { src: '/projects/infinity-candarli/bloklar.jpg', caption: 'Bloklar – mimari görselleştirme' },
+    ],
+    instagramUrl: 'https://www.instagram.com/reel/DYrdxrKI9E8/',
+    note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Proje görselleri mimari görselleştirmedir; nihai uygulama farklılık gösterebilir. Güncel stok, kat planları ve ödeme koşulları için iletişime geçiniz.',
+  },
 ];
 
 export const listings = [

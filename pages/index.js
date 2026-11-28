@@ -255,7 +255,7 @@ export default function Home({ posts, igPosts, properties }) {
                 </div>
               </a>
             ))}
-            {projects.slice(0, 3).map((project) => (
+            {projects.slice(0, 5).map((project) => (
               <a key={project.slug} href={`/projects/${project.slug}`} className="window-card">
                 <div className="window-media" style={{ height: '220px' }}>
                   <span className="project-badge">KW BORSA PROJESİ</span>
