@@ -4,8 +4,8 @@ export default function Contact() {
   return (
     <>
       <Head>
-        <title>İletişim | M. Onur Kılıç - Keller Williams</title>
-        <meta name="description" content="M. Onur Kılıç ile iletişime geçin: Keller Williams Borsa, Beytepe / Ankara. WhatsApp, telefon ve e-posta." />
+        <title>İletişim | M. Onur Kılıç</title>
+        <meta name="description" content="M. Onur Kılıç ile iletişime geçin: Beytepe / Ankara. WhatsApp, telefon ve e-posta." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -52,8 +52,8 @@ export default function Contact() {
             </div>
 
             <div className="info-item">
-              <h3>OFİS</h3>
-              <p>Keller Williams Borsa</p>
+              <h3>GÖRÜŞME YERİ</h3>
+              <p>Keller Williams Borsa ofisi (Beytepe)</p>
             </div>
 
             <div className="info-item">

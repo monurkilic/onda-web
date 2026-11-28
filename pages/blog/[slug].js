@@ -19,7 +19,7 @@ export default function PostDetail({ post }) {
   return (
     <>
       <Head>
-        <title>{post.title} | M. Onur Kılıç - Keller Williams</title>
+        <title>{post.title} | M. Onur Kılıç</title>
         <meta name="description" content={post.excerpt} />
         {/* Open Graph / Sosyal Medya Paylaşımları İçin */}
         <meta property="og:title" content={post.title} />

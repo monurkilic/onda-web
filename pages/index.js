@@ -19,7 +19,7 @@ const DOORS = [
   { href: '/tools', kicker: 'HESAP', title: 'Getirisini hesaplamak istiyorum', text: 'Tapu harcı, hizmet bedeli ve giderler dahil net kira getirisini ve kredi taksitini hesaplayın.', cta: 'Hesaplayıcıyı aç' },
 ];
 
-const TRUST = ['Keller Williams Borsa', 'Sorumlu Emlak Danışmanı · MYK Seviye 5', 'Beytepe Ofisi · Ankara', 'Yurt içi ve yurt dışı projeler'];
+const TRUST = ['MYK Seviye 5 belgeli (Sorumlu Emlak Danışmanı)', 'Keller Williams Borsa projeleri', 'Beytepe · Ankara', 'Yurt içi ve yurt dışı projeler'];
 
 export default function Home({ posts, igPosts, properties }) {
 
@@ -44,21 +44,19 @@ export default function Home({ posts, igPosts, properties }) {
   return (
     <>
       <Head>
-        <title>M. Onur Kılıç | Keller Williams Gayrimenkul Danışmanı</title>
-        <meta name="description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. Keller Williams Borsa danışmanı M. Onur Kılıç ile arsa, konut ve yurt içi/yurt dışı yatırım projeleri." />
+        <title>M. Onur Kılıç | Gayrimenkul ve Yatırım</title>
+        <meta name="description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. M. Onur Kılıç ile arsa, konut ve Keller Williams Borsa’nın yurt içi/yurt dışı yatırım projeleri." />
         
         {/* WhatsApp, Facebook ve Sosyal Medya Ön İzleme (Open Graph) Ayarları */}
-        <meta property="og:title" content="M. Onur Kılıç | Keller Williams Gayrimenkul Danışmanı" />
-        <meta property="og:description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. Keller Williams Borsa danışmanı M. Onur Kılıç ile arsa, konut ve yurt içi/yurt dışı yatırım projeleri." />
+        <meta property="og:title" content="M. Onur Kılıç | Gayrimenkul ve Yatırım" />
+        <meta property="og:description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. M. Onur Kılıç ile arsa, konut ve Keller Williams Borsa’nın yurt içi/yurt dışı yatırım projeleri." />
         <meta property="og:url" content="https://www.monurkilic.com" />
         <meta property="og:type" content="website" />
         
-        {/* Imgur Doğrudan CDN Linki */}
-        <meta property="og:image" content="https://i.imgur.com/1RQcqPW.jpeg" />
-        <meta property="og:image:secure_url" content="https://i.imgur.com/1RQcqPW.jpeg" />
+        <meta property="og:image" content="https://www.monurkilic.com/paylasim-onur-kilic.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="900" />
+        <meta property="og:image:height" content="630" />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -202,7 +200,7 @@ export default function Home({ posts, igPosts, properties }) {
       <section className="hero-container" style={{ backgroundImage: 'url(/hero1.jpg)' }}>
         <div className="hero-overlay" />
         <div className="hero-content">
-          <p className="hero-eyebrow">M. Onur Kılıç · Keller Williams Borsa</p>
+          <p className="hero-eyebrow">M. Onur Kılıç · Gayrimenkul ve Yatırım</p>
           <h1 className="hero-t">Mülkünü doğru fiyata sat,<br />doğru yatırımı bul.</h1>
           <p className="hero-sub">Arsa, konut ve yurt içi / yurt dışı yatırım projelerinde şeffaf ve hesaba dayalı danışmanlık.</p>
           <div className="hero-actions">
@@ -284,7 +282,7 @@ export default function Home({ posts, igPosts, properties }) {
         <div className="profile-content">
           <h2>Merhaba, ben Onur</h2>
           <p>
-            Keller Williams Borsa’da Sorumlu Emlak Danışmanıyım (MYK Seviye 5). Pazarlama ve insan kaynakları geçmişimi gayrimenkule taşıdım:
+            MYK Seviye 5 Sorumlu Emlak Danışmanı belgesine sahibim ve Keller Williams Borsa’nın projelerini pazarlıyorum. Pazarlama ve insan kaynakları geçmişimi gayrimenkule taşıdım:
             mülkünüzü doğru fiyatla ve doğru anlatımla doğru kişiye ulaştırmayı, yatırımda ise kararı tahminle değil hesapla vermeyi önemsiyorum.
           </p>
           <div className="profile-actions">

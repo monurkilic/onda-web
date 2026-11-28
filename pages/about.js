@@ -4,8 +4,8 @@ export default function About() {
   return (
     <>
       <Head>
-        <title>Hakkımda | M. Onur Kılıç - Keller Williams Borsa</title>
-        <meta name="description" content="Keller Williams Borsa'da Sorumlu Emlak Danışmanı (MYK Seviye 5) M. Onur Kılıç: arsa, konut ve yatırım projelerinde şeffaf, hesaba dayalı danışmanlık." />
+        <title>Hakkımda | M. Onur Kılıç</title>
+        <meta name="description" content="M. Onur Kılıç: MYK Seviye 5 belgeli; arsa, konut ve yatırım projelerinde şeffaf, hesaba dayalı danışmanlık." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -138,13 +138,14 @@ export default function About() {
       <main className="about-page">
         <header className="about-header">
           <h1 className="about-title">M. Onur Kılıç</h1>
-          <p className="about-subtitle">Sorumlu Emlak Danışmanı (MYK Seviye 5) · Keller Williams Borsa</p>
+          <p className="about-subtitle">Gayrimenkul ve Yatırım · MYK Seviye 5 belgeli</p>
         </header>
 
         <section>
           <p className="story-text">
-            Mayıs 2026’dan bu yana <span className="highlight">Keller Williams Borsa</span> bünyesinde, Ankara Beytepe ofisinden çalışıyorum.
-            Arsa, konut ve yatırım projelerinde hem mülkünü satmak isteyenlere hem de doğru yatırımı arayanlara danışmanlık veriyorum.
+            Mayıs 2026’dan bu yana Ankara Beytepe’de, <span className="highlight">Keller Williams Borsa</span>’nın projelerini pazarlıyorum.
+            Arsa, konut ve yatırım projelerinde hem mülkünü satmak isteyenlere hem de doğru yatırımı arayanlara yol gösteriyorum.
+            MYK Seviye 5 Sorumlu Emlak Danışmanı belgesine sahibim.
           </p>
 
           <div className="philosophy-card">
@@ -176,7 +177,7 @@ export default function About() {
           </div>
           <div className="vision-item">
             <h3>PAZARLAMA</h3>
-            <p>Profesyonel görsel, video ve sosyal medya ile mülkünüzü Keller Williams ağı üzerinden doğru alıcıya ulaştırırım.</p>
+            <p>Profesyonel görsel, video ve sosyal medya ile mülkünüzü doğru alıcıya ulaştırırım.</p>
           </div>
           <div className="vision-item">
             <h3>TEK MUHATAP</h3>
@@ -186,7 +187,7 @@ export default function About() {
 
         <footer className="footer-sig">
           <span className="sig-name">M. Onur Kılıç</span>
-          <span className="sig-title">Sorumlu Emlak Danışmanı · Keller Williams Borsa</span>
+          <span className="sig-title">Gayrimenkul ve Yatırım</span>
         </footer>
 
         <div style={{ marginTop: '80px', textAlign: 'center' }}>

@@ -10,7 +10,7 @@ export default function BlogIndex({ posts }) {
   return (
     <>
       <Head>
-        <title>Yazılar | M. Onur Kılıç - Keller Williams</title>
+        <title>Yazılar | M. Onur Kılıç</title>
         <meta name="description" content="Gayrimenkul alım-satımı, arsa ve yatırım üzerine yazılar." />
       </Head>
 

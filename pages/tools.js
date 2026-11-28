@@ -138,7 +138,7 @@ export default function Tools() {
   return (
     <>
       <Head>
-        <title>Kira Getirisi Hesaplama | M. Onur Kılıç - Keller Williams</title>
+        <title>Kira Getirisi Hesaplama | M. Onur Kılıç</title>
         <meta name="description" content="Bir evin brüt ve net kira getirisini, tapu harcı, hizmet bedeli, boş kalma süresi ve yıllık giderlerle birlikte hesaplayın. Kredi taksit hesaplayıcısı." />
         <meta property="og:title" content="Kira Getirisi Hesaplama | M. Onur Kılıç" />
         <meta property="og:description" content="Brüt ve net kira getirisi, amortisman süresi ve kredi taksiti hesaplayıcısı." />

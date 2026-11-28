@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
   return (
     <>
       <Head>
-        <title>Gizlilik ve KVKK Aydınlatma Metni | M. Onur Kılıç - Keller Williams</title>
+        <title>Gizlilik ve KVKK Aydınlatma Metni | M. Onur Kılıç</title>
         <meta name="description" content="monurkilic.com üzerinden paylaşılan kişisel verilerin hangi amaçla işlendiği, kimlerle paylaşıldığı ve KVKK kapsamındaki haklarınız." />
         <meta name="robots" content="noindex" />
       </Head>
@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
             ve bu site üzerinden kurulan iletişim kanalları aracılığıyla paylaşılan kişisel verilerin nasıl işlendiğini açıklar.
           </p>
           <p>
-            <strong>Veri sorumlusu:</strong> M. Onur Kılıç, Keller Williams Borsa bünyesinde çalışan emlak danışmanı<br />
+            <strong>Veri sorumlusu:</strong> M. Onur Kılıç<br />
             <strong>Adres:</strong> Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara<br />
             <strong>E-posta:</strong> <a href="mailto:hello@monurkilic.com">hello@monurkilic.com</a> · <strong>Telefon:</strong> 0541 640 69 09
           </p>
@@ -72,7 +72,7 @@ export default function PrivacyPolicy() {
 
         <Section title="4. Verilerin Aktarılması">
           <ul>
-            <li><strong>Keller Williams Borsa:</strong> Danışmanlık hizmeti kapsamında, hizmetin yürütüldüğü yetkili işletme ile gerekli ölçüde paylaşılabilir.</li>
+            <li><strong>Keller Williams Borsa:</strong> Keller Williams Borsa projelerine ilişkin talepleriniz ve alım-satım süreçleri kapsamında, ofis ve ilgili yetkili danışmanla gerekli ölçüde paylaşılabilir.</li>
             <li><strong>Yetkili kamu kurumları:</strong> Tapu işlemleri gibi yasal süreçlerde ve mevzuatın gerektirdiği hallerde.</li>
             <li><strong>Hizmet sağlayıcılar:</strong> Site Vercel Inc. altyapısında barındırılır; yazı tipleri Google tarafından sunulur; WhatsApp iletişimi Meta Platforms altyapısı üzerinden gerçekleşir. Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Bu aktarımlar KVKK’nın 9. maddesinde öngörülen şartlar çerçevesinde gerçekleştirilir. WhatsApp kanalını kullanmak sizin tercihinizdedir; dilerseniz telefon veya e-posta ile de ulaşabilirsiniz.</li>
           </ul>

@@ -18,7 +18,7 @@ export default function Portfolio({ properties }) {
   return (
     <>
       <Head>
-        <title>Portföy ve Projeler | M. Onur Kılıç - Keller Williams</title>
+        <title>Portföy ve Projeler | M. Onur Kılıç</title>
         <meta name="description" content="M. Onur Kılıç'ın güncel ilanları ve Keller Williams Borsa ofisinin pazarladığı arsa ve konut projeleri." />
       </Head>
 

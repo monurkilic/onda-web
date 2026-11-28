@@ -52,7 +52,7 @@ function PropertyDetail({ property }) {
   return (
     <>
       <Head>
-        <title>{property.title} | M. Onur Kılıç - Keller Williams</title>
+        <title>{property.title} | M. Onur Kılıç</title>
         <meta name="description" content={shareDescription} />
         <meta property="og:title" content={`${property.title} | M. Onur Kılıç`} />
         <meta property="og:description" content={shareDescription} />

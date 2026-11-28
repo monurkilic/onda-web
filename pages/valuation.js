@@ -56,7 +56,7 @@ export default function Valuation() {
   return (
     <>
       <Head>
-        <title>Ücretsiz Değerleme | M. Onur Kılıç - Keller Williams</title>
+        <title>Ücretsiz Değerleme | M. Onur Kılıç</title>
         <meta name="description" content="Mülkünüz için ücretsiz değerleme isteyin: bilgileri paylaşın, piyasa verisiyle fiyat önerisi ve satış planı hazırlayayım." />
       </Head>
 

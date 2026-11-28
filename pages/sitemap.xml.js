@@ -10,7 +10,7 @@ const client = createClient({
   useCdn: false
 });
 
-// Eski domaini sildik, yeni KW uyumlu domaini bıraktık
+// Site adresi
 const BASE_URL = 'https://monurkilic.com';
 
 function generateSiteMap(properties, posts) {

@@ -17,7 +17,7 @@ const WHATSAPP_NUMBER = '905416406909';
 
 // Yasal bilgiler (alt bilgide gösterilir)
 const MYK_BELGE_NO = 'YB0384/17UY0333-5/00/1494';
-const KW_YETKI_BELGE_NO = ''; // KW Borsa taşınmaz ticareti yetki belgesi numarası alınınca buraya yazılacak
+const KW_YETKI_BELGE_NO = ''; // İlanlar için yetkili işletmenin taşınmaz ticareti yetki belgesi numarası
 
 // Sayfaya göre hazır WhatsApp mesajı (tıklama anında sayfa başlığından üretilir)
 const buildWhatsappMessage = (pathname) => {
@@ -125,7 +125,6 @@ export default function Layout({ children }) {
       {/* HEADER SECTION */}
       <nav style={{padding: '20px 30px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(189,30,36,0.1)', background: '#111111', position: 'sticky', top: 0, zIndex: 1000}}>
         <a href="/" style={{display: 'flex', alignItems: 'center', gap: '15px', textDecoration: 'none'}}>
-          <img src="/KellerWilliams_Prim_Logo_RGB-rev.png" style={{height: '32px', objectFit: 'contain'}} alt="Keller Williams" />
           <span style={{color: '#ffffff', fontWeight: '900', letterSpacing: '2px', fontSize: '1.05rem', textTransform: 'uppercase'}}>M. ONUR KILIÇ</span>
         </a>
         
@@ -171,9 +170,9 @@ export default function Layout({ children }) {
         </div>
 
         <p style={{fontSize: '0.72rem', opacity: 0.6, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.8', margin: '0 0 10px 0'}}>
-          M. Onur Kılıç · Sorumlu Emlak Danışmanı (MYK Seviye 5) · Belge No: {MYK_BELGE_NO}<br />
-          Keller Williams Borsa · Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara
-          {KW_YETKI_BELGE_NO && <><br />Taşınmaz Ticareti Yetki Belgesi No: {KW_YETKI_BELGE_NO}</>}
+          M. Onur Kılıç · MYK Seviye 5 Sorumlu Emlak Danışmanı belgesi · Belge No: {MYK_BELGE_NO}<br />
+          Görüşme yeri: Keller Williams Borsa ofisi, Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara
+          {KW_YETKI_BELGE_NO && <><br />İlanlar Keller Williams Borsa yetkisiyle yayınlanır · Yetki Belgesi No: {KW_YETKI_BELGE_NO}</>}
         </p>
         <p style={{fontSize: '0.72rem', opacity: 0.5, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.7'}}>
           Her Keller Williams ofisi bağımsız mülkiyet ve işletmedir. <br />
