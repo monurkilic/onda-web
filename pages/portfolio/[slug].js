@@ -3,6 +3,8 @@ import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
 import { PortableText } from '@portabletext/react';
+import ProjectDetail from '../../components/ProjectDetail';
+import { listings } from '../../data/projects';
 
 const client = createClient({
   projectId: 'k8cd67dp',
@@ -21,7 +23,12 @@ const categoryLabels = {
   project: '🏢 Kurumsal & Proje Pazarlama'
 };
 
-export default function PropertyDetail({ property }) {
+export default function PropertyPage({ property, listing }) {
+  if (listing) return <ProjectDetail project={listing} kind="ilan" />;
+  return <PropertyDetail property={property} />;
+}
+
+function PropertyDetail({ property }) {
   const [isOpen, setIsOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
 
@@ -190,9 +197,17 @@ export default function PropertyDetail({ property }) {
 
 export async function getServerSideProps({ params }) {
   const { slug } = params;
+
+  const listing = listings.find((l) => l.slug === slug);
+  if (listing) return { props: { listing } };
+
+  const moved = listings.find((l) => l.legacySanitySlug === slug);
+  if (moved) return { redirect: { destination: `/portfolio/${moved.slug}`, permanent: true } };
+
   // Sorgunun en sonuna 'category' alanı eklendi
   const property = await client.fetch(`*[_type == "property" && slug.current == $slug][0]{
     title, location, price, currency, propertyType, area, rooms, mainImage, gallery, analysis, googleMapsUrl, category
   }`, { slug });
+  if (!property) return { notFound: true };
   return { props: { property } };
 }

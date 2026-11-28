@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react';
 import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
-import projects from '../data/projects';
+import projects, { listings } from '../data/projects';
+
+const hiddenSlugs = listings.map((l) => l.legacySanitySlug).filter(Boolean);
 
 // Sanity kurulumu (useCdn düzeltilmiş hali)
 const client = createClient({ projectId: 'k8cd67dp', dataset: "production", apiVersion: "2023-01-01", useCdn: false });
@@ -225,10 +227,22 @@ export default function Home({ posts, igPosts, properties }) {
       </section>
 
       {/* PORTFÖY VE PROJELER */}
-      {((properties && properties.length > 0) || projects.length > 0) && (
+      {((properties && properties.length > 0) || listings.length > 0 || projects.length > 0) && (
         <section className="window-section reveal-sec" style={{ borderTop: '1px solid rgba(189,30,36,0.1)', paddingTop: '100px' }}>
           <h3 className="kw-style-title" style={{ fontSize: '1.6rem', marginBottom: '40px' }}>PORTFÖY VE PROJELER</h3>
           <div className="window-grid">
+            {listings.map((item) => (
+              <a key={item.slug} href={`/portfolio/${item.slug}`} className="window-card">
+                <div className="window-media" style={{ height: '220px' }}>
+                  <img src={item.cover} alt={item.title} />
+                </div>
+                <div className="window-info">
+                  <h4 className="window-card-title">{item.title}</h4>
+                  <p className="window-card-meta">{item.location}</p>
+                  <p className="window-card-meta" style={{color: '#bd1e24', fontWeight: '800'}}>{item.price}</p>
+                </div>
+              </a>
+            ))}
             {(properties || []).slice(0, 3).map((prop) => (
               <a key={prop._id} href={`/portfolio/${prop.slug.current}`} className="window-card">
                 <div className="window-media" style={{ height: '220px' }}>
@@ -320,7 +334,7 @@ export default function Home({ posts, igPosts, properties }) {
 
 export async function getStaticProps() {
   const posts = await client.fetch(`*[_type == "post"] | order(publishedAt desc)[0...3]`);
-  const properties = await client.fetch(`*[_type == "property"] | order(_createdAt desc)[0...3]`);
+  const properties = await client.fetch(`*[_type == "property" && !(slug.current in $hidden)] | order(_createdAt desc)[0...3]`, { hidden: hiddenSlugs });
   
   let igPosts = [];
   try {

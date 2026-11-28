@@ -1,5 +1,7 @@
 import { createClient } from "next-sanity";
-import projects from "../data/projects";
+import projects, { listings } from "../data/projects";
+
+const hiddenSlugs = listings.map((l) => l.legacySanitySlug).filter(Boolean);
 
 const client = createClient({
   projectId: 'k8cd67dp',
@@ -21,6 +23,7 @@ function generateSiteMap(properties, posts) {
     <url><loc>${BASE_URL}/blog</loc></url>
     <url><loc>${BASE_URL}/tools</loc></url>
     ${projects.map(({ slug }) => `<url><loc>${BASE_URL}/projects/${slug}</loc></url>`).join('')}
+    ${listings.map(({ slug }) => `<url><loc>${BASE_URL}/portfolio/${slug}</loc></url>`).join('')}
     ${properties.map(({ slug }) => `
       <url>
         <loc>${BASE_URL}/portfolio/${slug.current}</loc>
@@ -38,7 +41,7 @@ function generateSiteMap(properties, posts) {
 export async function getServerSideProps({ res }) {
   // Hem mülkleri hem de blog yazılarını aynı anda çekiyoruz
   const [properties, posts] = await Promise.all([
-    client.fetch(`*[_type == "property" && defined(slug.current)]{slug}`),
+    client.fetch(`*[_type == "property" && defined(slug.current) && !(slug.current in $hidden)]{slug}`, { hidden: hiddenSlugs }),
     client.fetch(`*[_type == "post" && defined(slug.current)]{slug}`)
   ]);
 
