@@ -56,8 +56,8 @@ export default function Valuation() {
   return (
     <>
       <Head>
-        <title>Mülk Değerleme | M. Onur Kılıç - Keller Williams</title>
-        <meta name="description" content="Mülkünüzün gerçek piyasa değerini Keller Williams pazar verileri ve rasyonel analizlerle keşfedin." />
+        <title>Ücretsiz Değerleme | M. Onur Kılıç - Keller Williams</title>
+        <meta name="description" content="Mülkünüz için ücretsiz değerleme isteyin: bilgileri paylaşın, piyasa verisiyle fiyat önerisi ve satış planı hazırlayayım." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -173,7 +173,7 @@ export default function Valuation() {
       `}} />
 
       <main className="val-page">
-        <h1 className="page-title">MÜLK DEĞERLEME</h1>
+        <h1 className="page-title">ÜCRETSİZ DEĞERLEME</h1>
         <p className="val-subtitle">Ücretsiz değerleme için mülkünüzün bilgilerini paylaşın, size dönüş yapayım.</p>
 
         <div className="val-card">

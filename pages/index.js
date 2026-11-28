@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
@@ -11,15 +11,17 @@ const client = createClient({ projectId: 'k8cd67dp', dataset: "production", apiV
 const builder = imageUrlBuilder(client);
 const urlFor = (source) => builder.image(source);
 
-const heroImages = ["/hero1.jpg", "/hero2.jpg", "/hero3.jpg"];
+const WA_GENERAL = `https://wa.me/905416406909?text=${encodeURIComponent('Merhaba Onur Bey, web sitenizden ulaşıyorum.')}`;
+
+const DOORS = [
+  { href: '/valuation', kicker: 'SATIŞ', title: 'Mülkümü satmak istiyorum', text: 'Mülkünüzün bilgilerini paylaşın, piyasa verisiyle ücretsiz değerleme ve satış planı hazırlayayım.', cta: 'Ücretsiz değerleme iste' },
+  { href: '/portfolio', kicker: 'YATIRIM', title: 'Yatırım arıyorum', text: 'Ankara’daki ilanlarım ve Keller Williams Borsa’nın yurt içi ve yurt dışı projeleri tek sayfada.', cta: 'Portföyü incele' },
+  { href: '/tools', kicker: 'HESAP', title: 'Getirisini hesaplamak istiyorum', text: 'Tapu harcı, hizmet bedeli ve giderler dahil net kira getirisini ve kredi taksitini hesaplayın.', cta: 'Hesaplayıcıyı aç' },
+];
+
+const TRUST = ['Keller Williams Borsa', 'Sorumlu Emlak Danışmanı · MYK Seviye 5', 'Beytepe Ofisi · Ankara', 'Yurt içi ve yurt dışı projeler'];
 
 export default function Home({ posts, igPosts, properties }) {
-  const [currentImg, setCurrentImg] = useState(0);
-  
-  useEffect(() => {
-    const timer = setInterval(() => { setCurrentImg((prev) => (prev + 1) % heroImages.length); }, 5500);
-    return () => clearInterval(timer);
-  }, []);
 
   // Animasyonlu Scroll Reveal (Aşağı kaydırdıkça zarifçe beliren bölümler)
   useEffect(() => {
@@ -43,11 +45,11 @@ export default function Home({ posts, igPosts, properties }) {
     <>
       <Head>
         <title>M. Onur Kılıç | Keller Williams Gayrimenkul Danışmanı</title>
-        <meta name="description" content="Ege Bölgesi ve Ankara merkezli nitelikli arsa, arazi ve lüks gayrimenkul yatırımında Keller Williams güvencesi ve rasyonel analiz." />
+        <meta name="description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. Keller Williams Borsa danışmanı M. Onur Kılıç ile arsa, konut ve yurt içi/yurt dışı yatırım projeleri." />
         
         {/* WhatsApp, Facebook ve Sosyal Medya Ön İzleme (Open Graph) Ayarları */}
         <meta property="og:title" content="M. Onur Kılıç | Keller Williams Gayrimenkul Danışmanı" />
-        <meta property="og:description" content="Ege Bölgesi ve Ankara merkezli nitelikli arsa, arazi ve lüks gayrimenkul yatırımında Keller Williams güvencesi ve rasyonel analiz." />
+        <meta property="og:description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. Keller Williams Borsa danışmanı M. Onur Kılıç ile arsa, konut ve yurt içi/yurt dışı yatırım projeleri." />
         <meta property="og:url" content="https://www.monurkilic.com" />
         <meta property="og:type" content="website" />
         
@@ -81,42 +83,38 @@ export default function Home({ posts, igPosts, properties }) {
           transform: translateY(0);
         }
 
-        /* Giriş Efektleri (Hero Animations) */
-        @keyframes heroFadeIn {
-          0% { opacity: 0; transform: translateY(30px); letter-spacing: 2px; }
-          100% { opacity: 1; transform: translateY(0); letter-spacing: 6px; }
-        }
-        @keyframes subtitleFadeIn {
-          0% { opacity: 0; transform: translateY(15px); letter-spacing: 6px; }
-          100% { opacity: 1; transform: translateY(0); letter-spacing: 12px; }
-        }
-
         /* Hero */
-        .hero-container { position: relative; height: 85vh; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-        .hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: opacity 2.5s ease-in-out; opacity: 0; }
-        .hero-slide.active { opacity: 1; }
-        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(17, 17, 17, 0.6); z-index: 2; }
-        .hero-content { position: relative; z-index: 3; padding: 0 20px; text-align: center; }
-        
-        .hero-t { 
-          font-size: 3.5rem; 
-          font-weight: 800; 
-          line-height: 1.2; 
-          text-transform: uppercase; 
-          margin: 0;
-          color: #fff;
-          opacity: 0;
-          animation: heroFadeIn 1.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-        }
-        .hero-t span { 
-          color: #bd1e24; 
-          display: block; 
-          font-size: 1.4rem; 
-          margin-top: 20px; 
-          font-weight: 900;
-          opacity: 0;
-          animation: subtitleFadeIn 2s cubic-bezier(0.25, 1, 0.5, 1) 0.4s forwards;
-        }
+        @keyframes fadeUp { 0% { opacity: 0; transform: translateY(24px); } 100% { opacity: 1; transform: translateY(0); } }
+        .hero-container { position: relative; min-height: 78vh; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; background-size: cover; background-position: center; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0.8) 100%); z-index: 2; }
+        .hero-content { position: relative; z-index: 3; padding: 80px 20px; text-align: center; max-width: 900px; animation: fadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) both; }
+        .hero-eyebrow { color: #bd1e24; font-weight: 800; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 22px 0; }
+        .hero-t { font-size: 3.4rem; font-weight: 800; line-height: 1.15; margin: 0 0 22px 0; color: #fff; letter-spacing: -0.5px; }
+        .hero-sub { color: #ddd; font-size: 1.15rem; line-height: 1.7; font-weight: 500; margin: 0 auto 36px auto; max-width: 640px; }
+        .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .hero-btn { padding: 17px 34px; border-radius: 4px; text-decoration: none; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.5px; transition: transform 0.3s, background 0.3s, color 0.3s; }
+        .hero-btn.primary { background: #bd1e24; color: #fff; }
+        .hero-btn.primary:hover { transform: translateY(-2px); }
+        .hero-btn.ghost { border: 1px solid #fff; color: #fff; }
+        .hero-btn.ghost:hover { background: #fff; color: #111; }
+
+        /* Güven şeridi */
+        .trust-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 34px; padding: 22px 20px; background: #161616; border-bottom: 1px solid rgba(189,30,36,0.12); }
+        .trust-strip span { color: #bbb; font-size: 0.85rem; font-weight: 600; position: relative; }
+        .trust-strip span::before { content: '✓'; color: #bd1e24; margin-right: 8px; font-weight: 900; }
+
+        /* 3 kapı */
+        .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 90px auto; padding: 0 20px; }
+        .door { display: flex; flex-direction: column; background: #1a1a1a; border: 1px solid rgba(189,30,36,0.15); border-radius: 4px; padding: 34px 30px; text-decoration: none; transition: border-color 0.4s, transform 0.4s; }
+        .door:hover { border-color: #bd1e24; transform: translateY(-5px); }
+        .door-kicker { color: #bd1e24; font-size: 0.72rem; font-weight: 800; letter-spacing: 3px; margin-bottom: 14px; }
+        .door-title { color: #fff; font-size: 1.35rem; font-weight: 800; margin: 0 0 12px 0; line-height: 1.3; }
+        .door-text { color: #bbb; font-size: 0.95rem; line-height: 1.7; margin: 0 0 24px 0; flex: 1; }
+        .door-cta { color: #bd1e24; font-weight: 800; font-size: 0.9rem; }
+
+        .profile-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .view-all-btn.solid { background: #25D366; border-color: #25D366; color: #fff; }
+        .view-all-btn.solid:hover { background: #1ebe5b; }
 
         /* Kişisel Profil Bölümü */
         .profile-section { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; margin: 120px auto; padding: 0 20px; max-width: 1200px; }
@@ -124,7 +122,7 @@ export default function Home({ posts, igPosts, properties }) {
         .profile-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1); }
         .profile-img-box:hover .profile-img { transform: scale(1.04); }
         .profile-content { text-align: left; }
-        .profile-content h2 { color: #bd1e24; font-size: 2.2rem; font-weight: 800; margin-bottom: 25px; letter-spacing: 2px; text-transform: uppercase; }
+        .profile-content h2 { color: #fff; font-size: 2.2rem; font-weight: 800; margin-bottom: 25px; }
         .profile-content p { color: #ccc; font-size: 1.1rem; line-height: 1.8; font-weight: 500; margin-bottom: 30px; }
 
         /* Ortak Kart Yapıları ve Sinematik Hover */
@@ -184,11 +182,8 @@ export default function Home({ posts, igPosts, properties }) {
         }
         .view-all-btn:hover { background: #bd1e24; color: #fff; transform: scale(1.02); }
 
-        /* Değerleme Kutusu (CTA) */
-        .cta-box { border: 1px solid rgba(189,30,36,0.2); padding: 70px 40px; background: #1a1a1a; width: 100%; max-width: 1200px; margin: 0 auto; text-align: center; border-radius: 4px; }
-        .cta-btn { display: inline-block; padding: 20px 50px; background: #bd1e24; color: #fff; text-decoration: none; font-weight: 900; letter-spacing: 2px; border-radius: 4px; transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
-        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(189,30,36,0.4); }
 
+        @media (max-width: 960px) { .doors { grid-template-columns: 1fr; max-width: 640px; } }
         @media (max-width: 768px) { 
           .profile-section { grid-template-columns: 1fr; gap: 30px; margin: 60px auto; }
           .profile-img-box { height: 350px; }
@@ -196,35 +191,42 @@ export default function Home({ posts, igPosts, properties }) {
           .profile-content h2 { font-size: 1.8rem; }
           .window-card { width: 100%; } 
           .window-info { padding: 20px; }
-          .hero-t { font-size: 2.2rem !important; }
-          .hero-t span { font-size: 1.1rem; letter-spacing: 6px; }
-          .cta-box { padding: 40px 20px; }
+          .hero-t { font-size: 2.1rem; }
+          .hero-sub { font-size: 1rem; }
+          .hero-container { min-height: 70vh; }
+          .doors { grid-template-columns: 1fr; margin: 50px auto; }
         }
       `}} />
 
-      {/* HERO SECTION */}
-      <section className="hero-container">
-        {heroImages.map((img, index) => (
-          <div key={index} className={`hero-slide ${index === currentImg ? 'active' : ''}`} style={{ backgroundImage: `url(${img})` }} />
-        ))}
+      {/* HERO */}
+      <section className="hero-container" style={{ backgroundImage: 'url(/hero1.jpg)' }}>
         <div className="hero-overlay" />
         <div className="hero-content">
-          <h1 className="hero-t">M. ONUR KILIÇ <span>KELLER WILLIAMS GAYRİMENKUL</span></h1>
+          <p className="hero-eyebrow">M. Onur Kılıç · Keller Williams Borsa</p>
+          <h1 className="hero-t">Mülkünü doğru fiyata sat,<br />doğru yatırımı bul.</h1>
+          <p className="hero-sub">Arsa, konut ve yurt içi / yurt dışı yatırım projelerinde şeffaf ve hesaba dayalı danışmanlık.</p>
+          <div className="hero-actions">
+            <a href="/portfolio" className="hero-btn primary">Portföyü incele</a>
+            <a href={WA_GENERAL} target="_blank" rel="noreferrer" className="hero-btn ghost">WhatsApp’tan yaz</a>
+          </div>
         </div>
       </section>
 
-      {/* PROFESYONEL PROFİL BÖLÜMÜ */}
-      <section className="profile-section reveal-sec">
-        <div className="profile-img-box">
-          <img src="/onur-kilic.jpg" className="profile-img" alt="M. Onur Kılıç" onError={(e) => { e.target.src = "/hero1.jpg"; }} />
-        </div>
-        <div className="profile-content">
-          <h2>Rasyonel Yatırım Ortaklığı</h2>
-          <p>
-            Gayrimenkul ve toprak yatırımlarını geleneksel ezberlerden arındırarak; tamamen teknik verilere, rasyonel pazar analizlerine ve bölge projeksiyonlarına dayandırıyorum. Keller Williams güvencesiyle, Ege Bölgesi ve Ankara pazarlarında sermayenizi en doğru mülk ve konumlarda büyütecek nitelikli danışmanlık süreçleri yürütüyorum.
-          </p>
-          <a href="/about" className="view-all-btn" style={{ marginTop: 0 }}>HAKKIMIZDA DAHA FAZLASI</a>
-        </div>
+      {/* GÜVEN ŞERİDİ */}
+      <div className="trust-strip">
+        {TRUST.map((t) => <span key={t}>{t}</span>)}
+      </div>
+
+      {/* 3 KAPI */}
+      <section className="doors reveal-sec">
+        {DOORS.map((d) => (
+          <a key={d.href} href={d.href} className="door">
+            <span className="door-kicker">{d.kicker}</span>
+            <h2 className="door-title">{d.title}</h2>
+            <p className="door-text">{d.text}</p>
+            <span className="door-cta">{d.cta} →</span>
+          </a>
+        ))}
       </section>
 
       {/* PORTFÖY VE PROJELER */}
@@ -274,19 +276,28 @@ export default function Home({ posts, igPosts, properties }) {
         </section>
       )}
 
-      {/* MÜLK DEĞERLEME (CTA) */}
-      <section className="reveal-sec" style={{ padding: '0 20px', margin: '120px 0' }}>
-        <div className="cta-box">
-          <h2 className="kw-style-title" style={{fontSize: '1.4rem', marginBottom: '25px'}}>MÜLKÜNÜZÜN GERÇEK DEĞERİNİ RAPORLAYALIM</h2>
-          <p style={{color: '#ccc', marginBottom: '40px', fontWeight: '500', maxWidth: '600px', margin: '0 auto 40px auto'}}>Ege Bölgesi ve Ankara bölgelerindeki arsa, arazi ve konut yatırımlarınızın gerçek pazar değerini rasyonel tekniklerle analiz edelim.</p>
-          <a href="/valuation" className="cta-btn">ÜCRETSİZ ANALİZ TALEBİ OLUŞTUR</a>
+      {/* BEN KİMİM */}
+      <section className="profile-section reveal-sec">
+        <div className="profile-img-box">
+          <img src="/onur-kilic.jpg" className="profile-img" alt="M. Onur Kılıç" onError={(e) => { e.target.src = "/hero1.jpg"; }} />
+        </div>
+        <div className="profile-content">
+          <h2>Merhaba, ben Onur</h2>
+          <p>
+            Keller Williams Borsa’da Sorumlu Emlak Danışmanıyım (MYK Seviye 5). Pazarlama ve insan kaynakları geçmişimi gayrimenkule taşıdım:
+            mülkünüzü doğru fiyatla ve doğru anlatımla doğru kişiye ulaştırmayı, yatırımda ise kararı tahminle değil hesapla vermeyi önemsiyorum.
+          </p>
+          <div className="profile-actions">
+            <a href="/about" className="view-all-btn" style={{ marginTop: 0 }}>Hakkımda</a>
+            <a href={WA_GENERAL} target="_blank" rel="noreferrer" className="view-all-btn solid" style={{ marginTop: 0 }}>WhatsApp’tan yaz</a>
+          </div>
         </div>
       </section>
 
       {/* INSTAGRAM FEED */}
       {igPosts && igPosts.length > 0 && (
         <section className="window-section reveal-sec" style={{ borderTop: '1px solid rgba(189,30,36,0.1)', paddingTop: '100px' }}>
-          <h3 className="kw-style-title" style={{ fontSize: '1.4rem', marginBottom: '40px' }}>INSTAGRAM'DA BİZ</h3>
+          <h3 className="kw-style-title" style={{ fontSize: '1.4rem', marginBottom: '40px' }}>INSTAGRAM’DA NELER PAYLAŞIYORUM</h3>
           <div className="window-grid">
             {igPosts.slice(0, 3).map((post) => (
               <a key={post.id} href={post.permalink} target="_blank" rel="noreferrer" className="window-card">
@@ -308,7 +319,7 @@ export default function Home({ posts, igPosts, properties }) {
       {/* PERSPEKTİF & GÜNDEM */}
       {posts && posts.length > 0 && (
         <section className="window-section reveal-sec" style={{ borderTop: '1px solid rgba(189,30,36,0.1)', paddingTop: '100px', marginBottom: '120px' }}>
-          <h3 className="kw-style-title" style={{ fontSize: '1.5rem', marginBottom: '40px' }}>GÜNCEL YATIRIM PERSPEKTİFİ</h3>
+          <h3 className="kw-style-title" style={{ fontSize: '1.5rem', marginBottom: '40px' }}>YAZILAR</h3>
           <div className="window-grid">
             {posts.slice(0, 3).map((post) => (
               <a key={post._id} href={`/blog/${post.slug.current}`} className="window-card">

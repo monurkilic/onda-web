@@ -4,8 +4,8 @@ export default function About() {
   return (
     <>
       <Head>
-        <title>M. Onur Kılıç Kimdir? | Keller Williams</title>
-        <meta name="description" content="M. Onur Kılıç'ın hikayesi: Keller Williams güvencesi, İzmir ve Ankara piyasasında rasyonel gayrimenkul ve yatırım vizyonu." />
+        <title>Hakkımda | M. Onur Kılıç - Keller Williams Borsa</title>
+        <meta name="description" content="Keller Williams Borsa'da Sorumlu Emlak Danışmanı (MYK Seviye 5) M. Onur Kılıç: arsa, konut ve yatırım projelerinde şeffaf, hesaba dayalı danışmanlık." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -138,55 +138,59 @@ export default function About() {
       <main className="about-page">
         <header className="about-header">
           <h1 className="about-title">M. Onur Kılıç</h1>
-          <p className="about-subtitle">Rasyonel Analiz • Kurumsal Güven</p>
+          <p className="about-subtitle">Sorumlu Emlak Danışmanı (MYK Seviye 5) · Keller Williams Borsa</p>
         </header>
 
         <section>
           <p className="story-text">
-            Gayrimenkul sektöründeki danışmanlık vizyonum, çok basit ama sarsılmaz bir prensip üzerine inşa edildi: <span className="highlight">KOŞULSUZ GÜVEN.</span> Bugün bu vizyonu, küresel gayrimenkul sektörünün en büyük ağlarından biri olan <span className="highlight">Keller Williams</span> çatısı altında çok daha güçlü bir zemine taşıyorum.
+            Mayıs 2026’dan bu yana <span className="highlight">Keller Williams Borsa</span> bünyesinde, Ankara Beytepe ofisinden çalışıyorum.
+            Arsa, konut ve yatırım projelerinde hem mülkünü satmak isteyenlere hem de doğru yatırımı arayanlara danışmanlık veriyorum.
           </p>
-          
+
           <div className="philosophy-card">
             <p>
-              "Kendi yakın çevreme, aileme ve dostlarıma en doğru, karlı arsa ve gayrimenkul yatırımlarını sunmak amacıyla çıktığım bu yolda; bugün tüm danışanlarıma aynı 'yakın çevre' titizliği ve sadakatiyle yaklaşıyorum."
+              "Kendi yakın çevreme, aileme ve dostlarıma en doğru arsa ve gayrimenkul yatırımlarını sunmak amacıyla çıktığım bu yolda; bugün tüm danışanlarıma aynı 'yakın çevre' titizliğiyle yaklaşıyorum."
             </p>
           </div>
 
           <p className="story-text">
-            Gayrimenkul ve toprak yatırımları, güvenin en temel ihtiyaç olduğu ancak spekülasyonlar yüzünden rasyonel verilere ulaşmanın zorlaştığı bir alan. Benim en büyük motivasyonum; özellikle İzmir ve Ankara bölgelerinde piyasadaki klasik emlakçılık algısını tamamen <span className="highlight">profesyonel, analitik ve veri odaklı</span> bir boyuta taşımaktır.
+            Gayrimenkule <span className="highlight">pazarlama ve insan kaynakları</span> geçmişiyle geldim. Bu yüzden bir mülkü satarken
+            fiyat kadar onu doğru anlatmayı ve doğru kişiye ulaştırmayı da önemsiyorum. Yazılıma olan merakımla kira getirisi
+            hesaplayıcısı gibi araçları da kendim geliştiriyorum; böylece kararlarınızı tahminle değil, hesapla verebiliyorsunuz.
           </p>
 
           <p className="story-text">
-            Keller Williams'ın uluslararası teknolojik altyapısı ve kurumsal gücüyle, yerel piyasaya dair derin saha tecrübemi birleştiriyorum. Temel amacım; ticari, arsa veya konut portföylerinizi en yüksek değerle ve doğru pazarlama stratejileriyle eritebilmek, yeni alımlarınızda ise sizi piyasa dedikodularından uzak, tamamen matematiksel şartlarla <span className="highlight">en doğru yatırıma</span> ulaştırmaktır.
+            Ankara’daki ilanlarımın yanında Keller Williams Borsa’nın Ege’deki, İngiltere’deki ve Karadağ’daki yatırım projelerini de
+            pazarlıyorum. Her birinde fiyatı, ölçüleri, tapu durumunu ve riskleri açıkça paylaşırım.
           </p>
         </section>
 
         <div className="vision-grid">
           <div className="vision-item">
-            <h3>GLOBAL STANDARTLAR</h3>
-            <p>Keller Williams'ın küresel bilgi birikimini yerel pazar dinamikleriyle harmanlayarak süreçlerdeki hata payını rasyonel zeminde sıfıra indiriyorum.</p>
+            <h3>ŞEFFAF BİLGİ</h3>
+            <p>Fiyat, ölçü, tapu ve imar durumunu açıkça yazarım; temsili görselleri ve belirsizlikleri işaretlerim.</p>
           </div>
           <div className="vision-item">
-            <h3>SADAKAT ODAKLI</h3>
-            <p>Benim için her yatırımcı sadece tek bir işlem süreci değil, ömür boyu sürecek bir güven ve sadakat ortaklığı anlamına gelir.</p>
+            <h3>HESAPLA KARAR</h3>
+            <p>Satışta emsal ve piyasa verisiyle fiyat önerisi; alımda tapu harcı, masraflar ve giderler dahil net getiri hesabı.</p>
           </div>
           <div className="vision-item">
-            <h3>RASYONEL ANALİZ</h3>
-            <p>Duygularla veya piyasa tahminleriyle değil, tamamen veri ve matematiksel raporlarla hareket ederek mülkünüzün gerçek pazar değerini kanıtlıyorum.</p>
+            <h3>PAZARLAMA</h3>
+            <p>Profesyonel görsel, video ve sosyal medya ile mülkünüzü Keller Williams ağı üzerinden doğru alıcıya ulaştırırım.</p>
           </div>
           <div className="vision-item">
-            <h3>PORTFÖY GÜCÜ</h3>
-            <p>İzmir ve Ankara merkezli bölgesel odağımı, Keller Williams'ın devasa ulusal ve uluslararası network ağıyla birleştirerek portföyünüzü en elit kitlelere ulaştırıyorum.</p>
+            <h3>TEK MUHATAP</h3>
+            <p>İlk görüşmeden tapuya kadar süreç boyunca muhatabınız benim; WhatsApp’tan doğrudan ulaşabilirsiniz.</p>
           </div>
         </div>
 
         <footer className="footer-sig">
           <span className="sig-name">M. Onur Kılıç</span>
-          <span className="sig-title">Keller Williams Gayrimenkul Danışmanı</span>
+          <span className="sig-title">Sorumlu Emlak Danışmanı · Keller Williams Borsa</span>
         </footer>
 
         <div style={{ marginTop: '80px', textAlign: 'center' }}>
-          <a href="/contact" style={{ 
+          <a href="https://wa.me/905416406909?text=Merhaba%20Onur%20Bey%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noreferrer" style={{ 
             display: 'inline-block', 
             padding: '22px 60px', 
             background: '#bd1e24', 
@@ -198,7 +202,7 @@ export default function About() {
             borderRadius: '4px',
             transition: '0.3s'
           }}>
-            İLETİŞİME GEÇİN
+            WHATSAPP’TAN YAZIN
           </a>
         </div>
       </main>

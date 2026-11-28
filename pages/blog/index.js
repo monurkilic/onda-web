@@ -10,8 +10,8 @@ export default function BlogIndex({ posts }) {
   return (
     <>
       <Head>
-        <title>Perspektif & Gündem | M. Onur Kılıç - Keller Williams</title>
-        <meta name="description" content="Gayrimenkul ve toprak yatırımlarına dair rasyonel, teknik ve piyasa odaklı analizler." />
+        <title>Yazılar | M. Onur Kılıç - Keller Williams</title>
+        <meta name="description" content="Gayrimenkul alım-satımı, arsa ve yatırım üzerine yazılar." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -22,8 +22,8 @@ export default function BlogIndex({ posts }) {
       `}} />
 
       <main style={{ flex: 1 }}>
-        <h1 style={{ textAlign: 'center', color: '#bd1e24', margin: '120px 0 20px 0', letterSpacing: '4px', fontWeight: '800', fontSize: '2.5rem' }}>PERSPEKTİF & GÜNDEM</h1>
-        <p style={{ textAlign: 'center', color: '#f8f8f8', marginBottom: '40px', padding: '0 20px', letterSpacing: '1px', opacity: 0.8, fontWeight: '500' }}>Gayrimenkul ve arsa yatırımlarına dair analitik yaklaşımlar, rasyonel veriler.</p>
+        <h1 style={{ textAlign: 'center', color: '#bd1e24', margin: '120px 0 20px 0', letterSpacing: '4px', fontWeight: '800', fontSize: '2.5rem' }}>YAZILAR</h1>
+        <p style={{ textAlign: 'center', color: '#f8f8f8', marginBottom: '40px', padding: '0 20px', letterSpacing: '1px', opacity: 0.8, fontWeight: '500' }}>Gayrimenkul alım-satımı, arsa ve yatırım üzerine notlarım.</p>
         
         <div className="blog-grid">
           {posts && posts.map((post) => (

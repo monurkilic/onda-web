@@ -49,6 +49,14 @@ const FloatingWhatsapp = ({ pathname }) => (
   </a>
 );
 
+const NAV_LINKS = [
+  { href: '/portfolio', label: 'PORTFÖY' },
+  { href: '/tools', label: 'HESAPLAYICI' },
+  { href: '/blog', label: 'YAZILAR' },
+  { href: '/about', label: 'HAKKIMDA' },
+];
+const CTA_LINK = { href: '/valuation', label: 'ÜCRETSİZ DEĞERLEME' };
+
 export default function Layout({ children }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const router = useRouter();
@@ -108,7 +116,7 @@ export default function Layout({ children }) {
         .wa-float:hover { transform: scale(1.08); background: #1ebe5b; }
         @media (max-width: 768px) { .wa-float { right: 16px; bottom: 16px; width: 54px; height: 54px; } }
         
-        @media (max-width: 1200px) {
+        @media (max-width: 960px) {
           .desktop-nav { display: none !important; }
           .hamburger { display: flex !important; }
         }
@@ -121,15 +129,12 @@ export default function Layout({ children }) {
           <span style={{color: '#ffffff', fontWeight: '900', letterSpacing: '2px', fontSize: '1.05rem', textTransform: 'uppercase'}}>M. ONUR KILIÇ</span>
         </a>
         
-        <div className="desktop-nav" style={{display: 'flex', gap: '25px', fontSize: '0.78rem', alignItems: 'center'}}>
-          <a href="/portfolio" className="nav-item-link" style={{color: getLinkColor('/portfolio'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>PORTFÖY</a>
-          <a href="/blog" className="nav-item-link" style={{color: getLinkColor('/blog'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>YATIRIM PERSPEKTİFİ</a>
-          <a href="/about" className="nav-item-link" style={{color: getLinkColor('/about'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>HAKKIMIZDA</a>
-          <a href="/tools" className="nav-item-link" style={{color: getLinkColor('/tools'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>ANALİZ ARAÇLARI</a>
-          <a href="/contact" className="nav-item-link" style={{color: getLinkColor('/contact'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>İLETİŞİM</a>
-          
-          <a href="/valuation" className="nav-cta-button" style={{color: router.pathname === '/valuation' ? '#ffffff' : '#bd1e24', background: router.pathname === '/valuation' ? '#bd1e24' : 'transparent'}}>
-            MÜLK ANALİZİ
+        <div className="desktop-nav" style={{display: 'flex', gap: '28px', fontSize: '0.8rem', alignItems: 'center'}}>
+          {NAV_LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="nav-item-link" style={{color: getLinkColor(l.href), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>{l.label}</a>
+          ))}
+          <a href={CTA_LINK.href} className="nav-cta-button" style={{color: router.pathname === CTA_LINK.href ? '#ffffff' : '#bd1e24', background: router.pathname === CTA_LINK.href ? '#bd1e24' : 'transparent'}}>
+            {CTA_LINK.label}
           </a>
         </div>
 
@@ -142,13 +147,12 @@ export default function Layout({ children }) {
 
       {/* MOBİL PANEL */}
       <div className={`mobile-overlay ${isMenuOpen ? 'active' : ''}`}>
-        <a href="/portfolio" style={{color: getLinkColor('/portfolio'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>PORTFÖY</a>
-        <a href="/blog" style={{color: getLinkColor('/blog'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>YATIRIM PERSPEKTİFİ</a>
-        <a href="/about" style={{color: getLinkColor('/about'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>HAKKIMIZDA</a>
-        <a href="/tools" style={{color: getLinkColor('/tools'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>ANALİZ ARAÇLARI</a>
+        {NAV_LINKS.map((l) => (
+          <a key={l.href} href={l.href} style={{color: getLinkColor(l.href), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>{l.label}</a>
+        ))}
         <a href="/contact" style={{color: getLinkColor('/contact'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>İLETİŞİM</a>
-        <a href="/valuation" style={{display: 'block', width: '80%', textAlign: 'center', padding: '16px', background: '#bd1e24', color: '#ffffff', textDecoration: 'none', fontWeight: '900', fontSize: '1.1rem', borderRadius: '4px', marginTop: '20px', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>
-          MÜLK ANALİZİ
+        <a href={CTA_LINK.href} style={{display: 'block', width: '80%', textAlign: 'center', padding: '16px', background: '#bd1e24', color: '#ffffff', textDecoration: 'none', fontWeight: '900', fontSize: '1.1rem', borderRadius: '4px', marginTop: '20px', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>
+          {CTA_LINK.label}
         </a>
       </div>
 
@@ -161,14 +165,11 @@ export default function Layout({ children }) {
         
         {/* İsimleri senkronize edilmiş, pürüzsüz animasyonlu şık footer sitemapi */}
         <div style={{display: 'flex', justifyContent: 'center', gap: '25px', fontSize: '0.75rem', flexWrap: 'wrap', marginBottom: '25px'}}>
-          <a href="/portfolio" className="nav-item-link" style={{color: getLinkColor('/portfolio'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>PORTFÖY</a>
-          <a href="/blog" className="nav-item-link" style={{color: getLinkColor('/blog'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>YATIRIM PERSPEKTİFİ</a>
-          <a href="/about" className="nav-item-link" style={{color: getLinkColor('/about'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>HAKKIMIZDA</a>
-          <a href="/tools" className="nav-item-link" style={{color: getLinkColor('/tools'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>ANALİZ ARAÇLARI</a>
-          <a href="/contact" className="nav-item-link" style={{color: getLinkColor('/contact'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>İLETİŞİM</a>
-          <a href="/valuation" className="nav-item-link" style={{color: getLinkColor('/valuation'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>MÜLK ANALİZİ</a>
+          {[...NAV_LINKS, CTA_LINK, { href: '/contact', label: 'İLETİŞİM' }].map((l) => (
+            <a key={l.href} href={l.href} className="nav-item-link" style={{color: getLinkColor(l.href), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>{l.label}</a>
+          ))}
         </div>
-        
+
         <p style={{fontSize: '0.72rem', opacity: 0.6, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.8', margin: '0 0 10px 0'}}>
           M. Onur Kılıç · Sorumlu Emlak Danışmanı (MYK Seviye 5) · Belge No: {MYK_BELGE_NO}<br />
           Keller Williams Borsa · Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara

@@ -5,7 +5,7 @@ export default function Contact() {
     <>
       <Head>
         <title>İletişim | M. Onur Kılıç - Keller Williams</title>
-        <meta name="description" content="M. Onur Kılıç ile iletişime geçin. Ege Bölgesi ve Ankara gayrimenkul yatırım süreçleriniz için profesyonel destek." />
+        <meta name="description" content="M. Onur Kılıç ile iletişime geçin: Keller Williams Borsa, Beytepe / Ankara. WhatsApp, telefon ve e-posta." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -43,7 +43,7 @@ export default function Contact() {
           <div className="contact-info">
             <h2>İLETİŞİM</h2>
             <p style={{ color: '#ccc', lineHeight: '1.7', fontSize: '1.1rem', marginBottom: '40px', maxWidth: '450px', fontWeight: '500' }}>
-              Gayrimenkul yatırım süreçlerinizi rasyonel bir düzleme taşımak için Ege Bölgesi ve Ankara bölgelerinde profesyonel danışmanlık sunuyorum.
+              Mülkünüzü satmak, yatırım yapmak ya da sadece fikir almak için bana WhatsApp’tan, telefonla veya e-postayla ulaşabilirsiniz.
             </p>
             
             <div className="info-item">

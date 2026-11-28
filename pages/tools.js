@@ -197,7 +197,7 @@ export default function Tools() {
       `}} />
 
       <main className="tools-page">
-        <h1 className="page-title">YATIRIM ANALİZ ARAÇLARI</h1>
+        <h1 className="page-title">HESAPLAYICILAR</h1>
         <p className="page-lead">
           Bir evin kira getirisini yalnızca "kira × 12 ÷ fiyat" ile değil; tapu harcı, hizmet bedeli, boş kalma süresi ve yıllık giderlerle birlikte görün.
         </p>
