@@ -116,11 +116,12 @@ const projects = [
     description: [
       'Montenegro Zeta, Karadağ’ın başkenti Podgorica’ya 15 km, Podgorica Havalimanı’na 9 km ve Skadar Gölü’ne 5 km mesafedeki Zeta bölgesinde 135 m²’lik arsa hisseleri sunan bir projedir.',
       'Karadağ, Euro kullanan ve Avrupa Birliği’ne resmi aday ülke olan bir Balkan ülkesidir. Ülke topraklarının yaklaşık %70’i dağlık, ormanlık ve koruma alanı olduğundan yapılaşmaya uygun düz arazi sınırlıdır (yaklaşık %15–20).',
-      'Zeta, başkente ve havalimanına yakınlığıyla bölgenin gelişim aksında yer alır. Proje, Türk lirasıyla erişilebilir bir bütçeyle Avrupa’da uzun vadeli bir toprak yatırımı olarak kurgulanmıştır.',
+      'Arazi şu an imarsızdır; Zeta, başkente ve havalimanına yakınlığıyla imar beklenen bir gelişim bölgesidir. Proje, Türk lirasıyla erişilebilir bir bütçeyle Avrupa’da uzun vadeli bir toprak yatırımı olarak kurgulanmıştır.',
     ],
     facts: [
       { label: 'Fiyat', value: '750.000 TL' },
       { label: 'Hisse Payı', value: '135 m²' },
+      { label: 'İmar Durumu', value: 'İmarsız (imar beklenen bölge)' },
       { label: 'Ülke', value: 'Karadağ (Montenegro)' },
       { label: 'Para Birimi', value: 'Euro (€)' },
       { label: 'AB Durumu', value: 'Resmi aday ülke' },

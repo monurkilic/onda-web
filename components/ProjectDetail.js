@@ -62,6 +62,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
         .pj-ig { display: block; text-align: center; border: 1px solid #bd1e24; color: #bd1e24; padding: 16px; text-decoration: none; font-weight: 800; letter-spacing: 1px; border-radius: 4px; transition: 0.3s; }
         .pj-ig:hover { background: #bd1e24; color: #fff; }
 
+        .pj-alert { margin: 16px 0 0 0; padding: 12px 14px; background: rgba(189,30,36,0.08); border-left: 3px solid #bd1e24; color: #ddd; font-size: 0.8rem; line-height: 1.6; }
         .pj-note { color: #777; font-size: 0.75rem; line-height: 1.7; margin-top: 30px; }
 
         .lb { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; }
@@ -125,6 +126,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
                 <div className="pj-row" key={f.label}><span>{f.label}</span><span>{f.value}</span></div>
               ))}
             </div>
+            <p className="pj-alert">Fiyatlar değişebilir; güncel fiyat ve stok bilgisi için iletişime geçiniz. Görseller ve tanıtım videoları güncel olmayabilir.</p>
             <div className="pj-actions">
               <a href={whatsappUrl} target="_blank" rel="noreferrer" className="pj-wa">{isListing ? 'WHATSAPP İLE BİLGİ AL' : 'FİYAT VE SUNUM İSTE'}</a>
               {project.instagramUrl && (
