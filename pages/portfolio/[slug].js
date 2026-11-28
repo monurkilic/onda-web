@@ -36,10 +36,23 @@ export default function PropertyDetail({ property }) {
   const whatsappMessage = `Merhaba Onur Bey, web sitenizdeki "${property.title} (${property.location})" ilanınızla ilgili detaylı bilgi ve yatırım analizlerini almak istiyorum.`;
   const whatsappUrl = `https://wa.me/905416406909?text=${encodeURIComponent(whatsappMessage)}`;
 
+  // Paylaşım önizlemesi (WhatsApp, Instagram DM, Facebook)
+  const shareDescription = [property.location, property.price && `${property.price} ${property.currency || ''}`.trim(), property.rooms, property.area && `${property.area} m²`]
+    .filter(Boolean)
+    .join(' · ');
+  const shareImage = images[0] ? builder.image(images[0]).width(1200).height(630).fit('crop').url() : null;
+
   return (
     <>
       <Head>
         <title>{property.title} | M. Onur Kılıç - Keller Williams</title>
+        <meta name="description" content={shareDescription} />
+        <meta property="og:title" content={`${property.title} | M. Onur Kılıç`} />
+        <meta property="og:description" content={shareDescription} />
+        <meta property="og:type" content="website" />
+        {shareImage && <meta property="og:image" content={shareImage} />}
+        {shareImage && <meta property="og:image:width" content="1200" />}
+        {shareImage && <meta property="og:image:height" content="630" />}
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -141,16 +154,18 @@ export default function PropertyDetail({ property }) {
           </section>
         )}
 
-        {/* Harita */}
-        <div className="map-wrapper">
-          <iframe 
-            src={property.googleMapsUrl || `http://googleusercontent.com/maps.google.com/3`}
-            className="map-frame" 
-            allowFullScreen="" 
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
+        {/* Harita (yalnızca konum girilmişse) */}
+        {property.googleMapsUrl && (
+          <div className="map-wrapper">
+            <iframe
+              src={property.googleMapsUrl}
+              className="map-frame"
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        )}
 
         <a href={whatsappUrl} target="_blank" rel="noreferrer" className="wa-footer-btn">
           WHATSAPP İLE BİLGİ AL (+90 541 640 69 09)

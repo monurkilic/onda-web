@@ -16,7 +16,7 @@ export default function Portfolio({ properties }) {
     <>
       <Head>
         <title>Güncel Portföyler | M. Onur Kılıç - Keller Williams</title>
-        <meta name="description" content="Ege Bölgesi ve Ankara merkezli nitelikli arsa, arazi og lüks gayrimenkul portföyü." />
+        <meta name="description" content="Ege Bölgesi ve Ankara merkezli nitelikli arsa, arazi ve lüks gayrimenkul portföyü." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `

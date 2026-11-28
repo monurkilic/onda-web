@@ -43,7 +43,7 @@ export default function Tools() {
     <>
       <Head>
         <title>Yatırım Analiz Araçları | M. Onur Kılıç - Keller Williams</title>
-        <meta name="description" content="Mülkünüzün amortisman süresini og kredi maliyetlerini rasyonel verilerle hesaplayın." />
+        <meta name="description" content="Mülkünüzün amortisman süresini ve kredi maliyetlerini rasyonel verilerle hesaplayın." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
