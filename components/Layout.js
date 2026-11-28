@@ -15,6 +15,10 @@ const SocialIcons = ({ size = 20 }) => (
 
 const WHATSAPP_NUMBER = '905416406909';
 
+// Yasal bilgiler (alt bilgide gösterilir)
+const MYK_BELGE_NO = 'YB0384/17UY0333-5/00/1494';
+const KW_YETKI_BELGE_NO = ''; // KW Borsa taşınmaz ticareti yetki belgesi numarası alınınca buraya yazılacak
+
 // Sayfaya göre hazır WhatsApp mesajı (tıklama anında sayfa başlığından üretilir)
 const buildWhatsappMessage = (pathname) => {
   const pageTitle = typeof document !== 'undefined' ? document.title.split('|')[0].trim() : '';
@@ -23,9 +27,6 @@ const buildWhatsappMessage = (pathname) => {
   }
   if (pathname.startsWith('/projects/') && pageTitle) {
     return `Merhaba Onur Bey, web sitenizdeki "${pageTitle}" projesiyle ilgili fiyat ve sunum bilgisi almak istiyorum.`;
-  }
-  if (pathname.startsWith('/regions/') && pageTitle) {
-    return `Merhaba Onur Bey, web sitenizdeki "${pageTitle}" bölge analizini okudum, bu bölgeyle ilgili görüşmek istiyorum.`;
   }
   if (pathname.startsWith('/valuation')) {
     return 'Merhaba Onur Bey, mülkümün değerlemesi için görüşmek istiyorum.';
@@ -122,7 +123,6 @@ export default function Layout({ children }) {
         
         <div className="desktop-nav" style={{display: 'flex', gap: '25px', fontSize: '0.78rem', alignItems: 'center'}}>
           <a href="/portfolio" className="nav-item-link" style={{color: getLinkColor('/portfolio'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>PORTFÖY</a>
-          <a href="/regions" className="nav-item-link" style={{color: getLinkColor('/regions'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>BÖLGE ANALİZLERİ</a>
           <a href="/blog" className="nav-item-link" style={{color: getLinkColor('/blog'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>YATIRIM PERSPEKTİFİ</a>
           <a href="/about" className="nav-item-link" style={{color: getLinkColor('/about'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>HAKKIMIZDA</a>
           <a href="/tools" className="nav-item-link" style={{color: getLinkColor('/tools'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>ANALİZ ARAÇLARI</a>
@@ -143,7 +143,6 @@ export default function Layout({ children }) {
       {/* MOBİL PANEL */}
       <div className={`mobile-overlay ${isMenuOpen ? 'active' : ''}`}>
         <a href="/portfolio" style={{color: getLinkColor('/portfolio'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>PORTFÖY</a>
-        <a href="/regions" style={{color: getLinkColor('/regions'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>BÖLGE ANALİZLERİ</a>
         <a href="/blog" style={{color: getLinkColor('/blog'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>YATIRIM PERSPEKTİFİ</a>
         <a href="/about" style={{color: getLinkColor('/about'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>HAKKIMIZDA</a>
         <a href="/tools" style={{color: getLinkColor('/tools'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>ANALİZ ARAÇLARI</a>
@@ -163,7 +162,6 @@ export default function Layout({ children }) {
         {/* İsimleri senkronize edilmiş, pürüzsüz animasyonlu şık footer sitemapi */}
         <div style={{display: 'flex', justifyContent: 'center', gap: '25px', fontSize: '0.75rem', flexWrap: 'wrap', marginBottom: '25px'}}>
           <a href="/portfolio" className="nav-item-link" style={{color: getLinkColor('/portfolio'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>PORTFÖY</a>
-          <a href="/regions" className="nav-item-link" style={{color: getLinkColor('/regions'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>BÖLGE ANALİZLERİ</a>
           <a href="/blog" className="nav-item-link" style={{color: getLinkColor('/blog'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>YATIRIM PERSPEKTİFİ</a>
           <a href="/about" className="nav-item-link" style={{color: getLinkColor('/about'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>HAKKIMIZDA</a>
           <a href="/tools" className="nav-item-link" style={{color: getLinkColor('/tools'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>ANALİZ ARAÇLARI</a>
@@ -171,9 +169,14 @@ export default function Layout({ children }) {
           <a href="/valuation" className="nav-item-link" style={{color: getLinkColor('/valuation'), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>MÜLK ANALİZİ</a>
         </div>
         
-        <p style={{fontSize: '0.72rem', opacity: 0.5, letterSpacing: '1px', fontWeight: '500', lineHeight: '1.7'}}>
+        <p style={{fontSize: '0.72rem', opacity: 0.6, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.8', margin: '0 0 10px 0'}}>
+          M. Onur Kılıç · Sorumlu Emlak Danışmanı (MYK Seviye 5) · Belge No: {MYK_BELGE_NO}<br />
+          Keller Williams Borsa · Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara
+          {KW_YETKI_BELGE_NO && <><br />Taşınmaz Ticareti Yetki Belgesi No: {KW_YETKI_BELGE_NO}</>}
+        </p>
+        <p style={{fontSize: '0.72rem', opacity: 0.5, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.7'}}>
           Her Keller Williams ofisi bağımsız mülkiyet ve işletmedir. <br />
-          © 2026 M. Onur Kılıç - Gayrimenkul Danışmanı
+          © {new Date().getFullYear()} M. Onur Kılıç · <a href="/privacy-policy" style={{color: 'inherit'}}>Gizlilik ve KVKK Aydınlatma Metni</a>
         </p>
       </footer>
 

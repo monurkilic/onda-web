@@ -131,7 +131,7 @@ const property = {
     },
     {
       name: 'analysis',
-      title: 'Onda Analizi',
+      title: 'Pazar Analizi',
       type: 'array',
       description: 'Bu mülke özel rasyonel analiz raporu içeriği.',
       of: [

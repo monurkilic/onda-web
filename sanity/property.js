@@ -69,7 +69,7 @@ export default {
     },
     {
       name: 'analysis',
-      title: 'Onda Analizi',
+      title: 'Pazar Analizi',
       type: 'text',
     },
   ],

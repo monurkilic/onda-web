@@ -6,40 +6,51 @@ export default function Valuation() {
     name: '',
     phone: '',
     propertyType: 'Daire',
-    purpose: 'Satış',
+    purpose: 'Satış Amaçlı',
     location: '',
     size: '',
     roomCount: '',
     age: '',
     floor: '',
-    heating: 'Doğalgaz',
+    heating: 'Doğalgaz (Kombi)',
     features: '',
-    notes: ''
+    notes: '',
+    kvkk: false
   });
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const message = `*MÜLK ANALİZ TALEBİ*%0A
-*Müşteri:* ${formData.name}%0A
-*Tel:* ${formData.phone}%0A
-*Analiz Amacı:* ${formData.purpose}%0A%0A
-*MÜLK BİLGİLERİ*%0A
-*Tip:* ${formData.propertyType}%0A
-*Konum:* ${formData.location}%0A
-*m2 (Brüt):* ${formData.size}%0A
-*Oda:* ${formData.roomCount}%0A
-*Bina Yaşı:* ${formData.age}%0A
-*Bulunduğu Kat:* ${formData.floor}%0A
-*Isınma:* ${formData.heating}%0A
-*Ek Özellikler:* ${formData.features}%0A
-*Notlar:* ${formData.notes}`;
-
-    // Numara güncel iş telefonu olan 905416406909 olarak ayarlandı
-    window.open(`https://wa.me/905416406909?text=${message}`, '_blank');
+    if (!formData.kvkk) return;
+    const rows = [
+      ['Müşteri', formData.name],
+      ['Tel', formData.phone],
+      ['Analiz Amacı', formData.purpose],
+      null,
+      ['Tip', formData.propertyType],
+      ['Konum', formData.location],
+      ['m² (Brüt)', formData.size],
+      ['Oda', formData.roomCount],
+      ['Bina Yaşı', formData.age],
+      ['Bulunduğu Kat', formData.floor],
+      ['Isınma', formData.heating],
+      ['Ek Özellikler', formData.features],
+      ['Notlar', formData.notes],
+    ];
+    const lines = ['*MÜLK DEĞERLEME TALEBİ*'];
+    rows.forEach((r) => {
+      if (r === null) { lines.push('', '*MÜLK BİLGİLERİ*'); return; }
+      const v = String(r[1] || '').trim();
+      if (v) lines.push(`*${r[0]}:* ${v}`);
+    });
+    // Tüm mesaj güvenle kodlanır; &, #, + gibi karakterler mesajı bölmez
+    const url = `https://wa.me/905416406909?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener');
   };
 
+
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, type, value, checked } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
   return (
@@ -59,7 +70,11 @@ export default function Valuation() {
           -webkit-font-smoothing: antialiased;
         }
 
-        .onda-title {
+        .kvkk-row { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0 25px 0; color: #ccc; font-size: 0.85rem; line-height: 1.6; cursor: pointer; }
+        .kvkk-row input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: #bd1e24; }
+        .kvkk-row a { color: #bd1e24; font-weight: 700; }
+        .form-hint { color: #888; font-size: 0.78rem; text-align: center; margin-top: 14px; }
+        .page-title {
           color: #bd1e24 !important;
           font-size: 3rem;
           font-weight: 800;
@@ -151,15 +166,15 @@ export default function Valuation() {
 
         @media (max-width: 768px) { 
           .val-page { margin: 60px auto; }
-          .onda-title { font-size: 2rem; }
+          .page-title { font-size: 2rem; }
           .val-card { padding: 30px 20px; }
           .grid-row { grid-template-columns: 1fr; gap: 0; }
         }
       `}} />
 
       <main className="val-page">
-        <h1 className="onda-title">MÜLK DEĞERLEME</h1>
-        <p className="val-subtitle">Rasyonel Analiz Raporu İçin Ön Bilgi Formu</p>
+        <h1 className="page-title">MÜLK DEĞERLEME</h1>
+        <p className="val-subtitle">Ücretsiz değerleme için mülkünüzün bilgilerini paylaşın, size dönüş yapayım.</p>
 
         <div className="val-card">
           <form onSubmit={handleSubmit}>
@@ -168,7 +183,7 @@ export default function Valuation() {
             <div className="grid-row">
               <div className="form-group">
                 <label>AD SOYAD</label>
-                <input type="text" name="name" required placeholder="Onur Kılıç" onChange={handleChange} />
+                <input type="text" name="name" required placeholder="Adınız Soyadınız" onChange={handleChange} />
               </div>
               <div className="form-group">
                 <label>TELEFON</label>
@@ -246,10 +261,18 @@ export default function Valuation() {
 
             <div className="form-group">
               <label>EKLEMEK İSTEDİĞİNİZ NOTLAR</label>
-              <textarea name="notes" rows="3" placeholder="Mülkünüzle ilgili rasyonel analize dahil edilmesini istediğiniz ek bilgiler..." onChange={handleChange}></textarea>
+              <textarea name="notes" rows="3" placeholder="Mülkünüzle ilgili eklemek istedikleriniz..." onChange={handleChange}></textarea>
             </div>
 
-            <button type="submit" className="submit-btn">ANALİZ RAPORU TALEBİNİ GÖNDER</button>
+            <label className="kvkk-row">
+              <input type="checkbox" name="kvkk" required checked={formData.kvkk} onChange={handleChange} />
+              <span>
+                Paylaştığım bilgilerin değerleme talebim için işlenmesine ilişkin <a href="/privacy-policy" target="_blank" rel="noreferrer">Gizlilik ve KVKK Aydınlatma Metni</a>’ni okudum. Talebimin WhatsApp üzerinden iletileceğini biliyorum.
+              </span>
+            </label>
+
+            <button type="submit" className="submit-btn">TALEBİ WHATSAPP İLE GÖNDER</button>
+            <p className="form-hint">Butona bastığınızda bilgileriniz WhatsApp’ta hazır mesaj olarak açılır; göndermeden önce kontrol edebilirsiniz.</p>
           </form>
         </div>
       </main>

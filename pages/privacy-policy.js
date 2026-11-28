@@ -1,29 +1,122 @@
 import Head from 'next/head';
 
+const UPDATED = '28 Kasım 2026';
+
+const Section = ({ title, children }) => (
+  <section className="kv-sec">
+    <h2>{title}</h2>
+    {children}
+  </section>
+);
+
 export default function PrivacyPolicy() {
   return (
-    <div style={{ padding: '50px', color: '#fff', backgroundColor: '#0d223f', minHeight: '100vh', fontFamily: 'sans-serif', lineHeight: '1.6' }}>
+    <>
       <Head>
-        <title>Gizlilik Politikası | Onda Yatırım</title>
+        <title>Gizlilik ve KVKK Aydınlatma Metni | M. Onur Kılıç - Keller Williams</title>
+        <meta name="description" content="monurkilic.com üzerinden paylaşılan kişisel verilerin hangi amaçla işlendiği, kimlerle paylaşıldığı ve KVKK kapsamındaki haklarınız." />
+        <meta name="robots" content="noindex" />
       </Head>
-      <div style={{ maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ color: '#d4af37' }}>Gizlilik Politikası</h1>
-        <p>Son Güncelleme: {new Date().toLocaleDateString('tr-TR')}</p>
-        
-        <h2 style={{ color: '#d4af37' }}>1. Veri Toplama</h2>
-        <p>Onda Yatırım ("biz"), web sitemizde Instagram Graph API kullanarak sadece kendi sosyal medya içeriklerimizi sergilemekteyiz. Ziyaretçilerimizden bu süreçte herhangi bir kişisel veri toplamıyoruz.</p>
 
-        <h2 style={{ color: '#d4af37' }}>2. Veri Kullanımı</h2>
-        <p>Toplanan teknik veriler (çerezler vb.), sadece site performansını artırmak ve kullanıcı deneyimini iyileştirmek amacıyla kullanılır. Meta (Facebook/Instagram) üzerinden çekilen veriler sadece görüntüleme amaçlıdır.</p>
+      <style dangerouslySetInnerHTML={{ __html: `
+        .kv { max-width: 820px; margin: 100px auto; padding: 0 20px; color: #ddd; line-height: 1.8; font-size: 0.98rem; }
+        .kv h1 { color: #fff; font-size: 2rem; font-weight: 800; margin: 0 0 8px 0; }
+        .kv .kv-date { color: #888; font-size: 0.85rem; margin: 0 0 40px 0; }
+        .kv-sec { margin-bottom: 34px; }
+        .kv-sec h2 { color: #bd1e24; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px; margin: 0 0 12px 0; }
+        .kv-sec p { margin: 0 0 12px 0; }
+        .kv-sec ul { margin: 0 0 12px 0; padding-left: 20px; }
+        .kv-sec li { margin-bottom: 6px; }
+        .kv a { color: #bd1e24; font-weight: 600; }
+        .kv strong { color: #fff; }
+        @media (max-width: 768px) { .kv { margin: 50px auto; } .kv h1 { font-size: 1.6rem; } }
+      `}} />
 
-        <h2 style={{ color: '#d4af37' }}>3. Üçüncü Taraf Paylaşımı</h2>
-        <p>Verileriniz hiçbir şekilde üçüncü şahıslarla paylaşılmaz veya satılmaz. KVKK (Kişisel Verilerin Korunması Kanunu) kapsamında verilerinizin güvenliği birincil önceliğimizdir.</p>
+      <main className="kv">
+        <h1>Gizlilik ve KVKK Aydınlatma Metni</h1>
+        <p className="kv-date">Son güncelleme: {UPDATED}</p>
 
-        <h2 style={{ color: '#d4af37' }}>4. Veri Silme Talebi</h2>
-        <p>Kullanıcılar, verilerinin silinmesini veya işlenmemesini her zaman talep edebilirler. Bu tür talepleriniz için <strong>info@ondayatirim.com</strong> adresi üzerinden bizimle iletişime geçebilirsiniz.</p>
-        
-        <p style={{ marginTop: '50px', fontSize: '0.9rem', color: '#8e8e8e' }}>Onda Yatırım - Rasyonel Gayrimenkul Çözümleri</p>
-      </div>
-    </div>
+        <Section title="1. Veri Sorumlusu">
+          <p>
+            Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca, <strong>www.monurkilic.com</strong> internet sitesi
+            ve bu site üzerinden kurulan iletişim kanalları aracılığıyla paylaşılan kişisel verilerin nasıl işlendiğini açıklar.
+          </p>
+          <p>
+            <strong>Veri sorumlusu:</strong> M. Onur Kılıç, Keller Williams Borsa bünyesinde çalışan emlak danışmanı<br />
+            <strong>Adres:</strong> Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara<br />
+            <strong>E-posta:</strong> <a href="mailto:hello@monurkilic.com">hello@monurkilic.com</a> · <strong>Telefon:</strong> 0541 640 69 09
+          </p>
+          <p>Her Keller Williams ofisi bağımsız mülkiyet ve işletmedir.</p>
+        </Section>
+
+        <Section title="2. Hangi Verileri İşliyoruz?">
+          <ul>
+            <li><strong>İletişim verileri:</strong> WhatsApp, telefon veya e-posta ile bize ulaştığınızda paylaştığınız ad-soyad, telefon numarası, e-posta adresi ve mesaj içeriği.</li>
+            <li><strong>Mülk bilgileri:</strong> Değerleme formunda paylaştığınız mülk tipi, konum, metrekare, oda sayısı, bina yaşı, kat, ısınma tipi ve eklediğiniz notlar.</li>
+            <li><strong>Teknik veriler:</strong> Siteyi ziyaret ettiğinizde barındırma altyapısının güvenlik ve işletim amacıyla tuttuğu IP adresi, tarayıcı bilgisi ve erişim zamanı gibi sunucu kayıtları.</li>
+          </ul>
+          <p>
+            Değerleme formuna girdiğiniz bilgiler sitemizde saklanmaz; “Gönder” butonuna bastığınızda kendi cihazınızda WhatsApp’ta hazır bir mesaj olarak açılır
+            ve yalnızca siz gönderdiğinizde bize ulaşır.
+          </p>
+        </Section>
+
+        <Section title="3. İşleme Amaçları ve Hukuki Sebepler">
+          <ul>
+            <li>Bilgi, fiyat ve sunum taleplerinize yanıt vermek, değerleme talebinizi değerlendirmek ve sizinle iletişime geçmek (KVKK md. 5/2-c: bir sözleşmenin kurulmasıyla doğrudan ilgili olması).</li>
+            <li>Gayrimenkul danışmanlığı hizmetinin yürütülmesi ve mevzuattan doğan yükümlülüklerin yerine getirilmesi (KVKK md. 5/2-ç: hukuki yükümlülük).</li>
+            <li>Sitenin güvenli ve kesintisiz çalışması (KVKK md. 5/2-f: meşru menfaat).</li>
+          </ul>
+          <p>Verileriniz pazarlama listelerine eklenmez ve üçüncü kişilere satılmaz.</p>
+        </Section>
+
+        <Section title="4. Verilerin Aktarılması">
+          <ul>
+            <li><strong>Keller Williams Borsa:</strong> Danışmanlık hizmeti kapsamında, hizmetin yürütüldüğü yetkili işletme ile gerekli ölçüde paylaşılabilir.</li>
+            <li><strong>Yetkili kamu kurumları:</strong> Tapu işlemleri gibi yasal süreçlerde ve mevzuatın gerektirdiği hallerde.</li>
+            <li><strong>Hizmet sağlayıcılar:</strong> Site Vercel Inc. altyapısında barındırılır; yazı tipleri Google tarafından sunulur; WhatsApp iletişimi Meta Platforms altyapısı üzerinden gerçekleşir. Bu sağlayıcıların sunucuları yurt dışında bulunabilir. Bu aktarımlar KVKK’nın 9. maddesinde öngörülen şartlar çerçevesinde gerçekleştirilir. WhatsApp kanalını kullanmak sizin tercihinizdedir; dilerseniz telefon veya e-posta ile de ulaşabilirsiniz.</li>
+          </ul>
+        </Section>
+
+        <Section title="5. Saklama Süresi">
+          <p>
+            Kişisel verileriniz, talebiniz sonuçlanana ve ilgili hizmet ilişkisi devam ettiği sürece saklanır; mevzuatta öngörülen saklama süreleri
+            saklıdır. Bu süreler sona erdiğinde verileriniz silinir, yok edilir veya anonim hale getirilir.
+          </p>
+        </Section>
+
+        <Section title="6. Çerezler ve Sosyal Medya İçerikleri">
+          <p>
+            Sitemiz şu anda ziyaretçi takibi amacıyla çerez veya reklam/analitik aracı kullanmamaktadır. Ana sayfadaki Instagram bölümünde,
+            Instagram Graph API aracılığıyla yalnızca kendi Instagram paylaşımlarımız gösterilir; bu süreçte ziyaretçilerden kişisel veri toplanmaz.
+            Bu bölüm değişirse metin güncellenir.
+          </p>
+        </Section>
+
+        <Section title="7. KVKK Kapsamındaki Haklarınız">
+          <p>KVKK’nın 11. maddesi uyarınca;</p>
+          <ul>
+            <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme,</li>
+            <li>İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+            <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
+            <li>Eksik veya yanlış işlenmişse düzeltilmesini, şartları oluştuğunda silinmesini veya yok edilmesini isteme ve bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme,</li>
+            <li>Münhasıran otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonucun ortaya çıkmasına itiraz etme,</li>
+            <li>Kanuna aykırı işlenmesi sebebiyle zarara uğramanız halinde zararın giderilmesini talep etme</li>
+          </ul>
+          <p>haklarına sahipsiniz.</p>
+        </Section>
+
+        <Section title="8. Başvuru">
+          <p>
+            Haklarınıza ilişkin taleplerinizi <a href="mailto:hello@monurkilic.com">hello@monurkilic.com</a> adresine e-posta ile veya yukarıdaki
+            adrese yazılı olarak iletebilirsiniz. Başvurunuz en geç 30 gün içinde ücretsiz olarak sonuçlandırılır.
+          </p>
+          <p>
+            <strong>Instagram / Meta verileri için silme talebi:</strong> Sitedeki Instagram bölümüne ilişkin her türlü veri silme talebinizi de aynı
+            e-posta adresine iletebilirsiniz.
+          </p>
+        </Section>
+      </main>
+    </>
   );
 }

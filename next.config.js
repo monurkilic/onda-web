@@ -1,5 +1,20 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-}
-module.exports = nextConfig
+  async redirects() {
+    return [
+      // Eski alan adları ana siteye yönlenir (Sanity paneli /studio hariç)
+      {
+        source: '/:path((?!studio).*)',
+        has: [{ type: 'host', value: '(www\\.)?ondayatirim\\.com(\\.tr)?' }],
+        destination: 'https://www.monurkilic.com/:path',
+        permanent: true,
+      },
+      // Bölge analizleri kaldırıldı
+      { source: '/regions', destination: '/portfolio', permanent: true },
+      { source: '/regions/:slug*', destination: '/portfolio', permanent: true },
+    ];
+  },
+};
+
+module.exports = nextConfig;

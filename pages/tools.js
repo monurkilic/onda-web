@@ -146,7 +146,7 @@ export default function Tools() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .tools-page { max-width: 1100px; margin: 120px auto; padding: 0 20px; font-family: 'Inter', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
-        .onda-title { color: #bd1e24; font-size: 3rem; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; text-align: center; margin-bottom: 20px; }
+        .page-title { color: #bd1e24; font-size: 3rem; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; text-align: center; margin-bottom: 20px; }
         .page-lead { text-align: center; color: #ccc; max-width: 700px; margin: 0 auto 60px auto; line-height: 1.7; font-weight: 500; }
 
         .tool-card { background: #1a1a1a; border: 2px solid rgba(189, 30, 36, 0.15); padding: 45px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin-bottom: 40px; }
@@ -188,7 +188,7 @@ export default function Tools() {
         }
         @media (max-width: 768px) {
           .tools-page { margin: 60px auto; }
-          .onda-title { font-size: 1.9rem; letter-spacing: 3px; }
+          .page-title { font-size: 1.9rem; letter-spacing: 3px; }
           .tool-card { padding: 28px 18px; }
           .input-row { grid-template-columns: 1fr; }
           .result-value { font-size: 1.25rem; }
@@ -197,7 +197,7 @@ export default function Tools() {
       `}} />
 
       <main className="tools-page">
-        <h1 className="onda-title">YATIRIM ANALİZ ARAÇLARI</h1>
+        <h1 className="page-title">YATIRIM ANALİZ ARAÇLARI</h1>
         <p className="page-lead">
           Bir evin kira getirisini yalnızca "kira × 12 ÷ fiyat" ile değil; tapu harcı, hizmet bedeli, boş kalma süresi ve yıllık giderlerle birlikte görün.
         </p>

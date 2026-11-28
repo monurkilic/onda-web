@@ -4,7 +4,7 @@ import schema from './sanity/schema'
 
 export default defineConfig({
   name: 'default',
-  title: 'Onda Yatırım Panel',
+  title: 'monurkilic.com Panel',
   projectId: 'k8cd67dp', 
   dataset: 'production',
   basePath: '/studio',
