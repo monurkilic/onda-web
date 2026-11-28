@@ -71,14 +71,15 @@ const projects = [
     title: 'Infinity Çandarlı',
     type: '1+1 ve 2+1 Rezidans',
     location: 'İzmir / Dikili / Çandarlı',
-    summary: 'Ege’de 9 blok, 153 daireli site · 1+1 ve 2+1 seçenekler · Nisan–Temmuz 2027 teslim · Esnek ödeme planı',
+    summary: 'Ege’de deniz manzaralı, 9 blok 153 daireli site · 1+1 ve 2+1 · Nisan–Temmuz 2027 teslim · Esnek ödeme planı',
     description: [
-      'Infinity Çandarlı, İzmir Dikili’ye bağlı Çandarlı Mahallesi’nde, 6.189,99 m² arsa üzerinde 9 blok ve 153 daireden oluşan bir site projesidir. Bloklar 4 katlıdır; 1+1 ve 2+1 daire seçenekleri bulunur.',
+      'Infinity Çandarlı, İzmir Dikili’ye bağlı Çandarlı Mahallesi’nde, 6.189,99 m² arsa üzerinde 9 blok ve 153 daireden oluşan bir site projesidir. Projenin önü deniz manzaralı, arkası zeytinliktir. Bloklar 4 katlıdır; 1+1 ve 2+1 daire seçenekleri bulunur.',
       'Sitede açık havuz ve havuz başı bar, zeytin ağaçlı peyzaj, her blokta elektrikli araç şarj istasyonu, 7/24 güvenlik ve concierge hizmeti planlanmıştır. Site sakinleri için özel sahil kullanımı ve sahile servis (shuttle) sunulur.',
       'Projenin tapusu ve yapı ruhsatı hazırdır; teslim Nisan–Temmuz 2027 olarak planlanmıştır. Lansmana özel esnek ödeme planları mevcuttur.',
     ],
     facts: [
       { label: 'Daire Tipleri', value: '1+1 ve 2+1' },
+      { label: 'Manzara', value: 'Önü deniz, arkası zeytinlik' },
       { label: 'Site', value: '9 blok · 153 daire · 4 kat' },
       { label: 'Arsa Alanı', value: '6.189,99 m²' },
       { label: 'Ada / Parsel', value: '318 / 1' },
@@ -104,6 +105,39 @@ const projects = [
     ],
     instagramUrl: 'https://www.instagram.com/reel/DYrdxrKI9E8/',
     note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Proje görselleri mimari görselleştirmedir; nihai uygulama farklılık gösterebilir. Güncel stok, kat planları ve ödeme koşulları için iletişime geçiniz.',
+  },
+  {
+    slug: 'montenegro-zeta',
+    title: 'Montenegro Zeta',
+    type: 'Avrupa’da Arsa Hissesi',
+    location: 'Karadağ (Montenegro) / Zeta',
+    price: '750.000 TL',
+    summary: 'Karadağ’da 135 m² arsa hissesi · 750.000 TL · Başkent Podgorica’ya 15 km, havalimanına 9 km',
+    description: [
+      'Montenegro Zeta, Karadağ’ın başkenti Podgorica’ya 15 km, Podgorica Havalimanı’na 9 km ve Skadar Gölü’ne 5 km mesafedeki Zeta bölgesinde 135 m²’lik arsa hisseleri sunan bir projedir.',
+      'Karadağ, Euro kullanan ve Avrupa Birliği’ne resmi aday ülke olan bir Balkan ülkesidir. Ülke topraklarının yaklaşık %70’i dağlık, ormanlık ve koruma alanı olduğundan yapılaşmaya uygun düz arazi sınırlıdır (yaklaşık %15–20).',
+      'Zeta, başkente ve havalimanına yakınlığıyla bölgenin gelişim aksında yer alır. Proje, Türk lirasıyla erişilebilir bir bütçeyle Avrupa’da uzun vadeli bir toprak yatırımı olarak kurgulanmıştır.',
+    ],
+    facts: [
+      { label: 'Fiyat', value: '750.000 TL' },
+      { label: 'Hisse Payı', value: '135 m²' },
+      { label: 'Ülke', value: 'Karadağ (Montenegro)' },
+      { label: 'Para Birimi', value: 'Euro (€)' },
+      { label: 'AB Durumu', value: 'Resmi aday ülke' },
+    ],
+    distances: [
+      { label: 'Skadar Gölü', value: '5 km' },
+      { label: 'Podgorica Havalimanı', value: '9 km' },
+      { label: 'Başkent Podgorica', value: '15 km' },
+    ],
+    cover: '/projects/montenegro-zeta/arazi-1.jpg',
+    gallery: [
+      { src: '/projects/montenegro-zeta/arazi-1.jpg', caption: 'Zeta bölgesinden arazi görüntüsü' },
+      { src: '/projects/montenegro-zeta/bolge.jpg', caption: 'Zeta bölgesi' },
+      { src: '/projects/montenegro-zeta/arazi-2.jpg', caption: 'Zeta bölgesinden arazi görüntüsü' },
+    ],
+    instagramUrl: 'https://www.instagram.com/reel/DYonBD_IaDV/',
+    note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Bölgedeki imar ve yapılaşma süreçleri resmi kurum kararlarına bağlıdır ve kesinlik içermez. Yurt dışı gayrimenkul alımında tapu, vergi ve döviz kuru koşulları ayrıca değerlendirilmelidir. Bilgiler genel tanıtım amaçlıdır ve yatırım tavsiyesi değildir.',
   },
 ];
 
