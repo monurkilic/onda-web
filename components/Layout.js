@@ -21,6 +21,9 @@ const buildWhatsappMessage = (pathname) => {
   if (pathname.startsWith('/portfolio/') && pageTitle) {
     return `Merhaba Onur Bey, web sitenizdeki "${pageTitle}" ilanıyla ilgili bilgi almak istiyorum.`;
   }
+  if (pathname.startsWith('/projects/') && pageTitle) {
+    return `Merhaba Onur Bey, web sitenizdeki "${pageTitle}" projesiyle ilgili fiyat ve sunum bilgisi almak istiyorum.`;
+  }
   if (pathname.startsWith('/regions/') && pageTitle) {
     return `Merhaba Onur Bey, web sitenizdeki "${pageTitle}" bölge analizini okudum, bu bölgeyle ilgili görüşmek istiyorum.`;
   }

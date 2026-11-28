@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
+import projects from '../data/projects';
 
 // Sanity kurulumu (useCdn düzeltilmiş hali)
 const client = createClient({ projectId: 'k8cd67dp', dataset: "production", apiVersion: "2023-01-01", useCdn: false });
@@ -160,6 +161,7 @@ export default function Home({ posts, igPosts, properties }) {
         }
         
         .window-info { padding: 20px; text-align: left; }
+        .project-badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: #bd1e24; color: #fff; font-size: 0.65rem; font-weight: 800; letter-spacing: 1px; padding: 5px 10px; border-radius: 2px; }
         .window-card-title { color: #fff; font-size: 0.95rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; transition: color 0.3s ease; line-height: 1.4; }
         .window-card:hover .window-card-title { color: #bd1e24; }
         .window-card-meta { color: #fff; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; opacity: 0.8; }
@@ -222,12 +224,12 @@ export default function Home({ posts, igPosts, properties }) {
         </div>
       </section>
 
-      {/* PORTFÖYLERİMİZ */}
-      {properties && properties.length > 0 && (
+      {/* PORTFÖY VE PROJELER */}
+      {((properties && properties.length > 0) || projects.length > 0) && (
         <section className="window-section reveal-sec" style={{ borderTop: '1px solid rgba(189,30,36,0.1)', paddingTop: '100px' }}>
-          <h3 className="kw-style-title" style={{ fontSize: '1.6rem', marginBottom: '40px' }}>GÜNCEL PORTFÖYLERİMİZ</h3>
+          <h3 className="kw-style-title" style={{ fontSize: '1.6rem', marginBottom: '40px' }}>PORTFÖY VE PROJELER</h3>
           <div className="window-grid">
-            {properties.slice(0, 3).map((prop) => (
+            {(properties || []).slice(0, 3).map((prop) => (
               <a key={prop._id} href={`/portfolio/${prop.slug.current}`} className="window-card">
                 <div className="window-media" style={{ height: '220px' }}>
                   <img src={urlFor(prop.mainImage).width(600).url()} alt={prop.title} />
@@ -239,8 +241,21 @@ export default function Home({ posts, igPosts, properties }) {
                 </div>
               </a>
             ))}
+            {projects.slice(0, 3).map((project) => (
+              <a key={project.slug} href={`/projects/${project.slug}`} className="window-card">
+                <div className="window-media" style={{ height: '220px' }}>
+                  <span className="project-badge">KW BORSA PROJESİ</span>
+                  <img src={project.cover} alt={project.title} />
+                </div>
+                <div className="window-info">
+                  <h4 className="window-card-title">{project.title}</h4>
+                  <p className="window-card-meta">{project.location}</p>
+                  <p className="window-card-meta" style={{color: '#bd1e24', fontWeight: '800'}}>{project.type}</p>
+                </div>
+              </a>
+            ))}
           </div>
-          <a href="/portfolio" className="view-all-btn">TÜM PORTFÖYÜ İNCELE</a>
+          <a href="/portfolio" className="view-all-btn">TÜMÜNÜ İNCELE</a>
         </section>
       )}
 
