@@ -118,7 +118,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
 
           <aside>
             <div className="pj-facts">
-              <h2>PROJE BİLGİLERİ</h2>
+              <h2>{isListing ? 'İLAN BİLGİLERİ' : 'PROJE BİLGİLERİ'}</h2>
               {project.facts.map((f) => (
                 <div className="pj-row" key={f.label}><span>{f.label}</span><span>{f.value}</span></div>
               ))}
