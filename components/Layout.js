@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 
@@ -54,12 +54,22 @@ const NAV_LINKS = [
   { href: '/tools', label: 'HESAPLAYICI' },
   { href: '/blog', label: 'YAZILAR' },
   { href: '/about', label: 'HAKKIMDA' },
+  { href: '/contact', label: 'İLETİŞİM' },
 ];
 const CTA_LINK = { href: '/valuation', label: 'ÜCRETSİZ DEĞERLEME' };
 
 export default function Layout({ children }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showTop, setShowTop] = useState(false);
   const router = useRouter();
+
+  // Sayfa aşağı kaydırıldığında "yukarı çık" butonunu göster
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const getLinkColor = (path) => {
     if (path === '/') return router.pathname === '/' ? '#bd1e24' : '#cccccc';
@@ -115,8 +125,14 @@ export default function Layout({ children }) {
         .wa-float { position: fixed; right: 22px; bottom: 22px; width: 58px; height: 58px; border-radius: 50%; background: #25D366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.45); z-index: 8000; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background 0.3s; }
         .wa-float:hover { transform: scale(1.08); background: #1ebe5b; }
         @media (max-width: 768px) { .wa-float { right: 16px; bottom: 16px; width: 54px; height: 54px; } }
+
+        /* Sayfanın başına dön butonu (WhatsApp butonunun üstünde) */
+        .to-top { position: fixed; right: 29px; bottom: 94px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(26,26,26,0.92); color: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer; z-index: 8000; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s, background 0.3s; }
+        .to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+        .to-top:hover { background: #bd1e24; border-color: #bd1e24; }
+        @media (max-width: 768px) { .to-top { right: 21px; bottom: 82px; } }
         
-        @media (max-width: 960px) {
+        @media (max-width: 1100px) {
           .desktop-nav { display: none !important; }
           .hamburger { display: flex !important; }
         }
@@ -150,7 +166,6 @@ export default function Layout({ children }) {
         {NAV_LINKS.map((l) => (
           <a key={l.href} href={l.href} style={{color: getLinkColor(l.href), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>{l.label}</a>
         ))}
-        <a href="/contact" style={{color: getLinkColor('/contact'), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>İLETİŞİM</a>
         <a href={CTA_LINK.href} style={{display: 'block', width: '80%', textAlign: 'center', padding: '16px', background: '#bd1e24', color: '#ffffff', textDecoration: 'none', fontWeight: '900', fontSize: '1.1rem', borderRadius: '4px', marginTop: '20px', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>
           {CTA_LINK.label}
         </a>
@@ -165,14 +180,14 @@ export default function Layout({ children }) {
         
         {/* İsimleri senkronize edilmiş, pürüzsüz animasyonlu şık footer sitemapi */}
         <div style={{display: 'flex', justifyContent: 'center', gap: '25px', fontSize: '0.75rem', flexWrap: 'wrap', marginBottom: '25px'}}>
-          {[...NAV_LINKS, CTA_LINK, { href: '/contact', label: 'İLETİŞİM' }].map((l) => (
+          {[...NAV_LINKS, CTA_LINK].map((l) => (
             <a key={l.href} href={l.href} className="nav-item-link" style={{color: getLinkColor(l.href), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>{l.label}</a>
           ))}
         </div>
 
         <p style={{fontSize: '0.72rem', opacity: 0.6, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.8', margin: '0 0 10px 0'}}>
           M. Onur Kılıç · Keller Williams Borsa · MYK Seviye 5 Sorumlu Emlak Danışmanı belgesi · Belge No: {MYK_BELGE_NO}<br />
-          Ofisler: Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara · Oran, One Tower, Kudüs Cad., Çankaya/Ankara
+          Ofisler: Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara · One Tower, Oran Mah. Kudüs Cad. No: 6/A, Daire: 16-01, Çankaya/Ankara
           {KW_YETKI_BELGE_NO && <><br />İlanlar Keller Williams Borsa yetkisiyle yayınlanır · Yetki Belgesi No: {KW_YETKI_BELGE_NO}</>}
         </p>
         <p style={{fontSize: '0.72rem', opacity: 0.5, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.7'}}>
@@ -182,6 +197,16 @@ export default function Layout({ children }) {
       </footer>
 
       {!router.pathname.startsWith('/studio') && <FloatingWhatsapp pathname={router.asPath} />}
+      {!router.pathname.startsWith('/studio') && (
+        <button
+          type="button"
+          aria-label="Sayfanın başına dön"
+          className={`to-top ${showTop ? 'visible' : ''}`}
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          ↑
+        </button>
+      )}
     </div>
   );
 }

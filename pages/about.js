@@ -5,7 +5,7 @@ export default function About() {
     <>
       <Head>
         <title>Hakkımda | M. Onur Kılıç</title>
-        <meta name="description" content="M. Onur Kılıç, Keller Williams Borsa ekibinden, MYK Seviye 5 belgeli; arsa, konut ve yatırım projelerinde şeffaf, hesaba dayalı danışmanlık." />
+        <meta name="description" content="M. Onur Kılıç, Keller Williams Borsa ekibinden, MYK Seviye 5 belgeli; arsa, konut ve yatırım projelerinde şeffaf bilgi, hesaba dayalı karar." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `

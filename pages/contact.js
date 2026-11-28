@@ -59,7 +59,7 @@ export default function Contact() {
             <div className="info-item">
               <h3>ADRESLER</h3>
               <p style={{ fontWeight: '500', opacity: 0.9 }}><strong>Beytepe:</strong> Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara</p>
-              <p style={{ fontWeight: '500', opacity: 0.9, marginTop: '8px' }}><strong>Oran:</strong> One Tower, Kudüs Cad., Oran, Çankaya/Ankara</p>
+              <p style={{ fontWeight: '500', opacity: 0.9, marginTop: '8px' }}><strong>Oran:</strong> One Tower, Oran Mah. Kudüs Cad. No: 6/A, Daire: 16-01, Çankaya/Ankara</p>
             </div>
 
             <div className="info-item">

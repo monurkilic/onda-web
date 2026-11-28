@@ -202,7 +202,7 @@ export default function Home({ posts, igPosts, properties }) {
         <div className="hero-content">
           <p className="hero-eyebrow">M. Onur Kılıç · Keller Williams Borsa</p>
           <h1 className="hero-t">Mülkünü doğru fiyata sat,<br />doğru yatırımı bul.</h1>
-          <p className="hero-sub">Arsa, konut ve yurt içi / yurt dışı yatırım projelerinde şeffaf ve hesaba dayalı danışmanlık.</p>
+          <p className="hero-sub">Arsa, konut ve yurt içi / yurt dışı yatırım projelerinde şeffaf bilgi, hesaba dayalı karar.</p>
           <div className="hero-actions">
             <a href="/portfolio" className="hero-btn primary">Portföyü incele</a>
             <a href={WA_GENERAL} target="_blank" rel="noreferrer" className="hero-btn ghost">WhatsApp’tan yaz</a>
