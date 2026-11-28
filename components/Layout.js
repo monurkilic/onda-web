@@ -82,7 +82,9 @@ export default function Layout({ children }) {
     <div style={{backgroundColor: '#111111', color: '#fff', minHeight: '100vh', display: 'flex', flexDirection: 'column', overflowX: 'hidden'}}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="canonical" href={`${SITE_URL}${(router.asPath || '/').split(/[?#]/)[0]}`} />
+        {!(router.asPath || '').includes('[') && !router.pathname.startsWith('/wa') && (
+          <link rel="canonical" href={`${SITE_URL}${(router.asPath || '/').split(/[?#]/)[0]}`} />
+        )}
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
