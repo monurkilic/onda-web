@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { waLink } from '../lib/whatsapp';
 
 export default function Contact() {
   return (
@@ -73,7 +74,7 @@ export default function Contact() {
             </div>
 
             <div style={{ marginTop: '40px' }}>
-              <a href="https://wa.me/905416406909?text=Merhaba%20Onur%20Bey,%20bir%20mülk%20analizi%20için%20iletişime%20geçiyorum." 
+              <a href={waLink('iletisim', 'Merhaba Onur Bey, web sitenizden ulaşıyorum.')} 
                  target="_blank" 
                  rel="noreferrer" 
                  style={{ display: 'inline-block', padding: '18px 45px', background: '#bd1e24', color: '#ffffff', textDecoration: 'none', fontWeight: '900', fontSize: '0.9rem', letterSpacing: '2px', borderRadius: '4px', transition: '0.3s' }}>

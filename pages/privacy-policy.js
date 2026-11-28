@@ -85,11 +85,15 @@ export default function PrivacyPolicy() {
           </p>
         </Section>
 
-        <Section title="6. Çerezler ve Sosyal Medya İçerikleri">
+        <Section title="6. Ziyaret İstatistikleri, Çerezler ve Sosyal Medya İçerikleri">
           <p>
-            Sitemiz şu anda ziyaretçi takibi amacıyla çerez veya reklam/analitik aracı kullanmamaktadır. Ana sayfadaki Instagram bölümünde,
-            Instagram Graph API aracılığıyla yalnızca kendi Instagram paylaşımlarımız gösterilir; bu süreçte ziyaretçilerden kişisel veri toplanmaz.
-            Bu bölüm değişirse metin güncellenir.
+            Sitenin nasıl kullanıldığını anlamak için Vercel Web Analytics kullanılır. Bu araç çerez kullanmaz ve ziyaretçileri tanımlamaz;
+            yalnızca hangi sayfaların görüntülendiği, ziyaretçinin geldiği site, ülke, cihaz ve tarayıcı türü gibi toplu istatistikler tutulur.
+            WhatsApp butonlarına yapılan tıklamalar da bu kapsamda, kişisel veri içermeyen sayfa görüntülemesi olarak sayılır.
+          </p>
+          <p>
+            Ana sayfadaki Instagram bölümünde, Instagram Graph API aracılığıyla yalnızca kendi Instagram paylaşımlarımız gösterilir; bu süreçte
+            ziyaretçilerden kişisel veri toplanmaz. Sitemiz reklam veya yeniden hedefleme amaçlı çerez kullanmaz.
           </p>
         </Section>
 

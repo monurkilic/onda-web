@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Head from 'next/head';
+import { waLink } from '../lib/whatsapp';
 
-const WHATSAPP_NUMBER = '905416406909';
 const SITE_URL = 'https://www.monurkilic.com';
 
 export default function ProjectDetail({ project, kind = 'proje' }) {
@@ -13,7 +13,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
   const whatsappMessage = isListing
     ? `Merhaba Onur Bey, web sitenizdeki "${project.title}" (${project.location}) ilanıyla ilgili bilgi almak istiyorum.`
     : `Merhaba Onur Bey, web sitenizdeki "${project.title}" (${project.location}) projesiyle ilgili fiyat ve sunum bilgisi almak istiyorum.`;
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = waLink(`${isListing ? 'ilan' : 'proje'}/${project.slug}`, whatsappMessage);
   const shareDescription = `${project.type} · ${project.location} · ${project.summary}`;
 
   const prev = () => setOpenIndex((i) => (i - 1 + images.length) % images.length);

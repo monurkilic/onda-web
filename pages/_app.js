@@ -1,9 +1,11 @@
-import Layout from '../components/Layout'; // Büyük 'L' ile çağırıyoruz
+import { Analytics } from '@vercel/analytics/react';
+import Layout from '../components/Layout';
 
 function MyApp({ Component, pageProps }) {
   return (
     <Layout>
       <Component {...pageProps} />
+      <Analytics />
     </Layout>
   );
 }

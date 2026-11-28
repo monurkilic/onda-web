@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Head from 'next/head';
+import { waLink } from '../lib/whatsapp';
 import { useRouter } from 'next/router';
 
 const SocialIcons = ({ size = 20 }) => (
@@ -13,7 +14,8 @@ const SocialIcons = ({ size = 20 }) => (
   </div>
 );
 
-const WHATSAPP_NUMBER = '905416406909';
+
+const SITE_URL = 'https://www.monurkilic.com';
 
 // Yasal bilgiler (alt bilgide gösterilir)
 const MYK_BELGE_NO = 'YB0384/17UY0333-5/00/1494';
@@ -36,13 +38,13 @@ const buildWhatsappMessage = (pathname) => {
 
 const FloatingWhatsapp = ({ pathname }) => (
   <a
-    href={`https://wa.me/${WHATSAPP_NUMBER}`}
+    href={waLink('sabit-buton')}
     target="_blank"
     rel="noreferrer"
     aria-label="WhatsApp ile yazın"
     className="wa-float"
     onClick={(e) => {
-      e.currentTarget.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsappMessage(pathname))}`;
+      e.currentTarget.href = waLink('sabit-buton', buildWhatsappMessage(pathname));
     }}
   >
     <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -80,11 +82,10 @@ export default function Layout({ children }) {
     <div style={{backgroundColor: '#111111', color: '#fff', minHeight: '100vh', display: 'flex', flexDirection: 'column', overflowX: 'hidden'}}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="canonical" href={`${SITE_URL}${(router.asPath || '/').split(/[?#]/)[0]}`} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
-
         html, body, #__next, * { 
           font-family: 'Inter', sans-serif !important;
           box-sizing: border-box;
@@ -196,7 +197,7 @@ export default function Layout({ children }) {
         </p>
       </footer>
 
-      {!router.pathname.startsWith('/studio') && <FloatingWhatsapp pathname={router.asPath} />}
+      {!router.pathname.startsWith('/studio') && !router.pathname.startsWith('/wa') && <FloatingWhatsapp pathname={router.asPath} />}
       {!router.pathname.startsWith('/studio') && (
         <button
           type="button"

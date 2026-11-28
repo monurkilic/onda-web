@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
+import { waLink } from '../../lib/whatsapp';
 import { PortableText } from '@portabletext/react';
 import ProjectDetail from '../../components/ProjectDetail';
 import { listings } from '../../data/projects';
@@ -41,7 +42,7 @@ function PropertyDetail({ property }) {
 
   // Akıllı WhatsApp Mesaj Kurgusu
   const whatsappMessage = `Merhaba Onur Bey, web sitenizdeki "${property.title} (${property.location})" ilanınızla ilgili detaylı bilgi ve yatırım analizlerini almak istiyorum.`;
-  const whatsappUrl = `https://wa.me/905416406909?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = waLink('ilan/sanity', whatsappMessage);
 
   // Paylaşım önizlemesi (WhatsApp, Instagram DM, Facebook)
   const shareDescription = [property.location, property.price && `${property.price} ${property.currency || ''}`.trim(), property.rooms, property.area && `${property.area} m²`]

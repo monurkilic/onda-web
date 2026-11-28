@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
+import { waLink } from '../lib/whatsapp';
 import projects, { listings } from '../data/projects';
 
 const hiddenSlugs = listings.map((l) => l.legacySanitySlug).filter(Boolean);
@@ -11,13 +12,39 @@ const client = createClient({ projectId: 'k8cd67dp', dataset: "production", apiV
 const builder = imageUrlBuilder(client);
 const urlFor = (source) => builder.image(source);
 
-const WA_GENERAL = `https://wa.me/905416406909?text=${encodeURIComponent('Merhaba Onur Bey, web sitenizden ulaşıyorum.')}`;
+const WA_GENERAL = waLink('anasayfa', 'Merhaba Onur Bey, web sitenizden ulaşıyorum.');
 
 const DOORS = [
   { href: '/valuation', kicker: 'SATIŞ', title: 'Mülkümü satmak istiyorum', text: 'Mülkünüzün bilgilerini paylaşın, piyasa verisiyle ücretsiz değerleme ve satış planı hazırlayayım.', cta: 'Ücretsiz değerleme iste' },
   { href: '/portfolio', kicker: 'YATIRIM', title: 'Yatırım arıyorum', text: 'Ankara’daki ilanlarım ve Keller Williams Borsa’nın yurt içi ve yurt dışı projeleri tek sayfada.', cta: 'Portföyü incele' },
   { href: '/tools', kicker: 'HESAP', title: 'Getirisini hesaplamak istiyorum', text: 'Tapu harcı, hizmet bedeli ve giderler dahil net kira getirisini ve kredi taksitini hesaplayın.', cta: 'Hesaplayıcıyı aç' },
 ];
+
+const PERSON_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'M. Onur Kılıç',
+  url: 'https://www.monurkilic.com',
+  image: 'https://www.monurkilic.com/onur-kilic.jpg',
+  telephone: '+90 541 640 69 09',
+  email: 'hello@monurkilic.com',
+  description: 'Arsa, konut ve yurt içi / yurt dışı yatırım projelerinde şeffaf bilgi, hesaba dayalı karar.',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Keller Williams Borsa',
+    address: [
+      { '@type': 'PostalAddress', streetAddress: 'Kanuni Sultan Süleyman Blv 18/AA D:1', addressLocality: 'Çankaya', addressRegion: 'Ankara', postalCode: '06800', addressCountry: 'TR' },
+      { '@type': 'PostalAddress', streetAddress: 'One Tower, Oran Mah. Kudüs Cad. No: 6/A, Daire: 16-01', addressLocality: 'Çankaya', addressRegion: 'Ankara', addressCountry: 'TR' },
+    ],
+  },
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: 'MYK Seviye 5 Sorumlu Emlak Danışmanı Mesleki Yeterlilik Belgesi',
+    credentialCategory: 'Mesleki Yeterlilik Belgesi',
+    recognizedBy: { '@type': 'Organization', name: 'Mesleki Yeterlilik Kurumu' },
+  },
+  sameAs: ['https://www.instagram.com/monurkilic.kw', 'https://www.facebook.com/profile.php?id=61579458574677'],
+};
 
 const TRUST = ['Keller Williams Borsa', 'MYK Seviye 5 belgeli', 'Beytepe ve Oran (One Tower) ofisleri', 'Yurt içi ve yurt dışı projeler'];
 
@@ -57,6 +84,7 @@ export default function Home({ posts, igPosts, properties }) {
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSONLD) }} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `

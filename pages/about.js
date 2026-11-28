@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { waLink } from '../lib/whatsapp';
 
 export default function About() {
   return (
@@ -191,7 +192,7 @@ export default function About() {
         </footer>
 
         <div style={{ marginTop: '80px', textAlign: 'center' }}>
-          <a href="https://wa.me/905416406909?text=Merhaba%20Onur%20Bey%2C%20web%20sitenizden%20ula%C5%9F%C4%B1yorum." target="_blank" rel="noreferrer" style={{ 
+          <a href={waLink('hakkimda', 'Merhaba Onur Bey, web sitenizden ulaşıyorum.')} target="_blank" rel="noreferrer" style={{ 
             display: 'inline-block', 
             padding: '22px 60px', 
             background: '#bd1e24', 

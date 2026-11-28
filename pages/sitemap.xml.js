@@ -11,7 +11,7 @@ const client = createClient({
 });
 
 // Site adresi
-const BASE_URL = 'https://monurkilic.com';
+const BASE_URL = 'https://www.monurkilic.com';
 
 function generateSiteMap(properties, posts) {
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -22,6 +22,7 @@ function generateSiteMap(properties, posts) {
     <url><loc>${BASE_URL}/portfolio</loc></url>
     <url><loc>${BASE_URL}/blog</loc></url>
     <url><loc>${BASE_URL}/tools</loc></url>
+    <url><loc>${BASE_URL}/valuation</loc></url>
     ${projects.map(({ slug }) => `<url><loc>${BASE_URL}/projects/${slug}</loc></url>`).join('')}
     ${listings.map(({ slug }) => `<url><loc>${BASE_URL}/portfolio/${slug}</loc></url>`).join('')}
     ${properties.map(({ slug }) => `

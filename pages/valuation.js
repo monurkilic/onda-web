@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Head from 'next/head';
+import { waLink } from '../lib/whatsapp';
 
 export default function Valuation() {
   const [formData, setFormData] = useState({
@@ -43,7 +44,7 @@ export default function Valuation() {
       if (v) lines.push(`*${r[0]}:* ${v}`);
     });
     // Tüm mesaj güvenle kodlanır; &, #, + gibi karakterler mesajı bölmez
-    const url = `https://wa.me/905416406909?text=${encodeURIComponent(lines.join('\n'))}`;
+    const url = waLink('degerleme', lines.join('\n'));
     window.open(url, '_blank', 'noopener');
   };
 

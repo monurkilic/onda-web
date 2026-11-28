@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import Head from 'next/head';
+import { waLink } from '../lib/whatsapp';
 import { useRouter } from 'next/router';
 
-const WHATSAPP_NUMBER = '905416406909';
 
 // Varsayılan değerler (URL ile ezilebilir: /tools?fiyat=...&kira=...)
 const DEFAULTS = {
@@ -123,7 +123,7 @@ export default function Tools() {
     `Aylık kira: ${fmt(kira)} TL\n` +
     `Brüt getiri: %${fmt(sonuc.brutGetiri, 2)} · Net getiri: %${fmt(sonuc.netGetiri, 2)}\n` +
     `Bu yatırımı birlikte değerlendirmek istiyorum.\n${shareUrl}`;
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = waLink('hesaplayici', whatsappMessage);
 
   const copyLink = async () => {
     try {
