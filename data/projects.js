@@ -37,6 +37,33 @@ const projects = [
     ],
     instagramUrl: 'https://www.instagram.com/reel/Db3aXWeofIR/',
   },
+  {
+    slug: 'ingiltere-hartlepool',
+    title: 'İngiltere Hartlepool Kurumsal Kiracılı Konut',
+    type: 'Sterlin Bazlı Kira Geliri',
+    location: 'İngiltere / Hartlepool',
+    price: '£119.000',
+    summary: '£119.000 tüm masraflar dahil · Yıllık £11.400 kira · 7 yıllık kurumsal kira sözleşmesi · Freehold tapu',
+    description: [
+      'Kuzey İngiltere’de, Hartlepool’da social housing (sosyal konut) modeline uygun hale getirilmiş, aile kiracı profiline yönelik terraced house tipi konutlar. Mülkler yenilenip kurumsal kiralamaya hazır şekilde teslim edilir.',
+      'Kira, şahıslarla değil kurumsal bir kiracıyla yapılan 7 yıllık sözleşmeye (lease) bağlıdır ve İngiltere’nin enflasyon endeksi CPI’a göre artar. Kira geliri sterlin bazlıdır; mülk yönetimi profesyonel olarak yürütülür.',
+      'Tapu freehold’dur: konutla birlikte oturduğu arsanın da tam mülkiyeti yatırımcıya geçer. 3 odalı ve 2 odalı iki mülk tipi bulunur, ikisinin de fiyatı ve kirası aynıdır.',
+    ],
+    facts: [
+      { label: 'Satış Fiyatı', value: '£119.000 (masraflar dahil)' },
+      { label: 'Yıllık Kira', value: '£11.400' },
+      { label: 'Brüt Kira Getirisi', value: '≈ %9,6' },
+      { label: 'Kira Sözleşmesi', value: '7 yıl, CPI artışlı' },
+      { label: 'Tapu', value: 'Freehold (konut + arsa)' },
+      { label: 'Mülk Tipi', value: '3 veya 2 odalı terraced house' },
+      { label: 'Alan', value: '70–100 m²' },
+    ],
+    cover: '/projects/ingiltere-hartlepool/konut.jpg',
+    gallery: [
+      { src: '/projects/ingiltere-hartlepool/konut.jpg', caption: 'Hartlepool’daki konutlardan biri' },
+    ],
+    note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Belirtilen getiri brüttür; İngiltere’deki vergiler, sigorta ve yönetim giderleri ile döviz kuru riski ayrıca değerlendirilmelidir. Bilgiler genel tanıtım amaçlıdır ve yatırım tavsiyesi değildir.',
+  },
 ];
 
 export const listings = [

@@ -39,6 +39,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
 
         .pj-gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; height: 480px; border-radius: 6px; overflow: hidden; margin-bottom: 40px; }
         .pj-gallery img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: filter 0.3s; display: block; }
+        .pj-gallery.single { grid-template-columns: 1fr; height: 520px; }
         .pj-gallery img:hover { filter: brightness(0.85); }
         .pj-side { display: grid; grid-template-rows: 1fr 1fr; gap: 10px; min-height: 0; }
         .pj-fig { position: relative; margin: 0; min-height: 0; height: 100%; overflow: hidden; }
@@ -79,6 +80,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
           .pj-gallery { grid-template-columns: 1fr; height: 280px; }
           .pj-side { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; height: 120px; }
           .pj-gallery { height: auto; grid-template-rows: 260px auto; }
+          .pj-gallery.single { grid-template-rows: 360px; }
         }
       `}} />
 
@@ -87,19 +89,19 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
         <h1>{project.title}</h1>
         <p className="pj-loc">{project.location}{project.price ? ` · ${project.price}` : ''}</p>
 
-        <div className="pj-gallery">
+        <div className={`pj-gallery${images.length === 1 ? ' single' : ''}`}>
           <figure className="pj-fig" onClick={() => setOpenIndex(0)}>
             <img src={images[0].src} alt={images[0].caption || `${project.title} - ana görsel`} />
             {images[0].caption && <figcaption>{images[0].caption}</figcaption>}
           </figure>
-          <div className="pj-side">
+          {images.length > 1 && <div className="pj-side">
             {images.slice(1, 3).map((img, i) => (
               <figure className="pj-fig" key={img.src} onClick={() => setOpenIndex(i + 1)}>
                 <img src={img.src} alt={img.caption || `${project.title} - görsel ${i + 2}`} />
                 {img.caption && <figcaption>{img.caption}</figcaption>}
               </figure>
             ))}
-          </div>
+          </div>}
         </div>
 
         <div className="pj-body">
