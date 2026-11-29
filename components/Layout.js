@@ -104,7 +104,7 @@ export default function Layout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta property="og:image" content={`${SITE_URL}/paylasim-onur-kilic.jpg`} key="og:image" />
         <meta property="og:type" content="website" key="og:type" />
-        {!(router.asPath || '').includes('[') && !router.pathname.startsWith('/wa') && (
+        {!(router.asPath || '').includes('[') && !router.pathname.startsWith('/wa') && router.pathname !== '/404' && (
           <link rel="canonical" href={`${SITE_URL}${((router.asPath || '/').split(/[?#]/)[0]).replace(/^\/index$/, '/')}`} />
         )}
       </Head>
