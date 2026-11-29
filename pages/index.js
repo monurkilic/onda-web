@@ -92,7 +92,7 @@ export default function Home({ posts, igPosts, properties }) {
         body { background: #111111; color: #fff; font-family: 'Inter', sans-serif; margin: 0; -webkit-font-smoothing: antialiased; }
 
         .kw-style-title {
-          color: #bd1e24 !important;
+          color: #e5484d !important;
           font-weight: 800 !important;
           letter-spacing: 4px !important;
           text-transform: uppercase;
@@ -115,7 +115,7 @@ export default function Home({ posts, igPosts, properties }) {
         .hero-container { position: relative; min-height: 78vh; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; background-size: cover; background-position: center; }
         .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0.8) 100%); z-index: 2; }
         .hero-content { position: relative; z-index: 3; padding: 80px 20px; text-align: center; max-width: 900px; animation: fadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) both; }
-        .hero-eyebrow { color: #bd1e24; font-weight: 800; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 22px 0; }
+        .hero-eyebrow { color: #e5484d; font-weight: 800; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 22px 0; }
         .hero-t { font-size: 3.4rem; font-weight: 800; line-height: 1.15; margin: 0 0 22px 0; color: #fff; letter-spacing: -0.5px; }
         .hero-sub { color: #ddd; font-size: 1.15rem; line-height: 1.7; font-weight: 500; margin: 0 auto 36px auto; max-width: 640px; }
         .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -128,16 +128,16 @@ export default function Home({ posts, igPosts, properties }) {
         /* Güven şeridi */
         .trust-strip { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 34px; padding: 22px 20px; background: #161616; border-bottom: 1px solid rgba(189,30,36,0.12); }
         .trust-strip span { color: #bbb; font-size: 0.85rem; font-weight: 600; position: relative; }
-        .trust-strip span::before { content: '✓'; color: #bd1e24; margin-right: 8px; font-weight: 900; }
+        .trust-strip span::before { content: '✓'; color: #e5484d; margin-right: 8px; font-weight: 900; }
 
         /* 3 kapı */
         .doors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 90px auto; padding: 0 20px; }
         .door { display: flex; flex-direction: column; background: #1a1a1a; border: 1px solid rgba(189,30,36,0.15); border-radius: 4px; padding: 34px 30px; text-decoration: none; transition: border-color 0.4s, transform 0.4s; }
         .door:hover { border-color: #bd1e24; transform: translateY(-5px); }
-        .door-kicker { color: #bd1e24; font-size: 0.72rem; font-weight: 800; letter-spacing: 3px; margin-bottom: 14px; }
+        .door-kicker { color: #e5484d; font-size: 0.72rem; font-weight: 800; letter-spacing: 3px; margin-bottom: 14px; }
         .door-title { color: #fff; font-size: 1.35rem; font-weight: 800; margin: 0 0 12px 0; line-height: 1.3; }
         .door-text { color: #bbb; font-size: 0.95rem; line-height: 1.7; margin: 0 0 24px 0; flex: 1; }
-        .door-cta { color: #bd1e24; font-weight: 800; font-size: 0.9rem; }
+        .door-cta { color: #e5484d; font-weight: 800; font-size: 0.9rem; }
 
         .profile-actions { display: flex; gap: 12px; flex-wrap: wrap; }
         .view-all-btn.solid { background: #25D366; border-color: #25D366; color: #fff; }
@@ -191,7 +191,7 @@ export default function Home({ posts, igPosts, properties }) {
         .ig-play { position: absolute; top: 12px; right: 12px; z-index: 2; background: rgba(0,0,0,0.55); color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
         .project-badge { position: absolute; top: 12px; left: 12px; z-index: 2; background: #bd1e24; color: #fff; font-size: 0.65rem; font-weight: 800; letter-spacing: 1px; padding: 5px 10px; border-radius: 2px; }
         .window-card-title { color: #fff; font-size: 0.95rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; transition: color 0.3s ease; line-height: 1.4; }
-        .window-card:hover .window-card-title { color: #bd1e24; }
+        .window-card:hover .window-card-title { color: #e5484d; }
         .window-card-meta { color: #fff; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; opacity: 0.8; }
         
         .view-all-btn { 
@@ -199,7 +199,7 @@ export default function Home({ posts, igPosts, properties }) {
           margin-top: 50px; 
           padding: 15px 40px; 
           border: 1px solid #bd1e24; 
-          color: #bd1e24; 
+          color: #e5484d; 
           text-decoration: none; 
           font-weight: 800; 
           letter-spacing: 3px; 
@@ -269,7 +269,7 @@ export default function Home({ posts, igPosts, properties }) {
                 <div className="window-info">
                   <h4 className="window-card-title">{item.title}</h4>
                   <p className="window-card-meta">{item.location}</p>
-                  <p className="window-card-meta" style={{color: '#bd1e24', fontWeight: '800'}}>{item.price}</p>
+                  <p className="window-card-meta" style={{color: '#e5484d', fontWeight: '800'}}>{item.price}</p>
                 </div>
               </a>
             ))}
@@ -281,7 +281,7 @@ export default function Home({ posts, igPosts, properties }) {
                 <div className="window-info">
                   <h4 className="window-card-title">{prop.title}</h4>
                   <p className="window-card-meta">{prop.location}</p>
-                  <p className="window-card-meta" style={{color: '#bd1e24', fontWeight: '800'}}>{prop.price} {prop.currency}</p>
+                  <p className="window-card-meta" style={{color: '#e5484d', fontWeight: '800'}}>{prop.price} {prop.currency}</p>
                 </div>
               </a>
             ))}
@@ -294,7 +294,7 @@ export default function Home({ posts, igPosts, properties }) {
                 <div className="window-info">
                   <h4 className="window-card-title">{project.title}</h4>
                   <p className="window-card-meta">{project.location}</p>
-                  <p className="window-card-meta" style={{color: '#bd1e24', fontWeight: '800'}}>{project.type}</p>
+                  <p className="window-card-meta" style={{color: '#e5484d', fontWeight: '800'}}>{project.type}</p>
                 </div>
               </a>
             ))}

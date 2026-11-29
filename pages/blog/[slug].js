@@ -107,33 +107,36 @@ export default function PostDetail({ post }) {
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
-        .blog-post-page { 
+.blog-post-page { 
           max-width: 900px; 
-          margin: 120px auto; 
-          padding: 0 20px; 
-          color: #ffffff; 
+          margin: 80px auto 120px auto; 
+          padding: 60px 64px; 
+          background: #f7f5f2;
+          border-radius: 6px;
+          box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+          color: #222222; 
           font-family: 'Inter', sans-serif;
           -webkit-font-smoothing: antialiased;
         }
 
         .post-header { margin-bottom: 50px; text-align: left; }
         .post-category { color: #bd1e24; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 15px; display: block; }
-        .post-title { font-size: 3rem; font-weight: 800; line-height: 1.2; letter-spacing: -1px; margin-bottom: 20px; }
-        .post-date { color: #a8a8a8; font-size: 0.9rem; font-weight: 500; }
+        .post-title { color: #111111; font-size: 3rem; font-weight: 800; line-height: 1.2; letter-spacing: -1px; margin-bottom: 20px; }
+        .post-date { color: #666666; font-size: 0.9rem; font-weight: 500; }
 
-        .main-hero-img { width: 100%; height: auto; border-radius: 4px; margin-bottom: 60px; border: 1px solid rgba(189, 30, 36, 0.2); }
+        .main-hero-img { width: 100%; height: auto; border-radius: 4px; margin-bottom: 60px; border: 1px solid rgba(0,0,0,0.08); }
 
         /* Blog İçerik Fontları */
         .post-content { 
           font-size: 1.25rem; 
-          line-height: 1.9; 
-          font-weight: 500; 
-          color: #f8f8f8; 
+ line-height: 1.85; 
+          font-weight: 400; 
+          color: #2a2a2a; 
         }
         
         .post-content p { margin-bottom: 30px; }
 
-        .post-content a.post-link { color: #ffffff; text-decoration: underline; text-decoration-color: #bd1e24; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 0.2s; }
+        .post-content a.post-link { color: #111111; text-decoration: underline; text-decoration-color: #bd1e24; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 0.2s; }
         .post-content a.post-link:hover { color: #bd1e24; }
         
         .post-content h2 { 
@@ -146,7 +149,7 @@ export default function PostDetail({ post }) {
         }
 
         .post-content h3 { 
-          color: #ffffff; 
+          color: #111111; 
           font-size: 1.5rem; 
           font-weight: 700; 
           margin-bottom: 20px; 
@@ -176,18 +179,18 @@ export default function PostDetail({ post }) {
         .post-footer { 
           margin-top: 80px; 
           padding-top: 40px; 
-          border-top: 1px solid rgba(255,255,255,0.1); 
+          border-top: 1px solid rgba(0,0,0,0.1); 
           display: flex; 
           justify-content: space-between; 
           align-items: center; 
         }
         .back-btn { color: #bd1e24; text-decoration: none; font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; transition: 0.3s; }
-        .back-btn:hover { color: #ffffff; }
+        .back-btn:hover { color: #111111; }
 
         @media (max-width: 768px) {
           .post-title { font-size: 2rem; }
           .post-content { font-size: 1.1rem; }
-          .blog-post-page { margin: 80px auto; }
+          .blog-post-page { margin: 30px 12px 80px 12px; padding: 32px 20px; }
         }
       `}} />
 

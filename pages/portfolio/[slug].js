@@ -78,7 +78,7 @@ function PropertyDetail({ property }) {
         .lightbox-content { position: relative; width: 90%; height: 80vh; display: flex; align-items: center; justify-content: center; }
         .lightbox-img { max-width: 100%; max-height: 100%; object-fit: contain; }
         .close-btn { position: absolute; top: -50px; right: 0; color: #fff; font-size: 2rem; cursor: pointer; }
-        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(189,30,36,0.15); color: #bd1e24; border: 1px solid #bd1e24; padding: 15px; cursor: pointer; transition: 0.3s; }
+        .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(189,30,36,0.15); color: #e5484d; border: 1px solid #bd1e24; padding: 15px; cursor: pointer; transition: 0.3s; }
         .nav-btn:hover { background: #bd1e24; color: #fff; }
         .prev-btn { left: -60px; }
         .next-btn { right: -60px; }
@@ -87,11 +87,11 @@ function PropertyDetail({ property }) {
         .spec-bar { display: flex; justify-content: space-between; background: #1a1a1a; padding: 30px; border: 1px solid rgba(189,30,36,0.2); margin-bottom: 40px; }
         .spec-item { text-align: center; }
         .spec-label { display: block; color: #a8a8a8; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 5px; }
-        .spec-val { color: #bd1e24; font-size: 1.1rem; font-weight: bold; }
+        .spec-val { color: #e5484d; font-size: 1.1rem; font-weight: bold; }
 
         /* Rasyonel Pazar Analizi Raporu */
         .report-box { background: #1a1a1a; color: #ffffff; padding: 50px; border-left: 10px solid #bd1e24; border: 1px solid rgba(189,30,36,0.15); margin-bottom: 60px; }
-        .report-title { font-size: 1.5rem; font-weight: 800; border-bottom: 2px solid #bd1e24; color: #bd1e24; display: inline-block; margin-bottom: 30px; letter-spacing: 1px; }
+        .report-title { font-size: 1.5rem; font-weight: 800; border-bottom: 2px solid #bd1e24; color: #e5484d; display: inline-block; margin-bottom: 30px; letter-spacing: 1px; }
 
         /* Harita Bölümü */
         .map-wrapper { width: 100%; height: 400px; border: 1px solid rgba(189,30,36,0.25); margin-bottom: 40px; overflow: hidden; border-radius: 4px; }
@@ -113,7 +113,7 @@ function PropertyDetail({ property }) {
 
       <main className="container">
         <h1 style={{ fontSize: '2.5rem', fontWeight: '800', marginBottom: '10px' }}>{property.title}</h1>
-        <p style={{ color: '#bd1e24', letterSpacing: '2px', marginBottom: '15px', fontWeight: '600' }}>{property.location}</p>
+        <p style={{ color: '#e5484d', letterSpacing: '2px', marginBottom: '15px', fontWeight: '600' }}>{property.location}</p>
 
         {/* Ziyaretçilerin Göreceği Şık Kategori Rozeti */}
         {property.category && (
@@ -121,7 +121,7 @@ function PropertyDetail({ property }) {
             <span style={{
               display: 'inline-block',
               background: 'rgba(189,30,36,0.15)',
-              color: '#bd1e24',
+              color: '#e5484d',
               border: '1px solid #bd1e24',
               padding: '6px 14px',
               fontSize: '0.75rem',

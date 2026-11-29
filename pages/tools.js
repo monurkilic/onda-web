@@ -146,11 +146,11 @@ export default function Tools() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .tools-page { max-width: 1100px; margin: 120px auto; padding: 0 20px; font-family: 'Inter', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
-        .page-title { color: #bd1e24; font-size: 3rem; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; text-align: center; margin-bottom: 20px; }
+        .page-title { color: #e5484d; font-size: 3rem; font-weight: 800; letter-spacing: 6px; text-transform: uppercase; text-align: center; margin-bottom: 20px; }
         .page-lead { text-align: center; color: #ccc; max-width: 700px; margin: 0 auto 60px auto; line-height: 1.7; font-weight: 500; }
 
         .tool-card { background: #1a1a1a; border: 2px solid rgba(189, 30, 36, 0.15); padding: 45px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin-bottom: 40px; }
-        .tool-header { color: #bd1e24; font-size: 1.3rem; font-weight: 800; letter-spacing: 2px; margin: 0 0 35px 0; border-bottom: 1px solid rgba(189, 30, 36, 0.2); padding-bottom: 15px; text-transform: uppercase; }
+        .tool-header { color: #e5484d; font-size: 1.3rem; font-weight: 800; letter-spacing: 2px; margin: 0 0 35px 0; border-bottom: 1px solid rgba(189, 30, 36, 0.2); padding-bottom: 15px; text-transform: uppercase; }
         .sub-header { color: #fff; opacity: 0.75; font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 10px 0 18px 0; }
 
         .rent-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
@@ -176,14 +176,14 @@ export default function Tools() {
         .action-row { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
         .btn-wa { flex: 1; min-width: 200px; text-align: center; background: #25D366; color: #fff; padding: 16px; text-decoration: none; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; border-radius: 4px; transition: 0.3s; }
         .btn-wa:hover { background: #1ebe5b; }
-        .btn-ghost { flex: 1; min-width: 160px; background: transparent; border: 1px solid #bd1e24; color: #bd1e24; padding: 16px; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .btn-ghost { flex: 1; min-width: 160px; background: transparent; border: 1px solid #bd1e24; color: #e5484d; padding: 16px; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; border-radius: 4px; cursor: pointer; transition: 0.3s; }
         .btn-ghost:hover { background: #bd1e24; color: #fff; }
 
         .loan-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
 
         .kira-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; text-decoration: none; color: #fff; background: #1a1a1a; border: 1px solid rgba(189,30,36,0.35); border-left: 5px solid #bd1e24; padding: 18px 22px; margin: -30px 0 40px 0; transition: .3s; }
         .kira-banner:hover { border-color: #bd1e24; }
-        .kira-banner em { font-style: normal; color: #bd1e24; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; }
+        .kira-banner em { font-style: normal; color: #e5484d; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; }
 
         .disclaimer { font-size: 0.75rem; color: #a8a8a8; margin-top: 20px; text-align: center; line-height: 1.8; max-width: 800px; margin-left: auto; margin-right: auto; }
 

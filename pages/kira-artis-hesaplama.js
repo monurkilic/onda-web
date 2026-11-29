@@ -98,7 +98,7 @@ export default function KiraArtis() {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .ka-page { max-width: 1000px; margin: 120px auto; padding: 0 20px; color: #fff; }
-        .ka-title { color: #bd1e24; font-size: 2.6rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; text-align: center; margin: 0 0 18px 0; }
+        .ka-title { color: #e5484d; font-size: 2.6rem; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; text-align: center; margin: 0 0 18px 0; }
         .ka-lead { text-align: center; color: #ccc; max-width: 720px; margin: 0 auto 40px auto; line-height: 1.7; font-weight: 500; }
         .ka-badge { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 45px; }
         .ka-badge div { background: #1a1a1a; border: 1px solid rgba(189,30,36,0.35); padding: 16px 24px; text-align: center; }
@@ -126,7 +126,7 @@ export default function KiraArtis() {
         .ka-ghost { flex: 1; min-width: 150px; background: transparent; border: 1px solid #fff; color: #fff; padding: 15px; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; border-radius: 4px; cursor: pointer; }
         .ka-copied { position: absolute; right: 0; top: -28px; font-size: 0.8rem; font-weight: 700; opacity: 0; transition: opacity .3s; }
 
-        .ka-h2 { color: #bd1e24; font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; margin: 0 0 22px 0; border-left: 5px solid #bd1e24; padding-left: 16px; }
+        .ka-h2 { color: #e5484d; font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; margin: 0 0 22px 0; border-left: 5px solid #bd1e24; padding-left: 16px; }
         .ka-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
         .ka-table th { text-align: left; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: #aaa; padding: 10px 12px; border-bottom: 1px solid rgba(189,30,36,0.35); }
         .ka-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.07); }
@@ -141,7 +141,7 @@ export default function KiraArtis() {
         .ka-cta a:hover { border-color: #bd1e24; transform: translateY(-3px); }
         .ka-cta b { display: block; font-size: 1.1rem; margin-bottom: 8px; }
         .ka-cta span { color: #aaa; font-size: 0.92rem; line-height: 1.6; }
-        .ka-cta em { display: block; color: #bd1e24; font-style: normal; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; margin-top: 12px; }
+        .ka-cta em { display: block; color: #e5484d; font-style: normal; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; margin-top: 12px; }
 
         .ka-note { font-size: 0.75rem; color: #a8a8a8; text-align: center; line-height: 1.8; max-width: 800px; margin: 10px auto 0 auto; }
 

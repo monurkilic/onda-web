@@ -12,11 +12,11 @@ export default function Contact() {
       <style dangerouslySetInnerHTML={{ __html: `
         .contact-container { max-width: 1100px; margin: 120px auto; padding: 0 20px; font-family: 'Inter', sans-serif; }
         .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 50px; align-items: start; }
-        .contact-info h2 { color: #bd1e24; font-size: 2.5rem; font-weight: 800; letter-spacing: 4px; margin-bottom: 30px; text-transform: uppercase; }
+        .contact-info h2 { color: #e5484d; font-size: 2.5rem; font-weight: 800; letter-spacing: 4px; margin-bottom: 30px; text-transform: uppercase; }
         .info-item { margin-bottom: 30px; border-left: 3px solid #bd1e24; padding-left: 15px; }
         .info-item h3 { color: #fff; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 8px; opacity: 0.75; text-transform: uppercase; }
         .info-item p, .info-item a { color: #ffffff; font-size: 1.2rem; text-decoration: none; display: block; font-weight: 600; line-height: 1.5; }
-        .info-item a:hover { color: #bd1e24; transition: 0.3s; }
+        .info-item a:hover { color: #e5484d; transition: 0.3s; }
         
         .map-wrapper { 
           margin-top: 50px; 

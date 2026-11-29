@@ -22,7 +22,7 @@ export default function BlogIndex({ posts }) {
       `}} />
 
       <main style={{ flex: 1 }}>
-        <h1 style={{ textAlign: 'center', color: '#bd1e24', margin: '120px 0 20px 0', letterSpacing: '4px', fontWeight: '800', fontSize: '2.5rem' }}>YAZILAR</h1>
+        <h1 style={{ textAlign: 'center', color: '#e5484d', margin: '120px 0 20px 0', letterSpacing: '4px', fontWeight: '800', fontSize: '2.5rem' }}>YAZILAR</h1>
         <p style={{ textAlign: 'center', color: '#f8f8f8', marginBottom: '40px', padding: '0 20px', letterSpacing: '1px', opacity: 0.8, fontWeight: '500' }}>Gayrimenkul alım-satımı, arsa ve yatırım üzerine notlarım.</p>
         
         <div className="blog-grid">
@@ -32,7 +32,7 @@ export default function BlogIndex({ posts }) {
               <div style={{ padding: '25px', flex: 1 }}>
                 <h3 style={{ color: '#ffffff', marginBottom: '15px', fontSize: '1.4rem', lineHeight: '1.4', fontWeight: '700' }}>{post.title}</h3>
                 <p style={{ color: '#ccc', fontSize: '1rem', lineHeight: '1.6', marginBottom: '20px', fontWeight: '500' }}>{post.excerpt}</p>
-                <span style={{ color: '#bd1e24', fontSize: '0.9rem', fontWeight: 'bold', letterSpacing: '1px' }}>DEVAMINI OKU →</span>
+                <span style={{ color: '#e5484d', fontSize: '0.9rem', fontWeight: 'bold', letterSpacing: '1px' }}>DEVAMINI OKU →</span>
               </div>
             </a>
           ))}

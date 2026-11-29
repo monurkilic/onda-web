@@ -24,7 +24,7 @@ export default function About() {
         
         /* Başlıklar */
         .about-title { 
-          color: #bd1e24; 
+          color: #e5484d; 
           font-size: 3.5rem; 
           font-weight: 800; 
           letter-spacing: 6px; 
@@ -51,7 +51,7 @@ export default function About() {
         }
 
         .highlight { 
-          color: #bd1e24; 
+          color: #e5484d; 
           font-weight: 800; 
         }
 
@@ -103,7 +103,7 @@ export default function About() {
         }
 
         .vision-item h3 { 
-          color: #bd1e24; 
+          color: #e5484d; 
           font-size: 1.3rem; 
           font-weight: 800; 
           margin-bottom: 20px; 
@@ -124,7 +124,7 @@ export default function About() {
           border-top: 1px solid rgba(189, 30, 36, 0.2);
           padding-top: 40px;
         }
-        .sig-name { color: #bd1e24; font-size: 1.8rem; font-weight: 800; display: block; }
+        .sig-name { color: #e5484d; font-size: 1.8rem; font-weight: 800; display: block; }
         .sig-title { color: #ffffff; font-size: 0.9rem; letter-spacing: 3px; font-weight: 600; margin-top: 5px; display: block; }
 
         @media (max-width: 768px) {

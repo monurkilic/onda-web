@@ -23,11 +23,11 @@ export default function PrivacyPolicy() {
         .kv h1 { color: #fff; font-size: 2rem; font-weight: 800; margin: 0 0 8px 0; }
         .kv .kv-date { color: #a8a8a8; font-size: 0.85rem; margin: 0 0 40px 0; }
         .kv-sec { margin-bottom: 34px; }
-        .kv-sec h2 { color: #bd1e24; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px; margin: 0 0 12px 0; }
+        .kv-sec h2 { color: #e5484d; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.5px; margin: 0 0 12px 0; }
         .kv-sec p { margin: 0 0 12px 0; }
         .kv-sec ul { margin: 0 0 12px 0; padding-left: 20px; }
         .kv-sec li { margin-bottom: 6px; }
-        .kv a { color: #bd1e24; font-weight: 600; }
+        .kv a { color: #e5484d; font-weight: 600; }
         .kv strong { color: #fff; }
         @media (max-width: 768px) { .kv { margin: 50px auto; } .kv h1 { font-size: 1.6rem; } }
       `}} />

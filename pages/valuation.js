@@ -77,10 +77,10 @@ export default function Valuation() {
 
         .kvkk-row { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0 25px 0; color: #ccc; font-size: 0.85rem; line-height: 1.6; cursor: pointer; }
         .kvkk-row input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: #bd1e24; }
-        .kvkk-row a { color: #bd1e24; font-weight: 700; }
+        .kvkk-row a { color: #e5484d; font-weight: 700; }
         .form-hint { color: #a8a8a8; font-size: 0.78rem; text-align: center; margin-top: 14px; }
         .page-title {
-          color: #bd1e24 !important;
+          color: #e5484d !important;
           font-size: 3rem;
           font-weight: 800;
           letter-spacing: 6px;
@@ -107,7 +107,7 @@ export default function Valuation() {
         }
 
         .section-label {
-          color: #bd1e24;
+          color: #e5484d;
           font-size: 0.75rem;
           font-weight: 800;
           letter-spacing: 3px;
@@ -166,7 +166,7 @@ export default function Valuation() {
         .submit-btn:disabled { opacity: 0.75; cursor: wait; }
         .submit-btn:hover { 
           background: #ffffff; 
-          color: #bd1e24;
+          color: #e5484d;
           transform: translateY(-3px);
         }
 

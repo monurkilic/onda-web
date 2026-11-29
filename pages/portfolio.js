@@ -76,7 +76,7 @@ export default function Portfolio({ properties }) {
         .p-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto 70px auto; padding: 0 20px; }
         .p-sec-title { max-width: 1200px; margin: 50px auto 30px auto; padding: 0 20px; color: #fff; font-size: 0.95rem; font-weight: 800; letter-spacing: 3px; border-left: 3px solid #bd1e24; padding-left: 14px; }
         .p-empty { max-width: 1200px; margin: 0 auto 60px auto; padding: 0 20px; color: #bbb; }
-        .p-empty a { color: #bd1e24; font-weight: 700; }
+        .p-empty a { color: #e5484d; font-weight: 700; }
         .p-card { background: #1a1a1a; border: 1px solid rgba(189, 30, 36, 0.15); text-decoration: none; transition: 0.4s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
         .p-card:hover { border-color: #bd1e24; transform: translateY(-8px); }
         .p-img { width: 100%; height: 250px; object-fit: cover; }
@@ -86,7 +86,7 @@ export default function Portfolio({ properties }) {
         .p-title { color: #fff; font-size: 1.3rem; margin: 0 0 10px 0; font-weight: 700; line-height: 1.35; }
         .p-loc { color: #d0d0d0; font-size: 0.92rem; line-height: 1.6; font-weight: 500; margin: 0; }
         .p-price { color: #fff; font-size: 1.1rem; font-weight: 900; margin: 10px 0 0 0; }
-        .p-cta { margin-top: auto; padding-top: 20px; color: #bd1e24; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; }
+        .p-cta { margin-top: auto; padding-top: 20px; color: #e5484d; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; }
 
         .p-filters { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 1200px; margin: 0 auto 10px auto; padding: 0 20px; }
         .p-filters button { background: #1a1a1a; color: #ddd; border: 1px solid rgba(255,255,255,0.15); padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: .2s; }
@@ -100,7 +100,7 @@ export default function Portfolio({ properties }) {
         }
       `}} />
 
-      <h1 style={{ textAlign: 'center', color: '#bd1e24', fontSize: 'clamp(1.8rem, 6vw, 3rem)', fontWeight: '800', margin: '120px 0 20px 0', letterSpacing: '4px', padding: '0 20px' }}>PORTFÖY VE PROJELER</h1>
+      <h1 style={{ textAlign: 'center', color: '#e5484d', fontSize: 'clamp(1.8rem, 6vw, 3rem)', fontWeight: '800', margin: '120px 0 20px 0', letterSpacing: '4px', padding: '0 20px' }}>PORTFÖY VE PROJELER</h1>
       <p style={{ textAlign: 'center', color: '#e0e0e0', marginBottom: '30px', letterSpacing: '0.5px', fontWeight: '500', padding: '0 20px' }}>Güncel ilanlarım ve Keller Williams Borsa ofisinin pazarladığı projeler.</p>
 
       <div className="p-filters" role="tablist" aria-label="Portföy filtresi">

@@ -33,9 +33,9 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
 
       <style dangerouslySetInnerHTML={{ __html: `
         .pj { max-width: 1100px; margin: 100px auto; padding: 0 20px; color: #fff; }
-        .pj-badge { display: inline-block; background: rgba(189,30,36,0.15); color: #bd1e24; border: 1px solid #bd1e24; padding: 6px 14px; font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; border-radius: 20px; text-transform: uppercase; margin-bottom: 18px; }
+        .pj-badge { display: inline-block; background: rgba(189,30,36,0.15); color: #e5484d; border: 1px solid #bd1e24; padding: 6px 14px; font-size: 0.72rem; font-weight: 800; letter-spacing: 1px; border-radius: 20px; text-transform: uppercase; margin-bottom: 18px; }
         .pj h1 { font-size: 2.6rem; font-weight: 800; margin: 0 0 8px 0; }
-        .pj-loc { color: #bd1e24; letter-spacing: 2px; font-weight: 600; margin: 0 0 30px 0; }
+        .pj-loc { color: #e5484d; letter-spacing: 2px; font-weight: 600; margin: 0 0 30px 0; }
 
         .pj-gallery { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; height: 480px; border-radius: 6px; overflow: hidden; margin-bottom: 40px; }
         .pj-gallery img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: filter 0.3s; display: block; }
@@ -47,19 +47,26 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
         .lb-cap { position: absolute; bottom: 52px; color: #eee; font-size: 0.85rem; text-align: center; padding: 0 20px; }
 
         .pj-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
-        .pj-text p { color: #ddd; line-height: 1.8; font-size: 1.05rem; font-weight: 500; margin: 0 0 18px 0; }
+        .pj-text { background: #f7f5f2; color: #2a2a2a; padding: 36px 38px; border-radius: 6px; }
+        .pj-text p { color: #2a2a2a; line-height: 1.8; font-size: 1.05rem; font-weight: 400; margin: 0 0 18px 0; }
+        .pj-text p:last-of-type { margin-bottom: 0; }
+        .pj-text .pj-facts { background: #ffffff; border: 1px solid #e6e0da; }
+        .pj-text .pj-facts h2 { color: #bd1e24; }
+        .pj-text .pj-row { border-bottom-color: #eeeae6; }
+        .pj-text .pj-row span:first-child { color: #666666; }
+        .pj-text .pj-row span:last-child { color: #111111; }
 
         .pj-facts { background: #1a1a1a; border: 1px solid rgba(189,30,36,0.2); padding: 28px; }
-        .pj-facts h2 { color: #bd1e24; font-size: 0.85rem; letter-spacing: 2px; margin: 0 0 18px 0; }
+        .pj-facts h2 { color: #e5484d; font-size: 0.85rem; letter-spacing: 2px; margin: 0 0 18px 0; }
         .pj-row { display: flex; justify-content: space-between; gap: 15px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 0.92rem; }
         .pj-row:last-child { border: none; }
-        .pj-row span:first-child { color: #999; }
+        .pj-row span:first-child { color: #b5b5b5; }
         .pj-row span:last-child { font-weight: 700; text-align: right; }
 
         .pj-actions { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
         .pj-wa { display: block; text-align: center; background: #25D366; color: #fff; padding: 18px; text-decoration: none; font-weight: 800; letter-spacing: 1px; border-radius: 4px; transition: 0.3s; }
         .pj-wa:hover { background: #1ebe5b; }
-        .pj-ig { display: block; text-align: center; border: 1px solid #bd1e24; color: #bd1e24; padding: 16px; text-decoration: none; font-weight: 800; letter-spacing: 1px; border-radius: 4px; transition: 0.3s; }
+        .pj-ig { display: block; text-align: center; border: 1px solid #bd1e24; color: #e5484d; padding: 16px; text-decoration: none; font-weight: 800; letter-spacing: 1px; border-radius: 4px; transition: 0.3s; }
         .pj-ig:hover { background: #bd1e24; color: #fff; }
 
         .pj-alert { margin: 16px 0 0 0; padding: 12px 14px; background: rgba(189,30,36,0.08); border-left: 3px solid #bd1e24; color: #ddd; font-size: 0.8rem; line-height: 1.6; }
@@ -78,6 +85,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
         @media (max-width: 768px) {
           .pj { margin: 50px auto; }
           .pj h1 { font-size: 1.9rem; }
+          .pj-text { padding: 24px 20px; }
           .pj-gallery { grid-template-columns: 1fr; height: 280px; }
           .pj-side { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; height: 120px; }
           .pj-gallery { height: auto; grid-template-rows: 260px auto; }
