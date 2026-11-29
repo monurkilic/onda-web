@@ -1,6 +1,11 @@
 import Head from 'next/head';
 import { waLink } from '../lib/whatsapp';
 
+const OFFICES = [
+  { name: 'Beytepe Ofisi', address: 'Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara', query: 'Keller Williams Borsa Beytepe, Kanuni Sultan Süleyman Bulvarı 18, Çankaya, Ankara' },
+  { name: 'Oran Ofisi (One Tower)', address: 'Oran Mah. Kudüs Cad. No: 6/A, Daire: 16-01, Çankaya/Ankara', query: 'One Tower, Kudüs Caddesi 6, Oran, Çankaya, Ankara' },
+];
+
 export default function Contact() {
   return (
     <>
@@ -18,10 +23,15 @@ export default function Contact() {
         .info-item p, .info-item a { color: #ffffff; font-size: 1.2rem; text-decoration: none; display: block; font-weight: 600; line-height: 1.5; }
         .info-item a:hover { color: #e5484d; transition: 0.3s; }
         
+        .offices { margin-top: 50px; display: flex; flex-direction: column; gap: 28px; }
+        .office { border: 1px solid rgba(189,30,36,0.25); border-radius: 4px; overflow: hidden; background: #1a1a1a; }
+        .office-info { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 18px; flex-wrap: wrap; }
+        .office-info b { display: block; font-size: 1rem; margin-bottom: 4px; }
+        .office-info span { display: block; font-size: 0.85rem; color: #c4c4c4; line-height: 1.5; max-width: 340px; }
+        .office-dir { background: #bd1e24; color: #fff; text-decoration: none; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; padding: 12px 16px; border-radius: 4px; white-space: nowrap; }
+        .office-dir:hover { background: #a0181d; }
         .map-wrapper { 
-          margin-top: 50px; 
-          border: 1px solid rgba(189,30,36,0.25); 
-          height: 450px; 
+          height: 240px; 
           overflow: hidden;
           border-radius: 4px;
           filter: grayscale(1) invert(0.9) contrast(1.2); /* Karanlık tema uyumu */
@@ -32,7 +42,8 @@ export default function Contact() {
           .contact-container { margin: 60px auto; }
           .contact-grid { grid-template-columns: 1fr; gap: 40px; }
           .contact-info h2 { font-size: 1.8rem; }
-          .map-wrapper { height: 350px; margin-top: 20px; }
+          .map-wrapper { height: 220px; }
+          .offices { margin-top: 10px; }
           .info-item p, .info-item a { font-size: 1.1rem; }
         }
       `}} />
@@ -83,14 +94,22 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* GOOGLE MAPS */}
-          <div className="map-wrapper">
-             <iframe 
-                src="https://maps.google.com/maps?q=Keller%20Williams%20Borsa%20Beytepe&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-                allowFullScreen="" 
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade">
-             </iframe>
+          {/* OFİSLER: harita + yol tarifi */}
+          <div className="offices">
+            {OFFICES.map((o) => (
+              <div className="office" key={o.name}>
+                <div className="map-wrapper">
+                  <iframe title={`${o.name} ofisi haritası`} src={`https://maps.google.com/maps?q=${encodeURIComponent(o.query)}&t=&z=15&ie=UTF8&iwloc=&output=embed`} allowFullScreen="" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+                <div className="office-info">
+                  <div>
+                    <b>{o.name}</b>
+                    <span>{o.address}</span>
+                  </div>
+                  <a className="office-dir" href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.query)}`} target="_blank" rel="noreferrer">YOL TARİFİ AL →</a>
+                </div>
+              </div>
+            ))}
           </div>
 
         </div>

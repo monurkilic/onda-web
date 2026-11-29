@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import { Inter } from 'next/font/google';
 import Layout from '../components/Layout';
+
+// Yazı tipi sitenin kendi dosyalarından sunulur (Google'a ek istek yok, sayfalar daha hafif)
+const inter = Inter({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700', '800', '900'], display: 'swap' });
 
 // Kendi ziyaretlerini istatistikten çıkarmak için: siteyi bir kez
 // ?analitik=kapat ile aç (tekrar açmak için ?analitik=ac). Ayar o tarayıcıda saklanır.
@@ -20,6 +24,7 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <Layout>
+      <style dangerouslySetInnerHTML={{ __html: `:root{--font-inter:${inter.style.fontFamily};}` }} />
       <Component {...pageProps} />
       <Analytics beforeSend={(event) => (isDisabled() ? null : event)} />
     </Layout>

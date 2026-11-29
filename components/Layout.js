@@ -111,7 +111,7 @@ export default function Layout({ children }) {
 
       <style dangerouslySetInnerHTML={{ __html: `
         html, body, #__next, * { 
-          font-family: 'Inter', sans-serif !important;
+          font-family: var(--font-inter), 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
           box-sizing: border-box;
           -webkit-font-smoothing: antialiased;
         }

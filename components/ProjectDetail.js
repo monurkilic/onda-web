@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Head from 'next/head';
 import { waLink } from '../lib/whatsapp';
+import { allItems } from '../data/projects';
 
 const SITE_URL = 'https://www.monurkilic.com';
 
@@ -13,6 +14,9 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
   const whatsappMessage = isListing
     ? `Merhaba Onur Bey, web sitenizdeki "${project.title}" (${project.location}) ilanıyla ilgili bilgi almak istiyorum.`
     : `Merhaba Onur Bey, web sitenizdeki "${project.title}" (${project.location}) projesiyle ilgili fiyat ve sunum bilgisi almak istiyorum.`;
+  const shareText = `${project.title} (${project.location}): ${SITE_URL}${pagePath}`;
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+  const others = allItems.filter((x) => x.slug !== project.slug).slice(0, 3);
   const whatsappUrl = waLink(`${isListing ? 'ilan' : 'proje'}/${project.slug}`, whatsappMessage);
   const shareDescription = `${project.type} · ${project.location} · ${project.summary}`;
 
@@ -68,6 +72,22 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
         .pj-wa:hover { background: #1ebe5b; }
         .pj-ig { display: block; text-align: center; border: 1px solid #bd1e24; color: #e5484d; padding: 16px; text-decoration: none; font-weight: 800; letter-spacing: 1px; border-radius: 4px; transition: 0.3s; }
         .pj-ig:hover { background: #bd1e24; color: #fff; }
+
+        .pj-share { display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 15px; text-decoration: none; font-weight: 800; letter-spacing: 1px; border-radius: 4px; transition: 0.3s; font-size: 0.9rem; }
+        .pj-share:hover { border-color: #25D366; color: #25D366; }
+
+        .pj-others { margin-top: 80px; border-top: 1px solid rgba(189,30,36,0.25); padding-top: 50px; }
+        .pj-others h2 { font-size: 0.95rem; letter-spacing: 3px; font-weight: 800; margin: 0 0 28px 0; border-left: 3px solid #bd1e24; padding-left: 14px; }
+        .pj-others-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+        .pj-other { display: flex; flex-direction: column; background: #1a1a1a; border: 1px solid rgba(189,30,36,0.15); text-decoration: none; color: #fff; transition: 0.3s; }
+        .pj-other:hover { border-color: #bd1e24; transform: translateY(-4px); }
+        .pj-other img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .pj-other div { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; }
+        .pj-other b { font-size: 1.05rem; line-height: 1.35; }
+        .pj-other-type { font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #e5484d; }
+        .pj-other-loc { font-size: 0.85rem; color: #c4c4c4; }
+        .pj-others-all { display: inline-block; margin-top: 26px; color: #e5484d; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; text-decoration: none; }
+        @media (max-width: 900px) { .pj-others-grid { grid-template-columns: 1fr; } .pj-other { flex-direction: row; } .pj-other img { width: 130px; height: auto; min-height: 110px; } }
 
         .pj-alert { margin: 16px 0 0 0; padding: 12px 14px; background: rgba(189,30,36,0.08); border-left: 3px solid #bd1e24; color: #ddd; font-size: 0.8rem; line-height: 1.6; }
         .pj-note { color: #a0a0a0; font-size: 0.75rem; line-height: 1.7; margin-top: 30px; }
@@ -140,12 +160,35 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
               {project.instagramUrl && (
                 <a href={project.instagramUrl} target="_blank" rel="noreferrer" className="pj-ig">TANITIM VİDEOSUNU İZLE</a>
               )}
+              <a href={shareUrl} target="_blank" rel="noreferrer" className="pj-share">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
+                YAKININLA PAYLAŞ
+              </a>
             </div>
             <p className="pj-note">
               {project.note || 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Bilgiler genel tanıtım amaçlıdır; güncel fiyat, pay durumu ve tapu detayları için iletişime geçiniz.'}
             </p>
           </aside>
         </div>
+
+        {others.length > 0 && (
+          <section className="pj-others">
+            <h2>DİĞER PROJELER VE İLANLAR</h2>
+            <div className="pj-others-grid">
+              {others.map((o) => (
+                <a key={o.slug} href={o.kind === 'ilan' ? `/portfolio/${o.slug}` : `/projects/${o.slug}`} className="pj-other">
+                  <img src={o.cover} alt={o.title} loading="lazy" />
+                  <div>
+                    <span className="pj-other-type">{o.type}</span>
+                    <b>{o.title}</b>
+                    <span className="pj-other-loc">{o.location}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+            <a href="/portfolio" className="pj-others-all">TÜM PORTFÖYÜ GÖR →</a>
+          </section>
+        )}
       </main>
 
       {openIndex !== null && (
