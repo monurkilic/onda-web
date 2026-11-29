@@ -27,6 +27,9 @@ function normalizeBody(body) {
   body.forEach((block) => {
     const hasBreak = block?._type === 'block' && !block.listItem &&
       (block.children || []).some((c) => typeof c.text === 'string' && c.text.includes('\n'));
+    const isEmpty = block?._type === 'block' && !block.listItem &&
+      !(block.children || []).some((c) => (c.text || '').trim());
+    if (isEmpty) return;
     if (!hasBreak) { out.push(block); return; }
     const lines = [[]];
     block.children.forEach((child) => {
