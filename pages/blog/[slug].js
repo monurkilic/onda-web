@@ -15,6 +15,38 @@ const urlFor = (source) => (source ? builder.image(source) : null);
 
 // Yazı içindeki linkler: site içi linkler aynı sekmede, dış linkler ve WhatsApp yeni sekmede açılır
 const SITE_HOST = /^https?:\/\/(www\.)?monurkilic\.com/i;
+// Studio'ya düz metin yapıştırılınca tek bloğa birleşen satırları ayırır:
+// her satır ayrı paragraf, "- " ile başlayan satırlar madde işareti olur.
+function normalizeBody(body) {
+  if (!Array.isArray(body)) return body;
+  const out = [];
+  body.forEach((block) => {
+    const hasBreak = block?._type === 'block' && !block.listItem &&
+      (block.children || []).some((c) => typeof c.text === 'string' && c.text.includes('\n'));
+    if (!hasBreak) { out.push(block); return; }
+    const lines = [[]];
+    block.children.forEach((child) => {
+      const parts = String(child.text ?? '').split('\n');
+      parts.forEach((part, i) => {
+        if (i > 0) lines.push([]);
+        if (part) lines[lines.length - 1].push({ ...child, _key: `${child._key}-${lines.length}-${i}`, text: part });
+      });
+    });
+    lines.forEach((spans, i) => {
+      if (!spans.length || !spans.map((x) => x.text).join('').trim()) return;
+      const isItem = /^\s*[-•]\s+/.test(spans[0].text);
+      if (isItem) spans[0] = { ...spans[0], text: spans[0].text.replace(/^\s*[-•]\s+/, '') };
+      out.push({
+        ...block,
+        _key: `${block._key}-${i}`,
+        children: spans,
+        ...(isItem ? { listItem: 'bullet', level: 1, style: 'normal' } : {}),
+      });
+    });
+  });
+  return out;
+}
+
 const ptComponents = {
   marks: {
     link: ({ value, children }) => {
@@ -133,7 +165,7 @@ export default function PostDetail({ post }) {
         )}
 
         <article className="post-content">
-          <PortableText value={post.body} components={ptComponents} />
+          <PortableText value={normalizeBody(post.body)} components={ptComponents} />
         </article>
 
         <footer className="post-footer">
