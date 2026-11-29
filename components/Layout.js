@@ -85,6 +85,16 @@ export default function Layout({ children }) {
     if (l.children) return l.children.some((c) => router.pathname.startsWith(c.href));
     return router.pathname.startsWith(l.href);
   };
+  // Mobil menü açıkken sayfa kaymasın; Esc ile kapansın
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => { if (e.key === 'Escape') setIsMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', onKey); };
+  }, [isMenuOpen]);
+
   const getLinkColor = (path) => (isActive(typeof path === 'string' ? { href: path } : path) ? '#bd1e24' : '#cccccc');
   const footerLinks = [HOME_LINK, ...NAV_LINKS.flatMap((l) => (l.children ? l.children.map((c) => ({ href: c.href, label: c.label.toLocaleUpperCase('tr-TR') })) : [l])), CTA_LINK];
 
@@ -156,7 +166,24 @@ export default function Layout({ children }) {
         .to-top { position: fixed; right: 29px; bottom: 94px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: rgba(26,26,26,0.92); color: #fff; font-size: 1.2rem; font-weight: 700; cursor: pointer; z-index: 8000; opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.3s, transform 0.3s, background 0.3s; }
         .to-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
         .to-top:hover { background: #bd1e24; border-color: #bd1e24; }
-        @media (max-width: 768px) { .to-top { right: 21px; bottom: 82px; } }
+        @media (max-width: 768px) { .to-top { right: 16px; bottom: 78px; width: 40px; height: 40px; } }
+
+        /* Mobil alt çubuk: Ara · WhatsApp · Değerleme */
+        .m-bar { display: none; }
+        @media (max-width: 768px) {
+          .m-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 8500; background: #161616; border-top: 1px solid rgba(189,30,36,0.35); padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 20px rgba(0,0,0,0.4); }
+          .m-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 9px 4px 10px; color: #fff; text-decoration: none; font-size: 0.68rem; font-weight: 800; letter-spacing: 1px; min-height: 58px; }
+          .m-bar a span { font-size: 1.15rem; line-height: 1; }
+          .m-bar a + a { border-left: 1px solid rgba(255,255,255,0.08); }
+          .m-bar-wa { color: #25D366 !important; }
+          .m-bar-cta { background: #bd1e24; }
+          .wa-float { display: none !important; }
+          .site-footer { padding-bottom: 110px !important; }
+        }
+
+        /* Mobil menü kapatma */
+        .menu-close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #fff; font-size: 1.3rem; border-radius: 50%; cursor: pointer; }
+        .menu-close:hover { border-color: #bd1e24; color: #bd1e24; }
         
         @media (max-width: 1100px) {
           .desktop-nav { display: none !important; }
@@ -191,7 +218,7 @@ export default function Layout({ children }) {
           </a>
         </div>
 
-        <div className="hamburger" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+        <div className="hamburger" role="button" tabIndex={0} aria-label="Menüyü aç" aria-expanded={isMenuOpen} onClick={() => setIsMenuOpen(!isMenuOpen)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setIsMenuOpen(!isMenuOpen); }}>
           <div style={{transform: isMenuOpen ? 'rotate(45deg) translate(5px, 6px)' : 'none'}}></div>
           <div style={{opacity: isMenuOpen ? 0 : 1}}></div>
           <div style={{transform: isMenuOpen ? 'rotate(-45deg) translate(5px, -6px)' : 'none'}}></div>
@@ -199,7 +226,8 @@ export default function Layout({ children }) {
       </nav>
 
       {/* MOBİL PANEL */}
-      <div className={`mobile-overlay ${isMenuOpen ? 'active' : ''}`}>
+      <div className={`mobile-overlay ${isMenuOpen ? 'active' : ''}`} aria-hidden={!isMenuOpen} onClick={(e) => { if (e.target === e.currentTarget) setIsMenuOpen(false); }}>
+        <button type="button" className="menu-close" aria-label="Menüyü kapat" onClick={() => setIsMenuOpen(false)}>✕</button>
         {[HOME_LINK, ...NAV_LINKS].map((l) => l.children ? (
           <div key={l.href} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px'}}>
             <span style={{color: getLinkColor(l), fontSize: '1.25rem', fontWeight: '900', letterSpacing: '1px'}}>{l.label}</span>
@@ -219,7 +247,7 @@ export default function Layout({ children }) {
       <main style={{flex: 1}}>{children}</main>
 
       {/* FOOTER SECTION - Bütünsel ve Senkronize Yeni Yapı */}
-      <footer style={{padding: '60px 20px', borderTop: '1px solid rgba(189,30,36,0.1)', textAlign: 'center', background: '#161616', marginTop: '40px'}}>
+      <footer className="site-footer" style={{padding: '60px 20px', borderTop: '1px solid rgba(189,30,36,0.1)', textAlign: 'center', background: '#161616', marginTop: '40px'}}>
         <div style={{marginBottom: '30px'}}><SocialIcons size={24} /></div>
         
         {/* İsimleri senkronize edilmiş, pürüzsüz animasyonlu şık footer sitemapi */}
@@ -229,18 +257,28 @@ export default function Layout({ children }) {
           ))}
         </div>
 
-        <p style={{fontSize: '0.72rem', opacity: 0.6, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.8', margin: '0 0 10px 0'}}>
+        <p style={{fontSize: '0.75rem', opacity: 0.8, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.8', margin: '0 0 10px 0'}}>
           M. Onur Kılıç · Keller Williams Borsa · MYK Seviye 5 Sorumlu Emlak Danışmanı belgesi · Belge No: {MYK_BELGE_NO}<br />
           Ofisler: Beytepe, Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara · One Tower, Oran Mah. Kudüs Cad. No: 6/A, Daire: 16-01, Çankaya/Ankara
           {KW_YETKI_BELGE_NO && <><br />İlanlar Keller Williams Borsa yetkisiyle yayınlanır · Yetki Belgesi No: {KW_YETKI_BELGE_NO}</>}
         </p>
-        <p style={{fontSize: '0.72rem', opacity: 0.5, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.7'}}>
+        <p style={{fontSize: '0.75rem', opacity: 0.7, letterSpacing: '0.5px', fontWeight: '500', lineHeight: '1.7'}}>
           Her Keller Williams ofisi bağımsız mülkiyet ve işletmedir. <br />
           © {new Date().getFullYear()} M. Onur Kılıç · <a href="/privacy-policy" style={{color: 'inherit'}}>Gizlilik ve KVKK Aydınlatma Metni</a>
         </p>
       </footer>
 
       {!router.pathname.startsWith('/studio') && !router.pathname.startsWith('/wa') && <FloatingWhatsapp pathname={router.asPath} />}
+      {!router.pathname.startsWith('/studio') && !router.pathname.startsWith('/wa') && (
+        <nav className="m-bar" aria-label="Hızlı iletişim">
+          <a href="tel:+905416406909"><span aria-hidden="true">📞</span>ARA</a>
+          <a href={waLink('alt-cubuk')} target="_blank" rel="noreferrer" className="m-bar-wa"
+            onClick={(e) => { e.currentTarget.href = waLink('alt-cubuk', buildWhatsappMessage(router.asPath)); }}>
+            <span aria-hidden="true">💬</span>WHATSAPP
+          </a>
+          <a href="/valuation" className="m-bar-cta"><span aria-hidden="true">🏠</span>DEĞERLEME</a>
+        </nav>
+      )}
       {!router.pathname.startsWith('/studio') && (
         <button
           type="button"

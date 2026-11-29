@@ -119,7 +119,7 @@ export default function PostDetail({ post }) {
         .post-header { margin-bottom: 50px; text-align: left; }
         .post-category { color: #bd1e24; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 15px; display: block; }
         .post-title { font-size: 3rem; font-weight: 800; line-height: 1.2; letter-spacing: -1px; margin-bottom: 20px; }
-        .post-date { color: #8e8e8e; font-size: 0.9rem; font-weight: 500; }
+        .post-date { color: #a8a8a8; font-size: 0.9rem; font-weight: 500; }
 
         .main-hero-img { width: 100%; height: auto; border-radius: 4px; margin-bottom: 60px; border: 1px solid rgba(189, 30, 36, 0.2); }
 

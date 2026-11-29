@@ -6,6 +6,7 @@
 const projects = [
   {
     slug: 'hazer-yasam',
+    tags: ['ankara', 'arsa'],
     title: 'Hazer Yaşam',
     type: 'Kooperatif Arsa Payı',
     location: 'Ankara / Polatlı / Kargalı',
@@ -39,6 +40,7 @@ const projects = [
   },
   {
     slug: 'ingiltere-hartlepool',
+    tags: ['yurtdisi', 'konut'],
     title: 'İngiltere Hartlepool Kurumsal Kiracılı Konut',
     type: 'Sterlin Bazlı Kira Geliri',
     location: 'İngiltere / Hartlepool',
@@ -68,6 +70,7 @@ const projects = [
   },
   {
     slug: 'infinity-candarli',
+    tags: ['konut'],
     title: 'Infinity Çandarlı',
     type: '1+1 ve 2+1 Rezidans',
     location: 'İzmir / Dikili / Çandarlı',
@@ -108,6 +111,7 @@ const projects = [
   },
   {
     slug: 'montenegro-zeta',
+    tags: ['yurtdisi', 'arsa'],
     title: 'Montenegro Zeta',
     type: 'Avrupa’da Arsa Hissesi',
     location: 'Karadağ (Montenegro) / Zeta',
@@ -145,6 +149,7 @@ const projects = [
 export const listings = [
   {
     slug: 'golbasi-koparan-sur-yasam',
+    tags: ['ankara', 'arsa'],
     // Eski Sanity ilanı; bu adrese gelenler yeni sayfaya yönlendirilir.
     legacySanitySlug: 'ankara-goelbasi-koparan-da-gelecegin-yatirimi-kooperatif-hissedi',
     title: 'Gölbaşı Koparan’da 500 m² Kooperatif Hissesi',

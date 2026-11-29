@@ -86,7 +86,7 @@ function PropertyDetail({ property }) {
         /* Bilgi Alanları - KW Siyahı ve Kırmızısı */
         .spec-bar { display: flex; justify-content: space-between; background: #1a1a1a; padding: 30px; border: 1px solid rgba(189,30,36,0.2); margin-bottom: 40px; }
         .spec-item { text-align: center; }
-        .spec-label { display: block; color: #8e8e8e; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 5px; }
+        .spec-label { display: block; color: #a8a8a8; font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 5px; }
         .spec-val { color: #bd1e24; font-size: 1.1rem; font-weight: bold; }
 
         /* Rasyonel Pazar Analizi Raporu */
@@ -144,7 +144,7 @@ function PropertyDetail({ property }) {
             ))}
           </div>
         </div>
-        <p style={{ textAlign: 'right', fontSize: '0.8rem', color: '#8e8e8e', cursor: 'pointer' }} onClick={() => setIsOpen(true)}>+ Tüm Fotoğrafları Gör</p>
+        <p style={{ textAlign: 'right', fontSize: '0.8rem', color: '#a8a8a8', cursor: 'pointer' }} onClick={() => setIsOpen(true)}>+ Tüm Fotoğrafları Gör</p>
 
         {/* Teknik Bilgi Çubuğu */}
         <div className="spec-bar">

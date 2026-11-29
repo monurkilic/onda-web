@@ -151,14 +151,14 @@ export default function Tools() {
 
         .tool-card { background: #1a1a1a; border: 2px solid rgba(189, 30, 36, 0.15); padding: 45px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin-bottom: 40px; }
         .tool-header { color: #bd1e24; font-size: 1.3rem; font-weight: 800; letter-spacing: 2px; margin: 0 0 35px 0; border-bottom: 1px solid rgba(189, 30, 36, 0.2); padding-bottom: 15px; text-transform: uppercase; }
-        .sub-header { color: #fff; opacity: 0.55; font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 10px 0 18px 0; }
+        .sub-header { color: #fff; opacity: 0.75; font-size: 0.72rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 10px 0 18px 0; }
 
         .rent-layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
         .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
 
         .input-group { margin-bottom: 22px; }
         .input-group label { display: block; font-size: 0.72rem; font-weight: 800; color: #ffffff; letter-spacing: 1.5px; margin-bottom: 9px; text-transform: uppercase; }
-        .input-group small { display: block; color: #888; font-size: 0.72rem; margin-top: 6px; line-height: 1.4; }
+        .input-group small { display: block; color: #a8a8a8; font-size: 0.72rem; margin-top: 6px; line-height: 1.4; }
         .input-group input { width: 100%; padding: 14px; background: #111111; border: 1px solid rgba(189, 30, 36, 0.2); color: #fff; font-size: 1.05rem; font-weight: 600; outline: none; transition: 0.3s; border-radius: 2px; }
         .input-group input:focus { border-color: #bd1e24; background: #1a1a1a; }
 
@@ -185,7 +185,7 @@ export default function Tools() {
         .kira-banner:hover { border-color: #bd1e24; }
         .kira-banner em { font-style: normal; color: #bd1e24; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; }
 
-        .disclaimer { font-size: 0.75rem; color: #888; margin-top: 20px; text-align: center; line-height: 1.8; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .disclaimer { font-size: 0.75rem; color: #a8a8a8; margin-top: 20px; text-align: center; line-height: 1.8; max-width: 800px; margin-left: auto; margin-right: auto; }
 
         @media (max-width: 900px) {
           .rent-layout, .loan-layout { grid-template-columns: 1fr; gap: 25px; }

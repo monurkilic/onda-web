@@ -109,7 +109,7 @@ export default function KiraArtis() {
         .ka-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
         .ka-group { margin-bottom: 22px; }
         .ka-group label { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; margin-bottom: 9px; text-transform: uppercase; }
-        .ka-group small { display: block; color: #888; font-size: 0.75rem; margin-top: 6px; line-height: 1.5; }
+        .ka-group small { display: block; color: #a8a8a8; font-size: 0.75rem; margin-top: 6px; line-height: 1.5; }
         .ka-group input[type=text], .ka-group input[type=number] { width: 100%; padding: 14px; background: #111; border: 1px solid rgba(189,30,36,0.25); color: #fff; font-size: 1.15rem; font-weight: 700; outline: none; border-radius: 2px; }
         .ka-group input:focus { border-color: #bd1e24; }
         .ka-group input:disabled { opacity: 0.6; }
@@ -143,7 +143,7 @@ export default function KiraArtis() {
         .ka-cta span { color: #aaa; font-size: 0.92rem; line-height: 1.6; }
         .ka-cta em { display: block; color: #bd1e24; font-style: normal; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; margin-top: 12px; }
 
-        .ka-note { font-size: 0.75rem; color: #888; text-align: center; line-height: 1.8; max-width: 800px; margin: 10px auto 0 auto; }
+        .ka-note { font-size: 0.75rem; color: #a8a8a8; text-align: center; line-height: 1.8; max-width: 800px; margin: 10px auto 0 auto; }
 
         @media (max-width: 800px) {
           .ka-page { margin: 60px auto; }

@@ -18,6 +18,7 @@ const DOORS = [
   { href: '/valuation', kicker: 'SATIŞ', title: 'Mülkümü satmak istiyorum', text: 'Mülkünüzün bilgilerini paylaşın, piyasa verisiyle ücretsiz değerleme ve satış planı hazırlayayım.', cta: 'Ücretsiz değerleme iste' },
   { href: '/portfolio', kicker: 'YATIRIM', title: 'Yatırım arıyorum', text: 'Ankara’daki ilanlarım ve Keller Williams Borsa’nın yurt içi ve yurt dışı projeleri tek sayfada.', cta: 'Portföyü incele' },
   { href: '/tools', kicker: 'HESAP', title: 'Getirisini hesaplamak istiyorum', text: 'Tapu harcı, hizmet bedeli ve giderler dahil net kira getirisini ve kredi taksitini hesaplayın.', cta: 'Hesaplayıcıyı aç' },
+  { href: '/kira-artis-hesaplama', kicker: 'KİRA', title: 'Kiram ne kadar artacak?', text: 'Bu ay kira sözleşmesi yenilenenler için yasal artış üst sınırını ve yeni kirayı saniyeler içinde görün.', cta: 'Kira artışını hesapla' },
 ];
 
 const PERSON_JSONLD = {
@@ -130,7 +131,7 @@ export default function Home({ posts, igPosts, properties }) {
         .trust-strip span::before { content: '✓'; color: #bd1e24; margin-right: 8px; font-weight: 900; }
 
         /* 3 kapı */
-        .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1200px; margin: 90px auto; padding: 0 20px; }
+        .doors { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 90px auto; padding: 0 20px; }
         .door { display: flex; flex-direction: column; background: #1a1a1a; border: 1px solid rgba(189,30,36,0.15); border-radius: 4px; padding: 34px 30px; text-decoration: none; transition: border-color 0.4s, transform 0.4s; }
         .door:hover { border-color: #bd1e24; transform: translateY(-5px); }
         .door-kicker { color: #bd1e24; font-size: 0.72rem; font-weight: 800; letter-spacing: 3px; margin-bottom: 14px; }
@@ -209,7 +210,7 @@ export default function Home({ posts, igPosts, properties }) {
         .view-all-btn:hover { background: #bd1e24; color: #fff; transform: scale(1.02); }
 
 
-        @media (max-width: 960px) { .doors { grid-template-columns: 1fr; max-width: 640px; } }
+        @media (max-width: 1100px) { .doors { grid-template-columns: repeat(2, 1fr); max-width: 900px; } }
         @media (max-width: 768px) { 
           .profile-section { grid-template-columns: 1fr; gap: 30px; margin: 60px auto; }
           .profile-img-box { height: 350px; }

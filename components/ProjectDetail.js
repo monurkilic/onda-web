@@ -63,7 +63,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
         .pj-ig:hover { background: #bd1e24; color: #fff; }
 
         .pj-alert { margin: 16px 0 0 0; padding: 12px 14px; background: rgba(189,30,36,0.08); border-left: 3px solid #bd1e24; color: #ddd; font-size: 0.8rem; line-height: 1.6; }
-        .pj-note { color: #777; font-size: 0.75rem; line-height: 1.7; margin-top: 30px; }
+        .pj-note { color: #a0a0a0; font-size: 0.75rem; line-height: 1.7; margin-top: 30px; }
 
         .lb { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; }
         .lb img { max-width: 92vw; max-height: 82vh; object-fit: contain; }

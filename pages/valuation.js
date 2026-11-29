@@ -19,9 +19,13 @@ export default function Valuation() {
     kvkk: false
   });
 
+  const [sending, setSending] = useState(false);
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.kvkk) return;
+    if (!formData.kvkk || sending) return;
+    setSending(true);
+    setTimeout(() => setSending(false), 4000);
     const rows = [
       ['Müşteri', formData.name],
       ['Tel', formData.phone],
@@ -74,7 +78,7 @@ export default function Valuation() {
         .kvkk-row { display: flex; gap: 12px; align-items: flex-start; margin: 10px 0 25px 0; color: #ccc; font-size: 0.85rem; line-height: 1.6; cursor: pointer; }
         .kvkk-row input { width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; accent-color: #bd1e24; }
         .kvkk-row a { color: #bd1e24; font-weight: 700; }
-        .form-hint { color: #888; font-size: 0.78rem; text-align: center; margin-top: 14px; }
+        .form-hint { color: #a8a8a8; font-size: 0.78rem; text-align: center; margin-top: 14px; }
         .page-title {
           color: #bd1e24 !important;
           font-size: 3rem;
@@ -159,6 +163,7 @@ export default function Valuation() {
           text-transform: uppercase;
         }
 
+        .submit-btn:disabled { opacity: 0.75; cursor: wait; }
         .submit-btn:hover { 
           background: #ffffff; 
           color: #bd1e24;
@@ -272,7 +277,8 @@ export default function Valuation() {
               </span>
             </label>
 
-            <button type="submit" className="submit-btn">TALEBİ WHATSAPP İLE GÖNDER</button>
+            <button type="submit" className="submit-btn" disabled={sending} aria-busy={sending}>{sending ? 'WHATSAPP AÇILIYOR…' : 'TALEBİ WHATSAPP İLE GÖNDER'}</button>
+            {sending && <p className="form-hint" role="status">WhatsApp yeni sekmede açılıyor. Mesajınız hazır, sadece "Gönder"e basmanız yeterli.</p>}
             <p className="form-hint">Butona bastığınızda bilgileriniz WhatsApp’ta hazır mesaj olarak açılır; göndermeden önce kontrol edebilirsiniz.</p>
           </form>
         </div>
