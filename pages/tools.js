@@ -327,7 +327,7 @@ export default function Tools() {
 
         <p className="disclaimer">
           * Bu hesaplayıcı genel bilgilendirme amaçlıdır ve yatırım tavsiyesi değildir. Kira gelir vergisi, aidat, kira artışları, değer artışı ve enflasyon hesaba katılmamıştır. Kredi hesabına BSMV/KKDF ve dosya masrafları dahil değildir.<br />
-          Gerçek bir yatırım kararı için mülk bazlı "Rasyonel Pazar Analizi" raporu almanız önerilir.
+          Gerçek bir yatırım kararı için mülke özel değerleme yaptırmanız önerilir.
         </p>
       </main>
     </>

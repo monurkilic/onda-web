@@ -26,9 +26,9 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
         <meta name="description" content={shareDescription} />
         <meta property="og:title" content={`${project.title} | M. Onur Kılıç`} />
         <meta property="og:description" content={shareDescription} />
-        <meta property="og:type" content="website" />
+        <meta key="og:type" property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}${pagePath}`} />
-        <meta property="og:image" content={`${SITE_URL}${project.cover}`} />
+        <meta key="og:image" property="og:image" content={`${SITE_URL}${project.cover}`} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `

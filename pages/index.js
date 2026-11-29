@@ -78,9 +78,9 @@ export default function Home({ posts, igPosts, properties }) {
         <meta property="og:title" content="M. Onur Kılıç | Keller Williams Borsa · Gayrimenkul ve Yatırım" />
         <meta property="og:description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. M. Onur Kılıç ile arsa, konut ve Keller Williams Borsa’nın yurt içi/yurt dışı yatırım projeleri." />
         <meta property="og:url" content="https://www.monurkilic.com" />
-        <meta property="og:type" content="website" />
+        <meta key="og:type" property="og:type" content="website" />
         
-        <meta property="og:image" content="https://www.monurkilic.com/paylasim-onur-kilic.jpg" />
+        <meta key="og:image" property="og:image" content="https://www.monurkilic.com/paylasim-onur-kilic.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />

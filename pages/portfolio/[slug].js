@@ -57,8 +57,8 @@ function PropertyDetail({ property }) {
         <meta name="description" content={shareDescription} />
         <meta property="og:title" content={`${property.title} | M. Onur Kılıç`} />
         <meta property="og:description" content={shareDescription} />
-        <meta property="og:type" content="website" />
-        {shareImage && <meta property="og:image" content={shareImage} />}
+        <meta key="og:type" property="og:type" content="website" />
+        {shareImage && <meta key="og:image" property="og:image" content={shareImage} />}
         {shareImage && <meta property="og:image:width" content="1200" />}
         {shareImage && <meta property="og:image:height" content="630" />}
       </Head>

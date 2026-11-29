@@ -23,7 +23,7 @@ export default function PostDetail({ post }) {
         <meta name="description" content={post.excerpt} />
         {/* Open Graph / Sosyal Medya Paylaşımları İçin */}
         <meta property="og:title" content={post.title} />
-        <meta property="og:image" content={urlFor(post.mainImage).url()} />
+        <meta key="og:image" property="og:image" content={urlFor(post.mainImage).url()} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `

@@ -82,8 +82,10 @@ export default function Layout({ children }) {
     <div style={{backgroundColor: '#111111', color: '#fff', minHeight: '100vh', display: 'flex', flexDirection: 'column', overflowX: 'hidden'}}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta property="og:image" content={`${SITE_URL}/paylasim-onur-kilic.jpg`} key="og:image" />
+        <meta property="og:type" content="website" key="og:type" />
         {!(router.asPath || '').includes('[') && !router.pathname.startsWith('/wa') && (
-          <link rel="canonical" href={`${SITE_URL}${(router.asPath || '/').split(/[?#]/)[0]}`} />
+          <link rel="canonical" href={`${SITE_URL}${((router.asPath || '/').split(/[?#]/)[0]).replace(/^\/index$/, '/')}`} />
         )}
       </Head>
 
