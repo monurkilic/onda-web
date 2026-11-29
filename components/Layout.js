@@ -99,7 +99,8 @@ export default function Layout({ children }) {
   }, [isMenuOpen]);
 
   const getLinkColor = (path) => (isActive(typeof path === 'string' ? { href: path } : path) ? '#e5484d' : '#cccccc');
-  const footerLinks = [HOME_LINK, ...NAV_LINKS.flatMap((l) => (l.children ? l.children.map((c) => ({ href: c.href, label: c.label.toLocaleUpperCase('tr-TR') })) : [l])), CTA_LINK];
+  // Footer kısa kalsın: hesaplayıcılar tek link (giriş sayfası)
+  const footerLinks = [HOME_LINK, ...NAV_LINKS.map((l) => (l.children ? { href: l.href, label: 'HESAPLAYICILAR' } : l)), CTA_LINK];
 
   return (
     <div style={{backgroundColor: '#111111', color: '#fff', minHeight: '100vh', display: 'flex', flexDirection: 'column', overflowX: 'hidden'}}>
