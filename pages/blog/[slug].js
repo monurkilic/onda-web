@@ -13,6 +13,28 @@ const client = createClient({
 const builder = imageUrlBuilder(client);
 const urlFor = (source) => (source ? builder.image(source) : null);
 
+// Yazı içindeki linkler: site içi linkler aynı sekmede, dış linkler ve WhatsApp yeni sekmede açılır
+const SITE_HOST = /^https?:\/\/(www\.)?monurkilic\.com/i;
+const ptComponents = {
+  marks: {
+    link: ({ value, children }) => {
+      const raw = value?.href || '';
+      const href = raw.replace(SITE_HOST, '') || '/';
+      const internal = href.startsWith('/') && !href.startsWith('//');
+      const newTab = !internal || href.startsWith('/wa/');
+      return (
+        <a
+          href={href}
+          className="post-link"
+          {...(newTab ? { target: '_blank', rel: internal ? 'noopener' : 'noopener noreferrer' } : {})}
+        >
+          {children}
+        </a>
+      );
+    },
+  },
+};
+
 export default function PostDetail({ post }) {
   if (!post) return <div style={{ color: '#fff', textAlign: 'center', padding: '100px' }}>Yazı yükleniyor...</div>;
 
@@ -52,6 +74,9 @@ export default function PostDetail({ post }) {
         }
         
         .post-content p { margin-bottom: 30px; }
+
+        .post-content a.post-link { color: #ffffff; text-decoration: underline; text-decoration-color: #bd1e24; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: color 0.2s; }
+        .post-content a.post-link:hover { color: #bd1e24; }
         
         .post-content h2 { 
           color: #bd1e24; 
@@ -108,7 +133,7 @@ export default function PostDetail({ post }) {
         )}
 
         <article className="post-content">
-          <PortableText value={post.body} />
+          <PortableText value={post.body} components={ptComponents} />
         </article>
 
         <footer className="post-footer">
