@@ -181,6 +181,10 @@ export default function Tools() {
 
         .loan-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
 
+        .kira-banner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; text-decoration: none; color: #fff; background: #1a1a1a; border: 1px solid rgba(189,30,36,0.35); border-left: 5px solid #bd1e24; padding: 18px 22px; margin: -30px 0 40px 0; transition: .3s; }
+        .kira-banner:hover { border-color: #bd1e24; }
+        .kira-banner em { font-style: normal; color: #bd1e24; font-weight: 800; letter-spacing: 1px; font-size: 0.85rem; }
+
         .disclaimer { font-size: 0.75rem; color: #888; margin-top: 20px; text-align: center; line-height: 1.8; max-width: 800px; margin-left: auto; margin-right: auto; }
 
         @media (max-width: 900px) {
@@ -201,6 +205,11 @@ export default function Tools() {
         <p className="page-lead">
           Bir evin kira getirisini yalnızca "kira × 12 ÷ fiyat" ile değil; tapu harcı, hizmet bedeli, boş kalma süresi ve yıllık giderlerle birlikte görün.
         </p>
+
+        <a href="/kira-artis-hesaplama" className="kira-banner">
+          <span><b>Kira artış hesaplayıcı</b> · Bu ay kiranıza yasal olarak en fazla ne kadar zam yapılabilir?</span>
+          <em>HESAPLA →</em>
+        </a>
 
         {/* KİRA GETİRİSİ */}
         <section className="tool-card">
