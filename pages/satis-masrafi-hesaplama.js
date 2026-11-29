@@ -148,7 +148,7 @@ export default function SatisMasrafi() {
         .ka-faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
         .ka-faq p { color: #ccc; line-height: 1.75; margin: 12px 0 0 0; }
 
-        .ka-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .ka-cta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .ka-cta a { display: block; background: #111; border: 1px solid rgba(189,30,36,0.3); padding: 24px; text-decoration: none; color: #fff; transition: .3s; }
         .ka-cta a:hover { border-color: #bd1e24; transform: translateY(-3px); }
         .ka-cta b { display: block; font-size: 1.1rem; margin-bottom: 8px; }
@@ -276,7 +276,12 @@ export default function SatisMasrafi() {
             <span>Mülkünüzün bölgedeki emsallere göre güncel değerini ücretsiz çıkaralım.</span>
             <em>ÜCRETSİZ DEĞERLEME →</em>
           </a>
-          <a href="/tools">
+          <a href="/konut-kredisi-hesaplama">
+            <b>Krediyle mi alacaksınız?</b>
+            <span>Aylık taksiti, toplam geri ödemeyi ve yıl yıl kalan borcu hesaplayın.</span>
+            <em>KONUT KREDİSİ HESAPLAYICI →</em>
+          </a>
+          <a href="/kira-getirisi-hesaplama">
             <b>Almadan önce getiriyi görün</b>
             <span>Bir evin net kira getirisini, amortisman süresini ve kredi taksitini hesaplayın.</span>
             <em>KİRA GETİRİSİ HESAPLAYICI →</em>

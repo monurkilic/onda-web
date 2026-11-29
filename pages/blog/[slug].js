@@ -59,11 +59,13 @@ function normalizeBody(body) {
 const TOOLS = {
   kira: { href: '/kira-artis-hesaplama', title: 'Kira Artış Hesaplama', text: 'Bu ay kiraya yasal olarak en fazla ne kadar zam yapılabilir?' },
   masraf: { href: '/satis-masrafi-hesaplama', title: 'Satış Masrafı Hesaplama', text: 'Tapu harcı, hizmet bedeli ve vergi: alıcı ve satıcı ne öder?' },
-  getiri: { href: '/tools', title: 'Kira Getirisi ve Kredi', text: 'Bir evin net kira getirisini ve kredi taksitini hesaplayın.' },
+  getiri: { href: '/kira-getirisi-hesaplama', title: 'Kira Getirisi Hesaplama', text: 'Bir evin net kira getirisini ve amortisman süresini hesaplayın.' },
+  kredi: { href: '/konut-kredisi-hesaplama', title: 'Konut Kredisi Hesaplama', text: 'Aylık taksit, toplam geri ödeme ve yıl yıl kalan borç.' },
 };
 function pickTool(post) {
   const t = `${post.title || ''} ${post.excerpt || ''}`.toLocaleLowerCase('tr-TR');
   if (/kira (art|zam)|kiracı|ev sahibi|tüfe/.test(t)) return TOOLS.kira;
+  if (/kredi|taksit|faiz/.test(t)) return TOOLS.kredi;
   if (/tapu|kooperatif|satış|satarken|alırken|masraf|harç|vergi/.test(t)) return TOOLS.masraf;
   return TOOLS.getiri;
 }

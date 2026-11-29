@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Inter } from 'next/font/google';
 import Layout from '../components/Layout';
 
@@ -23,7 +24,7 @@ function MyApp({ Component, pageProps, router }) {
   }, []);
 
   const fontVar = <style dangerouslySetInnerHTML={{ __html: `:root{--font-inter:${inter.style.fontFamily};}` }} />;
-  const analytics = <Analytics beforeSend={(event) => (isDisabled() ? null : event)} />;
+  const analytics = <><Analytics beforeSend={(event) => (isDisabled() ? null : event)} /><SpeedInsights beforeSend={(event) => (isDisabled() ? null : event)} /></>;
 
   // Başka sitelere gömülen hesaplayıcılar menü ve footer olmadan açılır
   if (router.pathname.startsWith('/embed')) {
@@ -34,7 +35,7 @@ function MyApp({ Component, pageProps, router }) {
     <Layout>
       <style dangerouslySetInnerHTML={{ __html: `:root{--font-inter:${inter.style.fontFamily};}` }} />
       <Component {...pageProps} />
-      <Analytics beforeSend={(event) => (isDisabled() ? null : event)} />
+      {analytics}
     </Layout>
   );
 }

@@ -253,7 +253,7 @@ export default function KiraArtis() {
             <span>Tapu harcı, hizmet bedeli ve vergiyle birlikte alıcı ve satıcının toplam masrafını görün.</span>
             <em>SATIŞ MASRAFI HESAPLAYICI →</em>
           </a>
-          <a href="/tools">
+          <a href="/kira-getirisi-hesaplama">
             <b>Kira mı ödemeli, ev mi almalı?</b>
             <span>Bir evin net kira getirisini ve kredi taksitini hesaplayın, rakamlarla karar verin.</span>
             <em>KİRA GETİRİSİ HESAPLAYICI →</em>

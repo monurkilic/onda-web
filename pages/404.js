@@ -4,7 +4,7 @@ import { waLink } from '../lib/whatsapp';
 const LINKS = [
   { href: '/portfolio', title: 'Portföy ve projeler', text: 'Güncel ilanlar ve KW Borsa projeleri' },
   { href: '/kira-artis-hesaplama', title: 'Kira artış hesaplama', text: 'Bu ayın yasal üst sınırı' },
-  { href: '/tools', title: 'Kira getirisi ve kredi', text: 'Net getiri ve taksit hesabı' },
+  { href: '/tools', title: 'Hesaplayıcılar', text: 'Kira artışı, satış masrafı, kredi, getiri' },
   { href: '/valuation', title: 'Ücretsiz değerleme', text: 'Mülkünüzün değerini birlikte çıkaralım' },
 ];
 

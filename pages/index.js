@@ -5,6 +5,7 @@ import Head from 'next/head';
 import { PERSON_JSONLD, WEBSITE_JSONLD } from '../lib/jsonld';
 import { waLink } from '../lib/whatsapp';
 import projects, { listings } from '../data/projects';
+import { KIRA_ORANI } from '../data/kira';
 
 const hiddenSlugs = listings.map((l) => l.legacySanitySlug).filter(Boolean);
 
@@ -18,7 +19,7 @@ const WA_GENERAL = waLink('anasayfa', 'Merhaba Onur Bey, web sitenizden ulaşıy
 const DOORS = [
   { href: '/valuation', kicker: 'SATIŞ', title: 'Mülkümü satmak istiyorum', text: 'Mülkünüzün bilgilerini paylaşın, piyasa verisiyle ücretsiz değerleme ve satış planı hazırlayayım.', cta: 'Ücretsiz değerleme iste' },
   { href: '/portfolio', kicker: 'YATIRIM', title: 'Yatırım arıyorum', text: 'Ankara’daki ilanlarım ve Keller Williams Borsa’nın yurt içi ve yurt dışı projeleri tek sayfada.', cta: 'Portföyü incele' },
-  { href: '/tools', kicker: 'HESAP', title: 'Getirisini hesaplamak istiyorum', text: 'Tapu harcı, hizmet bedeli ve giderler dahil net kira getirisini ve kredi taksitini hesaplayın.', cta: 'Hesaplayıcıyı aç' },
+  { href: '/tools', kicker: 'HESAP', title: 'Hesaplamak istiyorum', text: 'Satış masrafı, konut kredisi taksiti ve net kira getirisi: alım-satım kararından önce rakamları görün.', cta: 'Hesaplayıcıları aç' },
   { href: '/kira-artis-hesaplama', kicker: 'KİRA', title: 'Kiram ne kadar artacak?', text: 'Bu ay kira sözleşmesi yenilenenler için yasal artış üst sınırını ve yeni kirayı saniyeler içinde görün.', cta: 'Kira artışını hesapla' },
 ];
 
@@ -68,6 +69,13 @@ export default function Home({ posts, igPosts, properties }) {
 
       <style dangerouslySetInnerHTML={{ __html: `
         body { background: #111111; color: #fff; font-family: 'Inter', sans-serif; margin: 0; -webkit-font-smoothing: antialiased; }
+
+        .rate-band { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; background: #1a1a1a; border-bottom: 1px solid rgba(189,30,36,0.35); color: #fff; text-decoration: none; padding: 11px 16px; font-size: 0.9rem; font-weight: 600; transition: background .25s; }
+        .rate-band:hover { background: #222; }
+        .rate-band b { color: #fff; font-weight: 900; }
+        .rate-band-k { background: #bd1e24; color: #fff; font-size: 0.65rem; font-weight: 800; letter-spacing: 1.5px; padding: 4px 8px; border-radius: 2px; }
+        .rate-band em { font-style: normal; color: #e5484d; font-weight: 800; }
+        @media (max-width: 600px) { .rate-band { font-size: 0.8rem; gap: 8px; padding: 9px 12px; } }
 
         .kw-style-title {
           color: #e5484d !important;
@@ -204,6 +212,12 @@ export default function Home({ posts, igPosts, properties }) {
       `}} />
 
       {/* HERO */}
+      <a href="/kira-artis-hesaplama" className="rate-band">
+        <span className="rate-band-k">GÜNCEL</span>
+        <span>{KIRA_ORANI.ay} kira artış oranı <b>%{KIRA_ORANI.oran.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></span>
+        <em>Hesapla →</em>
+      </a>
+
       <section className="hero-container" style={{ backgroundImage: 'url(/hero1.jpg)' }}>
         <div className="hero-overlay" />
         <div className="hero-content">

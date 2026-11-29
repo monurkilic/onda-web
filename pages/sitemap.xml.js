@@ -24,6 +24,8 @@ function generateSiteMap(properties, posts) {
     <url><loc>${BASE_URL}/tools</loc></url>
     <url><loc>${BASE_URL}/kira-artis-hesaplama</loc></url>
     <url><loc>${BASE_URL}/satis-masrafi-hesaplama</loc></url>
+    <url><loc>${BASE_URL}/konut-kredisi-hesaplama</loc></url>
+    <url><loc>${BASE_URL}/kira-getirisi-hesaplama</loc></url>
     <url><loc>${BASE_URL}/valuation</loc></url>
     ${projects.map(({ slug }) => `<url><loc>${BASE_URL}/projects/${slug}</loc></url>`).join('')}
     ${listings.map(({ slug }) => `<url><loc>${BASE_URL}/portfolio/${slug}</loc></url>`).join('')}

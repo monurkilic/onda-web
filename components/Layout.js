@@ -58,7 +58,9 @@ const NAV_LINKS = [
     children: [
       { href: '/kira-artis-hesaplama', label: 'Kira Artış Hesaplama', desc: 'Bu ay kiraya en fazla ne kadar zam yapılabilir?' },
       { href: '/satis-masrafi-hesaplama', label: 'Satış Masrafı Hesaplama', desc: 'Tapu harcı, komisyon ve vergi: kim ne öder?' },
-      { href: '/tools', label: 'Kira Getirisi ve Kredi', desc: 'Bir evin net getirisi, amortisman ve kredi taksiti' },
+      { href: '/konut-kredisi-hesaplama', label: 'Konut Kredisi Hesaplama', desc: 'Aylık taksit, toplam geri ödeme, kalan borç' },
+      { href: '/kira-getirisi-hesaplama', label: 'Kira Getirisi Hesaplama', desc: 'Net getiri ve amortisman süresi' },
+      { href: '/tools', label: 'Tüm Hesaplayıcılar', desc: 'Hepsi tek sayfada' },
     ],
   },
   { href: '/blog', label: 'YAZILAR' },
