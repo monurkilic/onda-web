@@ -59,6 +59,7 @@ const NAV_LINKS = [
   { href: '/contact', label: 'İLETİŞİM' },
 ];
 const CTA_LINK = { href: '/valuation', label: 'ÜCRETSİZ DEĞERLEME' };
+const HOME_LINK = { href: '/', label: 'ANA SAYFA' };
 
 export default function Layout({ children }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -168,7 +169,7 @@ export default function Layout({ children }) {
 
       {/* MOBİL PANEL */}
       <div className={`mobile-overlay ${isMenuOpen ? 'active' : ''}`}>
-        {NAV_LINKS.map((l) => (
+        {[HOME_LINK, ...NAV_LINKS].map((l) => (
           <a key={l.href} href={l.href} style={{color: getLinkColor(l.href), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>{l.label}</a>
         ))}
         <a href={CTA_LINK.href} style={{display: 'block', width: '80%', textAlign: 'center', padding: '16px', background: '#bd1e24', color: '#ffffff', textDecoration: 'none', fontWeight: '900', fontSize: '1.1rem', borderRadius: '4px', marginTop: '20px', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>
@@ -185,7 +186,7 @@ export default function Layout({ children }) {
         
         {/* İsimleri senkronize edilmiş, pürüzsüz animasyonlu şık footer sitemapi */}
         <div style={{display: 'flex', justifyContent: 'center', gap: '25px', fontSize: '0.75rem', flexWrap: 'wrap', marginBottom: '25px'}}>
-          {[...NAV_LINKS, CTA_LINK].map((l) => (
+          {[HOME_LINK, ...NAV_LINKS, CTA_LINK].map((l) => (
             <a key={l.href} href={l.href} className="nav-item-link" style={{color: getLinkColor(l.href), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>{l.label}</a>
           ))}
         </div>
