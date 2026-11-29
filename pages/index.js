@@ -229,7 +229,7 @@ export default function Home({ posts, igPosts, properties }) {
       <section className="hero-container" style={{ backgroundImage: 'url(/hero1.jpg)' }}>
         <div className="hero-overlay" />
         <div className="hero-content">
-          <p className="hero-eyebrow">M. Onur Kılıç · Keller Williams Borsa</p>
+          <p className="hero-eyebrow">M. Onur Kılıç · <span lang="en">Keller Williams</span> Borsa</p>
           <h1 className="hero-t">Mülkünü doğru fiyata sat,<br />doğru yatırımı bul.</h1>
           <p className="hero-sub">Arsa, konut ve yurt içi / yurt dışı yatırım projelerinde şeffaf bilgi, hesaba dayalı karar.</p>
           <div className="hero-actions">
