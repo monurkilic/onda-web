@@ -68,7 +68,7 @@ export default function KiraArtis() {
 
   const mesaj = `Merhaba Onur Bey, kira artış hesaplayıcısını kullandım. Mevcut kira ${fmt(kira)} TL, yeni kira en fazla ${fmt(Math.round(r.yeni))} TL çıkıyor. Bir konuda bilgi almak istiyorum.`;
 
-  const title = `Kira Artış Oranı Hesaplama — ${KIRA_ORANI.ay}: %${fmtRate(KIRA_ORANI.oran)}`;
+  const title = `${KIRA_ORANI.ay} Kira Artış Oranı: %${fmtRate(KIRA_ORANI.oran)} — Kira Zammı Hesaplama`;
   const desc = `${KIRA_ORANI.ay} kira artış üst sınırı %${fmtRate(KIRA_ORANI.oran)} (TÜFE 12 aylık ortalama). Mevcut kiranızı girin, yasal olarak en fazla ne kadar zam yapılabileceğini hemen hesaplayın.`;
 
   const faqJsonLd = {
@@ -136,7 +136,7 @@ export default function KiraArtis() {
         .ka-faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
         .ka-faq p { color: #ccc; line-height: 1.75; margin: 12px 0 0 0; }
 
-        .ka-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .ka-cta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .ka-cta a { display: block; background: #111; border: 1px solid rgba(189,30,36,0.3); padding: 24px; text-decoration: none; color: #fff; transition: .3s; }
         .ka-cta a:hover { border-color: #bd1e24; transform: translateY(-3px); }
         .ka-cta b { display: block; font-size: 1.1rem; margin-bottom: 8px; }
@@ -155,7 +155,7 @@ export default function KiraArtis() {
       `}} />
 
       <main className="ka-page">
-        <h1 className="ka-title">Kira Artış Hesaplama</h1>
+        <h1 className="ka-title">{KIRA_ORANI.ay} Kira Artış Hesaplama</h1>
         <p className="ka-lead">
           {KIRA_ORANI.ay} içinde yenilenen konut ve çatılı işyeri kira sözleşmelerinde yapılabilecek en yüksek artış
           <b> %{fmtRate(KIRA_ORANI.oran)}</b>. Mevcut kiranızı yazın, yeni kiranın yasal üst sınırını görün.
@@ -228,6 +228,11 @@ export default function KiraArtis() {
             <b>Ev sahibi misiniz?</b>
             <span>Kiranız bölgedeki emsallerin altında kalmış olabilir. Mülkünüzün güncel kira ve satış değerini ücretsiz çıkaralım.</span>
             <em>ÜCRETSİZ DEĞERLEME →</em>
+          </a>
+          <a href="/satis-masrafi-hesaplama">
+            <b>Ev alıp satmayı mı düşünüyorsunuz?</b>
+            <span>Tapu harcı, hizmet bedeli ve vergiyle birlikte alıcı ve satıcının toplam masrafını görün.</span>
+            <em>SATIŞ MASRAFI HESAPLAYICI →</em>
           </a>
           <a href="/tools">
             <b>Kira mı ödemeli, ev mi almalı?</b>

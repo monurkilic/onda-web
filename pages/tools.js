@@ -210,6 +210,10 @@ export default function Tools() {
           <span><b>Kira artış hesaplayıcı</b> · Bu ay kiranıza yasal olarak en fazla ne kadar zam yapılabilir?</span>
           <em>HESAPLA →</em>
         </a>
+        <a href="/satis-masrafi-hesaplama" className="kira-banner" style={{ marginTop: '-24px' }}>
+          <span><b>Satış masrafı hesaplayıcı</b> · Tapu harcı, hizmet bedeli ve vergi: alıcı ve satıcı ne öder?</span>
+          <em>HESAPLA →</em>
+        </a>
 
         {/* KİRA GETİRİSİ */}
         <section className="tool-card">

@@ -57,6 +57,7 @@ const NAV_LINKS = [
     href: '/tools', label: 'HESAPLAYICI',
     children: [
       { href: '/kira-artis-hesaplama', label: 'Kira Artış Hesaplama', desc: 'Bu ay kiraya en fazla ne kadar zam yapılabilir?' },
+      { href: '/satis-masrafi-hesaplama', label: 'Satış Masrafı Hesaplama', desc: 'Tapu harcı, komisyon ve vergi: kim ne öder?' },
       { href: '/tools', label: 'Kira Getirisi ve Kredi', desc: 'Bir evin net getirisi, amortisman ve kredi taksiti' },
     ],
   },
