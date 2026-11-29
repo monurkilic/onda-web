@@ -53,7 +53,13 @@ const FloatingWhatsapp = ({ pathname }) => (
 
 const NAV_LINKS = [
   { href: '/portfolio', label: 'PORTFÖY' },
-  { href: '/tools', label: 'HESAPLAYICI' },
+  {
+    href: '/tools', label: 'HESAPLAYICI',
+    children: [
+      { href: '/kira-artis-hesaplama', label: 'Kira Artış Hesaplama', desc: 'Bu ay kiraya en fazla ne kadar zam yapılabilir?' },
+      { href: '/tools', label: 'Kira Getirisi ve Kredi', desc: 'Bir evin net getirisi, amortisman ve kredi taksiti' },
+    ],
+  },
   { href: '/blog', label: 'YAZILAR' },
   { href: '/about', label: 'HAKKIMDA' },
   { href: '/contact', label: 'İLETİŞİM' },
@@ -74,10 +80,13 @@ export default function Layout({ children }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const getLinkColor = (path) => {
-    if (path === '/') return router.pathname === '/' ? '#bd1e24' : '#cccccc';
-    return router.pathname.startsWith(path) ? '#bd1e24' : '#cccccc';
+  const isActive = (l) => {
+    if (l.href === '/') return router.pathname === '/';
+    if (l.children) return l.children.some((c) => router.pathname.startsWith(c.href));
+    return router.pathname.startsWith(l.href);
   };
+  const getLinkColor = (path) => (isActive(typeof path === 'string' ? { href: path } : path) ? '#bd1e24' : '#cccccc');
+  const footerLinks = [HOME_LINK, ...NAV_LINKS.flatMap((l) => (l.children ? l.children.map((c) => ({ href: c.href, label: c.label.toLocaleUpperCase('tr-TR') })) : [l])), CTA_LINK];
 
   return (
     <div style={{backgroundColor: '#111111', color: '#fff', minHeight: '100vh', display: 'flex', flexDirection: 'column', overflowX: 'hidden'}}>
@@ -116,6 +125,17 @@ export default function Layout({ children }) {
           text-decoration: none;
           margin-left: 10px;
         }
+        /* Açılır alt menü */
+        .nav-dd { position: relative; display: flex; align-items: center; }
+        .nav-dd-caret { font-size: 0.65rem; margin-left: 2px; }
+        .nav-dd-menu { position: absolute; top: 100%; left: 50%; transform: translate(-50%, 8px); min-width: 290px; padding-top: 14px; background: transparent; opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; z-index: 1100; }
+        .nav-dd-menu::before { content: ''; position: absolute; inset: 14px 0 0 0; background: #1a1a1a; border: 1px solid rgba(189,30,36,0.35); box-shadow: 0 16px 40px rgba(0,0,0,0.55); z-index: -1; }
+        .nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+        .nav-dd-menu a { display: block; padding: 14px 18px; text-decoration: none; border-left: 3px solid transparent; transition: background .2s, border-color .2s; }
+        .nav-dd-menu a:hover, .nav-dd-menu a.active { background: #222; border-left-color: #bd1e24; }
+        .nav-dd-menu b { display: block; color: #fff; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 4px; }
+        .nav-dd-menu span { display: block; color: #999; font-size: 0.75rem; font-weight: 500; letter-spacing: 0; line-height: 1.4; }
+
         .nav-cta-button:hover {
           background: #bd1e24;
           color: #ffffff !important;
@@ -152,8 +172,19 @@ export default function Layout({ children }) {
         </a>
         
         <div className="desktop-nav" style={{display: 'flex', gap: '28px', fontSize: '0.8rem', alignItems: 'center'}}>
-          {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="nav-item-link" style={{color: getLinkColor(l.href), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>{l.label}</a>
+          {NAV_LINKS.map((l) => l.children ? (
+            <div key={l.href} className="nav-dd">
+              <a href={l.href} className="nav-item-link" aria-haspopup="true" style={{color: getLinkColor(l), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>{l.label} <span className="nav-dd-caret">▾</span></a>
+              <div className="nav-dd-menu" role="menu">
+                {l.children.map((c) => (
+                  <a key={c.href} href={c.href} role="menuitem" className={router.pathname === c.href ? 'active' : ''}>
+                    <b>{c.label}</b><span>{c.desc}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <a key={l.href} href={l.href} className="nav-item-link" style={{color: getLinkColor(l), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>{l.label}</a>
           ))}
           <a href={CTA_LINK.href} className="nav-cta-button" style={{color: router.pathname === CTA_LINK.href ? '#ffffff' : '#bd1e24', background: router.pathname === CTA_LINK.href ? '#bd1e24' : 'transparent'}}>
             {CTA_LINK.label}
@@ -169,8 +200,15 @@ export default function Layout({ children }) {
 
       {/* MOBİL PANEL */}
       <div className={`mobile-overlay ${isMenuOpen ? 'active' : ''}`}>
-        {[HOME_LINK, ...NAV_LINKS].map((l) => (
-          <a key={l.href} href={l.href} style={{color: getLinkColor(l.href), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>{l.label}</a>
+        {[HOME_LINK, ...NAV_LINKS].map((l) => l.children ? (
+          <div key={l.href} style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px'}}>
+            <span style={{color: getLinkColor(l), fontSize: '1.25rem', fontWeight: '900', letterSpacing: '1px'}}>{l.label}</span>
+            {l.children.map((c) => (
+              <a key={c.href} href={c.href} style={{color: router.pathname === c.href ? '#bd1e24' : '#999999', fontSize: '1rem', textDecoration: 'none', fontWeight: '700'}} onClick={() => setIsMenuOpen(false)}>{c.label}</a>
+            ))}
+          </div>
+        ) : (
+          <a key={l.href} href={l.href} style={{color: getLinkColor(l), fontSize: '1.25rem', textDecoration: 'none', fontWeight: '900', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>{l.label}</a>
         ))}
         <a href={CTA_LINK.href} style={{display: 'block', width: '80%', textAlign: 'center', padding: '16px', background: '#bd1e24', color: '#ffffff', textDecoration: 'none', fontWeight: '900', fontSize: '1.1rem', borderRadius: '4px', marginTop: '20px', letterSpacing: '1px'}} onClick={() => setIsMenuOpen(false)}>
           {CTA_LINK.label}
@@ -186,7 +224,7 @@ export default function Layout({ children }) {
         
         {/* İsimleri senkronize edilmiş, pürüzsüz animasyonlu şık footer sitemapi */}
         <div style={{display: 'flex', justifyContent: 'center', gap: '25px', fontSize: '0.75rem', flexWrap: 'wrap', marginBottom: '25px'}}>
-          {[HOME_LINK, ...NAV_LINKS, CTA_LINK].map((l) => (
+          {footerLinks.map((l) => (
             <a key={l.href} href={l.href} className="nav-item-link" style={{color: getLinkColor(l.href), textDecoration: 'none', fontWeight: '800', letterSpacing: '1px'}}>{l.label}</a>
           ))}
         </div>
