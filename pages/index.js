@@ -10,7 +10,7 @@ const hiddenSlugs = listings.map((l) => l.legacySanitySlug).filter(Boolean);
 // Sanity kurulumu (useCdn düzeltilmiş hali)
 const client = createClient({ projectId: 'k8cd67dp', dataset: "production", apiVersion: "2023-01-01", useCdn: false });
 const builder = imageUrlBuilder(client);
-const urlFor = (source) => builder.image(source);
+const urlFor = (source) => builder.image(source).auto('format').quality(75);
 
 const WA_GENERAL = waLink('anasayfa', 'Merhaba Onur Bey, web sitenizden ulaşıyorum.');
 
@@ -275,7 +275,7 @@ export default function Home({ posts, igPosts, properties }) {
             {(properties || []).slice(0, 3).map((prop) => (
               <a key={prop._id} href={`/portfolio/${prop.slug.current}`} className="window-card">
                 <div className="window-media" style={{ height: '220px' }}>
-                  <img src={urlFor(prop.mainImage).width(600).url()} alt={prop.title} />
+                  <img src={urlFor(prop.mainImage).width(600).url()} alt={prop.title} loading="lazy" />
                 </div>
                 <div className="window-info">
                   <h4 className="window-card-title">{prop.title}</h4>
@@ -350,7 +350,7 @@ export default function Home({ posts, igPosts, properties }) {
             {posts.slice(0, 3).map((post) => (
               <a key={post._id} href={`/blog/${post.slug.current}`} className="window-card">
                 <div className="window-media" style={{ height: '200px' }}>
-                  <img src={urlFor(post.mainImage).width(600).url()} alt={post.title} />
+                  <img src={urlFor(post.mainImage).width(600).url()} alt={post.title} loading="lazy" />
                 </div>
                 <div className="window-info">
                   <h4 className="window-card-title">{post.title}</h4>

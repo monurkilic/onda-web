@@ -4,7 +4,7 @@ import Head from 'next/head';
 
 const client = createClient({ projectId: 'k8cd67dp', dataset: "production", apiVersion: "2023-01-01", useCdn: false });
 const builder = imageUrlBuilder(client);
-const urlFor = (source) => builder.image(source);
+const urlFor = (source) => builder.image(source).auto('format').quality(75);
 
 export default function BlogIndex({ posts }) {
   return (
@@ -26,9 +26,9 @@ export default function BlogIndex({ posts }) {
         <p style={{ textAlign: 'center', color: '#f8f8f8', marginBottom: '40px', padding: '0 20px', letterSpacing: '1px', opacity: 0.8, fontWeight: '500' }}>Gayrimenkul alım-satımı, arsa ve yatırım üzerine notlarım.</p>
         
         <div className="blog-grid">
-          {posts && posts.map((post) => (
+          {posts && posts.filter((p) => p.mainImage && p.slug?.current).map((post) => (
             <a href={`/blog/${post.slug?.current}`} key={post._id} className="blog-card">
-              <img src={urlFor(post.mainImage).width(600).url()} style={{ width: '100%', height: '220px', objectFit: 'cover' }} alt={post.title} />
+              <img src={urlFor(post.mainImage).width(700).height(440).fit('crop').url()} style={{ width: '100%', height: '220px', objectFit: 'cover' }} alt={post.title} loading="lazy" />
               <div style={{ padding: '25px', flex: 1 }}>
                 <h3 style={{ color: '#ffffff', marginBottom: '15px', fontSize: '1.4rem', lineHeight: '1.4', fontWeight: '700' }}>{post.title}</h3>
                 <p style={{ color: '#ccc', fontSize: '1rem', lineHeight: '1.6', marginBottom: '20px', fontWeight: '500' }}>{post.excerpt}</p>

@@ -1,13 +1,38 @@
+import { useEffect } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import Layout from '../components/Layout';
 
+// Kendi ziyaretlerini istatistikten çıkarmak için: siteyi bir kez
+// ?analitik=kapat ile aç (tekrar açmak için ?analitik=ac). Ayar o tarayıcıda saklanır.
+const FLAG = 'mk-analitik-kapali';
+const isDisabled = () => {
+  try { return window.localStorage.getItem(FLAG) === '1'; } catch { return false; }
+};
+
 function MyApp({ Component, pageProps }) {
+  useEffect(() => {
+    try {
+      const v = new URLSearchParams(window.location.search).get('analitik');
+      if (v === 'kapat') { window.localStorage.setItem(FLAG, '1'); alertLike('Bu tarayıcıdaki ziyaretler artık istatistiğe sayılmayacak.'); }
+      if (v === 'ac') { window.localStorage.removeItem(FLAG); alertLike('Bu tarayıcıdaki ziyaretler yeniden sayılacak.'); }
+    } catch {}
+  }, []);
+
   return (
     <Layout>
       <Component {...pageProps} />
-      <Analytics />
+      <Analytics beforeSend={(event) => (isDisabled() ? null : event)} />
     </Layout>
   );
+}
+
+// Engelleyici alert yerine sayfanın altında kısa bir bilgi şeridi gösterir.
+function alertLike(msg) {
+  const el = document.createElement('div');
+  el.textContent = msg;
+  el.setAttribute('style', 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#bd1e24;color:#fff;padding:12px 18px;border-radius:4px;font-weight:700;z-index:99999;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.4)');
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 5000);
 }
 
 export default MyApp;

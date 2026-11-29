@@ -168,7 +168,8 @@ const post = {
       options: {
         list: [
           { title: 'Piyasa Analizi', value: 'piyasa' },
-          { title: 'Yatırım Tavsiyeleri', value: 'yatirim' },
+          { title: 'Yatırım', value: 'yatirim' },
+          { title: 'Rehber', value: 'rehber' },
           { title: 'Bölge İncelemesi', value: 'bolge' },
           { title: 'Haberler', value: 'haber' },
         ],

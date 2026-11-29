@@ -2,6 +2,7 @@ import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
 import { PortableText } from '@portabletext/react';
+import { waLink } from '../../lib/whatsapp';
 
 const client = createClient({
   projectId: 'k8cd67dp',
@@ -11,7 +12,10 @@ const client = createClient({
 });
 
 const builder = imageUrlBuilder(client);
-const urlFor = (source) => (source ? builder.image(source) : null);
+const urlFor = (source) => (source ? builder.image(source).auto('format').quality(75) : null);
+
+const SITE_URL = 'https://www.monurkilic.com';
+const CATEGORY_LABELS = { piyasa: 'Piyasa Analizi', yatirim: 'Yatırım', bolge: 'Bölge İncelemesi', haber: 'Haber', rehber: 'Rehber' };
 
 // Yazı içindeki linkler: site içi linkler aynı sekmede, dış linkler ve WhatsApp yeni sekmede açılır
 const SITE_HOST = /^https?:\/\/(www\.)?monurkilic\.com/i;
@@ -70,6 +74,23 @@ const ptComponents = {
 export default function PostDetail({ post }) {
   if (!post) return <div style={{ color: '#fff', textAlign: 'center', padding: '100px' }}>Yazı yükleniyor...</div>;
 
+  const plain = (post.body || []).map((b) => (b.children || []).map((c) => c.text || '').join(' ')).join(' ');
+  const readMinutes = Math.max(1, Math.round(plain.split(/\s+/).filter(Boolean).length / 200));
+  const postUrl = `${SITE_URL}/blog/${post.slug?.current || ''}`;
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post._updatedAt || post.publishedAt,
+    image: post.mainImage ? urlFor(post.mainImage).width(1200).url() : `${SITE_URL}/paylasim-onur-kilic.jpg`,
+    mainEntityOfPage: postUrl,
+    inLanguage: 'tr-TR',
+    author: { '@type': 'Person', name: 'M. Onur Kılıç', url: `${SITE_URL}/about` },
+    publisher: { '@type': 'Person', name: 'M. Onur Kılıç', url: SITE_URL },
+  };
+
   return (
     <>
       <Head>
@@ -77,7 +98,9 @@ export default function PostDetail({ post }) {
         <meta name="description" content={post.excerpt} />
         {/* Open Graph / Sosyal Medya Paylaşımları İçin */}
         <meta property="og:title" content={post.title} />
-        <meta key="og:image" property="og:image" content={urlFor(post.mainImage).url()} />
+        <meta key="og:image" property="og:image" content={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).fit('crop').url() : `${SITE_URL}/paylasim-onur-kilic.jpg`} />
+        <meta key="og:type" property="og:type" content="article" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -134,6 +157,18 @@ export default function PostDetail({ post }) {
 
         .post-content img { width: 100%; height: auto; margin: 40px 0; border: 1px solid rgba(189, 30, 36, 0.15); }
 
+        /* Yazı sonu iletişim kutusu */
+        .post-cta { margin-top: 70px; padding: 32px; background: #1a1a1a; border: 1px solid rgba(189, 30, 36, 0.35); border-left: 5px solid #bd1e24; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+        .post-cta-title { font-size: 1.35rem; font-weight: 800; margin: 0 0 8px 0; color: #fff; }
+        .post-cta-text { font-size: 1rem; color: #cccccc; margin: 0; line-height: 1.6; max-width: 460px; }
+        .post-cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        .post-cta-btn { padding: 14px 20px; font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; text-decoration: none; border-radius: 4px; transition: 0.3s; }
+        .post-cta-btn.primary { background: #bd1e24; color: #fff; }
+        .post-cta-btn.primary:hover { background: #a0181d; }
+        .post-cta-btn.wa { border: 1px solid #25D366; color: #25D366; }
+        .post-cta-btn.wa:hover { background: #25D366; color: #fff; }
+        @media (max-width: 768px) { .post-cta { padding: 24px; } .post-cta-buttons { width: 100%; } .post-cta-btn { flex: 1; text-align: center; } }
+
         /* Alt Bölüm */
         .post-footer { 
           margin-top: 80px; 
@@ -155,21 +190,32 @@ export default function PostDetail({ post }) {
 
       <main className="blog-post-page">
         <header className="post-header">
-          <span className="post-category">{post.category || 'ANALİZ'}</span>
+          <span className="post-category">{CATEGORY_LABELS[post.category] || 'Yazı'}</span>
           <h1 className="post-title">{post.title}</h1>
-          <p className="post-date">{new Date(post.publishedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+          <p className="post-date">{new Date(post.publishedAt).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })} · {readMinutes} dk okuma</p>
         </header>
 
         {post.mainImage && (
-          <img src={urlFor(post.mainImage).url()} className="main-hero-img" alt={post.title} />
+          <img src={urlFor(post.mainImage).width(1400).url()} className="main-hero-img" alt={post.title} width="1400" height="788" style={{ height: 'auto' }} />
         )}
 
         <article className="post-content">
           <PortableText value={normalizeBody(post.body)} components={ptComponents} />
         </article>
 
+        <aside className="post-cta">
+          <div>
+            <p className="post-cta-title">Aklınızda bir mülk ya da yatırım mı var?</p>
+            <p className="post-cta-text">Satmak istediğiniz mülkün değerini birlikte çıkaralım ya da sorunuzu doğrudan sorun.</p>
+          </div>
+          <div className="post-cta-buttons">
+            <a href="/valuation" className="post-cta-btn primary">ÜCRETSİZ DEĞERLEME</a>
+            <a href={waLink(`blog/${post.slug?.current || 'yazi'}`, `Merhaba Onur Bey, "${post.title}" yazınızı okudum, bir sorum var.`)} target="_blank" rel="noopener" className="post-cta-btn wa">WHATSAPP'TAN YAZ</a>
+          </div>
+        </aside>
+
         <footer className="post-footer">
-          <a href="/blog" className="back-btn">← GÜNDEME GERİ DÖN</a>
+          <a href="/blog" className="back-btn">← TÜM YAZILAR</a>
           <div style={{ color: '#bd1e24', fontWeight: '800', letterSpacing: '2px', fontSize: '0.9rem' }}>M. ONUR KILIÇ</div>
         </footer>
       </main>
@@ -182,6 +228,8 @@ export async function getServerSideProps({ params }) {
   const post = await client.fetch(`
     *[_type == "post" && slug.current == $slug][0]{
       title,
+      "slug": slug,
+      _updatedAt,
       publishedAt,
       category,
       mainImage,
@@ -190,6 +238,7 @@ export async function getServerSideProps({ params }) {
     }
   `, { slug });
 
+  if (!post) return { notFound: true };
   return {
     props: { post }
   };

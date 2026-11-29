@@ -15,7 +15,7 @@ const client = createClient({
 });
 
 const builder = imageUrlBuilder(client);
-const urlFor = (source) => (source ? builder.image(source) : null);
+const urlFor = (source) => (source ? builder.image(source).auto('format').quality(75) : null);
 
 // Kategorilerin web sitesindeki şık Türkçe karşılıkları
 const categoryLabels = {
@@ -137,10 +137,10 @@ function PropertyDetail({ property }) {
 
         {/* Galeri Vitrini */}
         <div className="gallery-window">
-          <img src={urlFor(images[0]).url()} className="main-feat" onClick={() => { setPhotoIndex(0); setIsOpen(true); }} />
+          <img src={urlFor(images[0]).width(1600).url()} className="main-feat" onClick={() => { setPhotoIndex(0); setIsOpen(true); }} />
           <div className="side-grid">
             {images.slice(1, 3).map((img, i) => (
-              <img key={i} src={urlFor(img).url()} className="side-img" onClick={() => { setPhotoIndex(i + 1); setIsOpen(true); }} />
+              <img key={i} src={urlFor(img).width(800).url()} loading="lazy" className="side-img" onClick={() => { setPhotoIndex(i + 1); setIsOpen(true); }} />
             ))}
           </div>
         </div>
@@ -186,7 +186,7 @@ function PropertyDetail({ property }) {
           <div className="lightbox-content">
             <span className="close-btn" onClick={() => setIsOpen(false)}>✕</span>
             <button className="nav-btn prev-btn" onClick={prevPhoto}>←</button>
-            <img src={urlFor(images[photoIndex]).url()} className="lightbox-img" />
+            <img src={urlFor(images[photoIndex]).width(2000).url()} className="lightbox-img" />
             <button className="nav-btn next-btn" onClick={nextPhoto}>→</button>
             <p style={{ position: 'absolute', bottom: '-40px', color: '#fff' }}>{photoIndex + 1} / {images.length}</p>
           </div>
