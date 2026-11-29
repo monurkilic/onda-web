@@ -13,7 +13,7 @@ const isDisabled = () => {
   try { return window.localStorage.getItem(FLAG) === '1'; } catch { return false; }
 };
 
-function MyApp({ Component, pageProps }) {
+function MyApp({ Component, pageProps, router }) {
   useEffect(() => {
     try {
       const v = new URLSearchParams(window.location.search).get('analitik');
@@ -21,6 +21,14 @@ function MyApp({ Component, pageProps }) {
       if (v === 'ac') { window.localStorage.removeItem(FLAG); alertLike('Bu tarayıcıdaki ziyaretler yeniden sayılacak.'); }
     } catch {}
   }, []);
+
+  const fontVar = <style dangerouslySetInnerHTML={{ __html: `:root{--font-inter:${inter.style.fontFamily};}` }} />;
+  const analytics = <Analytics beforeSend={(event) => (isDisabled() ? null : event)} />;
+
+  // Başka sitelere gömülen hesaplayıcılar menü ve footer olmadan açılır
+  if (router.pathname.startsWith('/embed')) {
+    return <>{fontVar}<Component {...pageProps} />{analytics}</>;
+  }
 
   return (
     <Layout>

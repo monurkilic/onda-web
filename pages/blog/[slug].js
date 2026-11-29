@@ -3,6 +3,7 @@ import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
 import { PortableText } from '@portabletext/react';
 import { waLink } from '../../lib/whatsapp';
+import { breadcrumb } from '../../lib/jsonld';
 
 const client = createClient({
   projectId: 'k8cd67dp',
@@ -54,6 +55,19 @@ function normalizeBody(body) {
   return out;
 }
 
+// Yazının konusuna göre sonda önerilecek hesaplayıcı
+const TOOLS = {
+  kira: { href: '/kira-artis-hesaplama', title: 'Kira Artış Hesaplama', text: 'Bu ay kiraya yasal olarak en fazla ne kadar zam yapılabilir?' },
+  masraf: { href: '/satis-masrafi-hesaplama', title: 'Satış Masrafı Hesaplama', text: 'Tapu harcı, hizmet bedeli ve vergi: alıcı ve satıcı ne öder?' },
+  getiri: { href: '/tools', title: 'Kira Getirisi ve Kredi', text: 'Bir evin net kira getirisini ve kredi taksitini hesaplayın.' },
+};
+function pickTool(post) {
+  const t = `${post.title || ''} ${post.excerpt || ''}`.toLocaleLowerCase('tr-TR');
+  if (/kira (art|zam)|kiracı|ev sahibi|tüfe/.test(t)) return TOOLS.kira;
+  if (/tapu|kooperatif|satış|satarken|alırken|masraf|harç|vergi/.test(t)) return TOOLS.masraf;
+  return TOOLS.getiri;
+}
+
 const ptComponents = {
   marks: {
     link: ({ value, children }) => {
@@ -74,7 +88,7 @@ const ptComponents = {
   },
 };
 
-export default function PostDetail({ post }) {
+export default function PostDetail({ post, related = [] }) {
   if (!post) return <div style={{ color: '#fff', textAlign: 'center', padding: '100px' }}>Yazı yükleniyor...</div>;
 
   const plain = (post.body || []).map((b) => (b.children || []).map((c) => c.text || '').join(' ')).join(' ');
@@ -104,6 +118,7 @@ export default function PostDetail({ post }) {
         <meta key="og:image" property="og:image" content={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).fit('crop').url() : `${SITE_URL}/paylasim-onur-kilic.jpg`} />
         <meta key="og:type" property="og:type" content="article" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb([{ name: 'Ana Sayfa', path: '/' }, { name: 'Yazılar', path: '/blog' }, { name: post.title, path: `/blog/${post.slug?.current || ''}` }])) }} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -163,6 +178,20 @@ export default function PostDetail({ post }) {
 
         .post-content img { width: 100%; height: auto; margin: 40px 0; border: 1px solid rgba(189, 30, 36, 0.15); }
 
+        /* İlgili kutusu */
+        .rel { margin-top: 60px; }
+        .rel-h { font-size: 0.8rem; font-weight: 800; letter-spacing: 2px; color: #bd1e24; text-transform: uppercase; margin: 0 0 16px 0; }
+        .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .rel-card { display: block; padding: 22px; background: #fff; border: 1px solid rgba(0,0,0,0.08); text-decoration: none; color: #222; transition: .25s; }
+        .rel-card:hover { border-color: #bd1e24; transform: translateY(-3px); }
+        .rel-card.tool { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+        .rel-card small { display: block; font-size: 0.7rem; font-weight: 800; letter-spacing: 1.5px; color: #bd1e24; text-transform: uppercase; margin-bottom: 8px; }
+        .rel-card.tool small { color: #e5484d; }
+        .rel-card b { display: block; font-size: 1.05rem; line-height: 1.4; margin-bottom: 8px; }
+        .rel-card span { display: block; font-size: 0.9rem; line-height: 1.55; color: #555; }
+        .rel-card.tool span { color: #c4c4c4; }
+        @media (max-width: 768px) { .rel-grid { grid-template-columns: 1fr; } }
+
         /* Yazı sonu iletişim kutusu */
         .post-cta { margin-top: 70px; padding: 32px; background: #1a1a1a; border: 1px solid rgba(189, 30, 36, 0.35); border-left: 5px solid #bd1e24; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
         .post-cta-title { font-size: 1.35rem; font-weight: 800; margin: 0 0 8px 0; color: #fff; }
@@ -209,6 +238,22 @@ export default function PostDetail({ post }) {
           <PortableText value={normalizeBody(post.body)} components={ptComponents} />
         </article>
 
+        <section className="rel" aria-label="İlgili içerikler">
+          <p className="rel-h">Bunlar da işinize yarayabilir</p>
+          <div className="rel-grid">
+            {(() => { const tool = pickTool(post); return (
+              <a href={tool.href} className="rel-card tool"><small>Hesaplayıcı</small><b>{tool.title}</b><span>{tool.text}</span></a>
+            ); })()}
+            {related.map((r) => (
+              <a key={r.slug} href={`/blog/${r.slug}`} className="rel-card">
+                <small>{CATEGORY_LABELS[r.category] || 'Yazı'}</small>
+                <b>{r.title}</b>
+                {r.excerpt && <span>{r.excerpt.length > 110 ? `${r.excerpt.slice(0, 110).trim()}…` : r.excerpt}</span>}
+              </a>
+            ))}
+          </div>
+        </section>
+
         <aside className="post-cta">
           <div>
             <p className="post-cta-title">Aklınızda bir mülk ya da yatırım mı var?</p>
@@ -245,7 +290,15 @@ export async function getServerSideProps({ params }) {
   `, { slug });
 
   if (!post) return { notFound: true };
+
+  // Aynı kategoriden yazılar önce, sonra en yeniler
+  const others = await client.fetch(
+    `*[_type == "post" && defined(slug.current) && slug.current != $slug] | order(publishedAt desc)[0...20]{ title, "slug": slug.current, category, excerpt }`,
+    { slug }
+  ).catch(() => []);
+  const related = [...others.filter((o) => o.category === post.category), ...others.filter((o) => o.category !== post.category)].slice(0, 2);
+
   return {
-    props: { post }
+    props: { post, related }
   };
 }

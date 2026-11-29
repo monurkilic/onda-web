@@ -20,9 +20,14 @@ export default function Valuation() {
   });
 
   const [sending, setSending] = useState(false);
+  const [step, setStep] = useState(1);
+  const STEPS = ['Mülk', 'Detaylar', 'İletişim'];
+  const go = (n) => { setStep(n); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {} };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // İlk iki adımda "İleri" butonu formu gönderir: tarayıcı zorunlu alanları kontrol eder, sonra sonraki adıma geçilir
+    if (step < 3) { go(step + 1); return; }
     if (!formData.kvkk || sending) return;
     setSending(true);
     setTimeout(() => setSending(false), 4000);
@@ -170,7 +175,20 @@ export default function Valuation() {
           transform: translateY(-3px);
         }
 
+        .steps { list-style: none; display: flex; gap: 10px; padding: 0; margin: 0 0 10px 0; }
+        .steps li { flex: 1; display: flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #8a8a8a; padding-bottom: 12px; border-bottom: 3px solid #2a2a2a; }
+        .steps li span { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #2a2a2a; color: #bbb; font-size: 0.8rem; flex-shrink: 0; }
+        .steps li.on { color: #fff; border-color: #bd1e24; }
+        .steps li.on span { background: #bd1e24; color: #fff; }
+        .steps li.done { color: #ccc; border-color: rgba(189,30,36,0.5); }
+        .steps li.done span { background: rgba(189,30,36,0.5); color: #fff; }
+        .step-nav { display: flex; gap: 14px; align-items: stretch; }
+        .step-nav .submit-btn { flex: 1; }
+        .back-btn { margin-top: 30px; padding: 0 22px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 800; letter-spacing: 1px; cursor: pointer; font-size: 0.9rem; }
+        .back-btn:hover { border-color: #fff; }
+
         @media (max-width: 768px) { 
+          .steps li { font-size: 0.68rem; gap: 6px; }
           .val-page { margin: 60px auto; }
           .page-title { font-size: 2rem; }
           .val-card { padding: 30px 20px; }
@@ -180,106 +198,135 @@ export default function Valuation() {
 
       <main className="val-page">
         <h1 className="page-title">ÜCRETSİZ DEĞERLEME</h1>
-        <p className="val-subtitle">Ücretsiz değerleme için mülkünüzün bilgilerini paylaşın, size dönüş yapayım.</p>
+        <p className="val-subtitle">3 kısa adımda mülkünüzü anlatın, size dönüş yapayım.</p>
 
         <div className="val-card">
+          <ol className="steps" aria-label="Form adımları">
+            {STEPS.map((label, i) => (
+              <li key={label} className={i + 1 === step ? 'on' : i + 1 < step ? 'done' : ''} aria-current={i + 1 === step ? 'step' : undefined}>
+                <span>{i + 1 < step ? '✓' : i + 1}</span>{label}
+              </li>
+            ))}
+          </ol>
+
           <form onSubmit={handleSubmit}>
-            
-            <div className="section-label">İletişim Bilgileri</div>
-            <div className="grid-row">
-              <div className="form-group">
-                <label>AD SOYAD</label>
-                <input type="text" name="name" required placeholder="Adınız Soyadınız" onChange={handleChange} />
-              </div>
-              <div className="form-group">
-                <label>TELEFON</label>
-                <input type="tel" name="phone" required placeholder="0541..." onChange={handleChange} />
-              </div>
-            </div>
+            {step === 1 && (
+              <>
+                <div className="section-label">Mülk</div>
+                <div className="grid-row">
+                  <div className="form-group">
+                    <label htmlFor="propertyType">MÜLK TİPİ</label>
+                    <select id="propertyType" name="propertyType" value={formData.propertyType} onChange={handleChange}>
+                      <option>Daire</option>
+                      <option>Villa / Müstakil</option>
+                      <option>Arsa / Arazi</option>
+                      <option>Ticari / Ofis</option>
+                      <option>Fabrika / Sanayi</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="purpose">ANALİZ AMACI</label>
+                    <select id="purpose" name="purpose" value={formData.purpose} onChange={handleChange}>
+                      <option>Satış Amaçlı</option>
+                      <option>Kiralama Amaçlı</option>
+                      <option>Yatırım Değerlemesi</option>
+                      <option>Sadece Bilgi Edinme</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label htmlFor="location">KONUM (İLÇE / MAHALLE / SİTE ADI)</label>
+                  <input id="location" type="text" name="location" required value={formData.location} placeholder="Örn: Çankaya, Beytepe, ... Sitesi" onChange={handleChange} />
+                </div>
+                <button type="submit" className="submit-btn">İLERİ →</button>
+              </>
+            )}
 
-            <div className="section-label">Mülk Temel Bilgileri</div>
-            <div className="grid-row">
-              <div className="form-group">
-                <label>MÜLK TİPİ</label>
-                <select name="propertyType" onChange={handleChange}>
-                  <option>Daire</option>
-                  <option>Villa / Müstakil</option>
-                  <option>Arsa / Arazi</option>
-                  <option>Ticari / Ofis</option>
-                  <option>Fabrika / Sanayi</option>
-                </select>
-              </div>
-              <div className="form-group">
-                <label>ANALİZ AMACI</label>
-                <select name="purpose" onChange={handleChange}>
-                  <option>Satış Amaçlı</option>
-                  <option>Kiralama Amaçlı</option>
-                  <option>Yatırım Değerlemesi</option>
-                  <option>Sadece Bilgi Edinme</option>
-                </select>
-              </div>
-            </div>
+            {step === 2 && (
+              <>
+                <div className="section-label">Detaylar</div>
+                <div className="grid-row">
+                  <div className="form-group">
+                    <label htmlFor="size">BRÜT METREKARE</label>
+                    <input id="size" type="number" name="size" required value={formData.size} placeholder="Örn: 140" onChange={handleChange} />
+                  </div>
+                  {formData.propertyType !== 'Arsa / Arazi' && (
+                    <div className="form-group">
+                      <label htmlFor="roomCount">ODA SAYISI</label>
+                      <input id="roomCount" type="text" name="roomCount" value={formData.roomCount} placeholder="Örn: 3+1" onChange={handleChange} />
+                    </div>
+                  )}
+                </div>
+                {formData.propertyType !== 'Arsa / Arazi' && (
+                  <>
+                    <div className="grid-row">
+                      <div className="form-group">
+                        <label htmlFor="age">BİNA YAŞI</label>
+                        <input id="age" type="number" name="age" value={formData.age} placeholder="0" onChange={handleChange} />
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="floor">BULUNDUĞU KAT / TOPLAM KAT</label>
+                        <input id="floor" type="text" name="floor" value={formData.floor} placeholder="Örn: 3. Kat / 5" onChange={handleChange} />
+                      </div>
+                    </div>
+                    <div className="grid-row">
+                      <div className="form-group">
+                        <label htmlFor="heating">ISINMA TİPİ</label>
+                        <select id="heating" name="heating" value={formData.heating} onChange={handleChange}>
+                          <option>Doğalgaz (Kombi)</option>
+                          <option>Merkezi Pay Ölçer</option>
+                          <option>Yerden Isıtma</option>
+                          <option>Isı Pompası</option>
+                          <option>Klima / Yok</option>
+                        </select>
+                      </div>
+                      <div className="form-group">
+                        <label htmlFor="features">ÖNE ÇIKAN ÖZELLİKLER</label>
+                        <input id="features" type="text" name="features" value={formData.features} placeholder="Otopark, asansör, manzara vb." onChange={handleChange} />
+                      </div>
+                    </div>
+                  </>
+                )}
+                <div className="form-group">
+                  <label htmlFor="notes">EKLEMEK İSTEDİĞİNİZ NOTLAR</label>
+                  <textarea id="notes" name="notes" rows="3" value={formData.notes} placeholder={formData.propertyType === 'Arsa / Arazi' ? 'Ada/parsel, imar durumu, yol cephesi...' : 'Mülkünüzle ilgili eklemek istedikleriniz...'} onChange={handleChange}></textarea>
+                </div>
+                <div className="step-nav">
+                  <button type="button" className="back-btn" onClick={() => go(1)}>← GERİ</button>
+                  <button type="submit" className="submit-btn">İLERİ →</button>
+                </div>
+              </>
+            )}
 
-            <div className="form-group">
-              <label>KONUM (İLÇE / MAHALLE / SİTE ADI)</label>
-              <input type="text" name="location" required placeholder="Örn: Ankara, Çankaya, Beytepe veya Bodrum, Ortakent" onChange={handleChange} />
-            </div>
+            {step === 3 && (
+              <>
+                <div className="section-label">İletişim</div>
+                <div className="grid-row">
+                  <div className="form-group">
+                    <label htmlFor="name">AD SOYAD</label>
+                    <input id="name" type="text" name="name" required value={formData.name} placeholder="Adınız Soyadınız" autoComplete="name" onChange={handleChange} />
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="phone">TELEFON</label>
+                    <input id="phone" type="tel" name="phone" required value={formData.phone} placeholder="05xx xxx xx xx" autoComplete="tel" onChange={handleChange} />
+                  </div>
+                </div>
 
-            <div className="grid-row">
-              <div className="form-group">
-                <label>BRÜT METREKARE</label>
-                <input type="number" name="size" required placeholder="250" onChange={handleChange} />
-              </div>
-              <div className="form-group">
-                <label>ODA SAYISI</label>
-                <input type="text" name="roomCount" placeholder="Örn: 4+1" onChange={handleChange} />
-              </div>
-            </div>
+                <label className="kvkk-row">
+                  <input type="checkbox" name="kvkk" required checked={formData.kvkk} onChange={handleChange} />
+                  <span>
+                    Paylaştığım bilgilerin değerleme talebim için işlenmesine ilişkin <a href="/privacy-policy" target="_blank" rel="noreferrer">Gizlilik ve KVKK Aydınlatma Metni</a>’ni okudum. Talebimin WhatsApp üzerinden iletileceğini biliyorum.
+                  </span>
+                </label>
 
-            <div className="section-label">Teknik Detaylar</div>
-            <div className="grid-row">
-              <div className="form-group">
-                <label>BİNA YAŞI</label>
-                <input type="number" name="age" placeholder="0" onChange={handleChange} />
-              </div>
-              <div className="form-group">
-                <label>BULUNDUĞU KAT / TOPLAM KAT</label>
-                <input type="text" name="floor" placeholder="Örn: 3. Kat / 5" onChange={handleChange} />
-              </div>
-            </div>
-
-            <div className="grid-row">
-              <div className="form-group">
-                <label>ISINMA TİPİ</label>
-                <select name="heating" onChange={handleChange}>
-                  <option>Doğalgaz (Kombi)</option>
-                  <option>Merkezi Pay Ölçer</option>
-                  <option>Yerden Isıtma</option>
-                  <option>Isı Pompası</option>
-                  <option>Klima / Yok</option>
-                </select>
-              </div>
-              <div className="form-group">
-                <label>ÖNE ÇIKAN ÖZELLİKLER</label>
-                <input type="text" name="features" placeholder="Havuz, Akıllı Ev, Deniz Manzarası vb." onChange={handleChange} />
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label>EKLEMEK İSTEDİĞİNİZ NOTLAR</label>
-              <textarea name="notes" rows="3" placeholder="Mülkünüzle ilgili eklemek istedikleriniz..." onChange={handleChange}></textarea>
-            </div>
-
-            <label className="kvkk-row">
-              <input type="checkbox" name="kvkk" required checked={formData.kvkk} onChange={handleChange} />
-              <span>
-                Paylaştığım bilgilerin değerleme talebim için işlenmesine ilişkin <a href="/privacy-policy" target="_blank" rel="noreferrer">Gizlilik ve KVKK Aydınlatma Metni</a>’ni okudum. Talebimin WhatsApp üzerinden iletileceğini biliyorum.
-              </span>
-            </label>
-
-            <button type="submit" className="submit-btn" disabled={sending} aria-busy={sending}>{sending ? 'WHATSAPP AÇILIYOR…' : 'TALEBİ WHATSAPP İLE GÖNDER'}</button>
-            {sending && <p className="form-hint" role="status">WhatsApp yeni sekmede açılıyor. Mesajınız hazır, sadece "Gönder"e basmanız yeterli.</p>}
-            <p className="form-hint">Butona bastığınızda bilgileriniz WhatsApp’ta hazır mesaj olarak açılır; göndermeden önce kontrol edebilirsiniz.</p>
+                <div className="step-nav">
+                  <button type="button" className="back-btn" onClick={() => go(2)}>← GERİ</button>
+                  <button type="submit" className="submit-btn" disabled={sending} aria-busy={sending}>{sending ? 'WHATSAPP AÇILIYOR…' : 'WHATSAPP İLE GÖNDER'}</button>
+                </div>
+                {sending && <p className="form-hint" role="status">WhatsApp yeni sekmede açılıyor. Mesajınız hazır, sadece "Gönder"e basmanız yeterli.</p>}
+                <p className="form-hint">Butona bastığınızda bilgileriniz WhatsApp’ta hazır mesaj olarak açılır; göndermeden önce kontrol edebilirsiniz.</p>
+              </>
+            )}
           </form>
         </div>
       </main>

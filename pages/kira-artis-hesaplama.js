@@ -23,6 +23,9 @@ function MoneyInput({ value, onChange, ...rest }) {
   );
 }
 
+const EMBED_CODE = `<iframe src="${SITE_URL}/embed/kira" title="Kira Artış Hesaplama" width="100%" height="330" style="border:0;max-width:520px;display:block" loading="lazy"></iframe>
+<p style="font-size:12px;margin:6px 0 0">Kaynak: <a href="${SITE_URL}/kira-artis-hesaplama">Kira artış oranı hesaplama</a> · M. Onur Kılıç</p>`;
+
 const ORNEK_KIRALAR = [10000, 15000, 20000, 25000, 30000, 40000, 50000];
 
 const SSS = [
@@ -93,6 +96,10 @@ export default function KiraArtis() {
         <meta name="description" content={desc} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={desc} />
+        <meta key="og:image" property="og:image" content={`${SITE_URL}/api/og?t=kira&ay=${encodeURIComponent(KIRA_ORANI.ay)}&oran=${encodeURIComponent(fmtRate(KIRA_ORANI.oran))}`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       </Head>
 
@@ -143,6 +150,8 @@ export default function KiraArtis() {
         .ka-cta span { color: #aaa; font-size: 0.92rem; line-height: 1.6; }
         .ka-cta em { display: block; color: #e5484d; font-style: normal; font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; margin-top: 12px; }
 
+        .ka-embed textarea { width: 100%; min-height: 110px; background: #111; color: #ddd; border: 1px solid rgba(189,30,36,0.25); padding: 14px; font-family: ui-monospace, Menlo, monospace !important; font-size: 0.8rem; line-height: 1.5; resize: vertical; }
+        .ka-embed p { color: #ccc; line-height: 1.7; margin: 0 0 16px 0; }
         .ka-note { font-size: 0.75rem; color: #a8a8a8; text-align: center; line-height: 1.8; max-width: 800px; margin: 10px auto 0 auto; }
 
         @media (max-width: 800px) {
@@ -221,6 +230,16 @@ export default function KiraArtis() {
           {SSS.map((s) => (
             <details key={s.q}><summary>{s.q}</summary><p>{s.a}</p></details>
           ))}
+        </section>
+
+        <section className="ka-card ka-embed">
+          <h2 className="ka-h2">Bu hesaplayıcıyı sitenize ekleyin</h2>
+          <p>Emlak ofisi, site yönetimi ya da blog sayfanızda ücretsiz kullanabilirsiniz. Oran her ay otomatik güncellenir. Aşağıdaki kodu sitenizin HTML'ine yapıştırmanız yeterli.</p>
+          <textarea readOnly value={EMBED_CODE} onFocus={(e) => e.target.select()} aria-label="Gömme kodu" />
+          <div className="ka-actions" style={{ maxWidth: 260 }}>
+            <span id="kod-kopyalandi" className="ka-copied" style={{ right: 'auto', left: 0 }}>Kod kopyalandı</span>
+            <button type="button" className="ka-ghost" onClick={() => { try { navigator.clipboard.writeText(EMBED_CODE); const el = document.getElementById('kod-kopyalandi'); if (el) { el.style.opacity = 1; setTimeout(() => { el.style.opacity = 0; }, 2000); } } catch {} }}>KODU KOPYALA</button>
+          </div>
         </section>
 
         <section className="ka-cta">

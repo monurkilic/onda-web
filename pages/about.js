@@ -1,5 +1,8 @@
 import Head from 'next/head';
 import { waLink } from '../lib/whatsapp';
+import { PERSON_JSONLD } from '../lib/jsonld';
+
+const PROFILE_JSONLD = { '@context': 'https://schema.org', '@type': 'ProfilePage', url: 'https://www.monurkilic.com/about', mainEntity: PERSON_JSONLD };
 
 export default function About() {
   return (
@@ -7,6 +10,7 @@ export default function About() {
       <Head>
         <title>Hakkımda | M. Onur Kılıç</title>
         <meta name="description" content="M. Onur Kılıç, Keller Williams Borsa ekibinden, MYK Seviye 5 belgeli; arsa, konut ve yatırım projelerinde şeffaf bilgi, hesaba dayalı karar." />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PROFILE_JSONLD) }} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `

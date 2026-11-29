@@ -1,5 +1,6 @@
 import Head from 'next/head';
 import { waLink } from '../lib/whatsapp';
+import { CONTACT_JSONLD } from '../lib/jsonld';
 
 const OFFICES = [
   { name: 'Beytepe Ofisi', address: 'Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara', query: 'Keller Williams Borsa Beytepe, Kanuni Sultan Süleyman Bulvarı 18, Çankaya, Ankara' },
@@ -12,6 +13,7 @@ export default function Contact() {
       <Head>
         <title>İletişim | M. Onur Kılıç</title>
         <meta name="description" content="M. Onur Kılıç ile iletişime geçin: Keller Williams Borsa Beytepe ve Oran (One Tower) ofisleri. WhatsApp, telefon ve e-posta." />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(CONTACT_JSONLD) }} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `

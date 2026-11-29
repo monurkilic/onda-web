@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
+import { PERSON_JSONLD, WEBSITE_JSONLD } from '../lib/jsonld';
 import { waLink } from '../lib/whatsapp';
 import projects, { listings } from '../data/projects';
 
@@ -21,31 +22,7 @@ const DOORS = [
   { href: '/kira-artis-hesaplama', kicker: 'KİRA', title: 'Kiram ne kadar artacak?', text: 'Bu ay kira sözleşmesi yenilenenler için yasal artış üst sınırını ve yeni kirayı saniyeler içinde görün.', cta: 'Kira artışını hesapla' },
 ];
 
-const PERSON_JSONLD = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'M. Onur Kılıç',
-  url: 'https://www.monurkilic.com',
-  image: 'https://www.monurkilic.com/onur-kilic.jpg',
-  telephone: '+90 541 640 69 09',
-  email: 'hello@monurkilic.com',
-  description: 'Arsa, konut ve yurt içi / yurt dışı yatırım projelerinde şeffaf bilgi, hesaba dayalı karar.',
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Keller Williams Borsa',
-    address: [
-      { '@type': 'PostalAddress', streetAddress: 'Kanuni Sultan Süleyman Blv 18/AA D:1', addressLocality: 'Çankaya', addressRegion: 'Ankara', postalCode: '06800', addressCountry: 'TR' },
-      { '@type': 'PostalAddress', streetAddress: 'One Tower, Oran Mah. Kudüs Cad. No: 6/A, Daire: 16-01', addressLocality: 'Çankaya', addressRegion: 'Ankara', addressCountry: 'TR' },
-    ],
-  },
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    name: 'MYK Seviye 5 Sorumlu Emlak Danışmanı Mesleki Yeterlilik Belgesi',
-    credentialCategory: 'Mesleki Yeterlilik Belgesi',
-    recognizedBy: { '@type': 'Organization', name: 'Mesleki Yeterlilik Kurumu' },
-  },
-  sameAs: ['https://www.instagram.com/monurkilic.kw', 'https://www.facebook.com/profile.php?id=61579458574677'],
-};
+
 
 const TRUST = ['Keller Williams Borsa', 'MYK Seviye 5 belgeli', 'Beytepe ve Oran (One Tower) ofisleri', 'Yurt içi ve yurt dışı projeler'];
 
@@ -86,6 +63,7 @@ export default function Home({ posts, igPosts, properties }) {
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSONLD) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSONLD) }} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
