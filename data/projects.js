@@ -15,6 +15,9 @@ const projects = [
       'Hazer Yaşam, Ankara Polatlı Kargalı’da 31,6 dönümlük tek parsel üzerine kurulu, 105 paylı bir kooperatif arsa projesidir. Her pay 300 m² kullanım ve mülkiyet hakkı sunar.',
       'Arazi, Ankara’nın batı aksında; Eskişehir Yolu’na 2 km, Polatlı merkeze 9 km ve Temelli’ye 12 km mesafededir. Çevresinde faal ve yeni kurulan ticari yapılar ile sanayi tesisleri bulunur.',
       'Proje, kısa vadeli bir beklentiden çok, uygun giriş bütçesiyle orta ve uzun vadede değer kazanmayı hedefleyen bir toprak yatırımı olarak kurgulanmıştır.',
+      'Arazi bütünlüğü korunmuş tek bir parseldir: tapuda 225 ada 136 parsel numarasıyla tek bir ana taşınmaz olarak kayıtlıdır. Toplam 105 payın 98’i satıştadır; pay sayısının sınırlı tutulması, her ortağa düşen alanın geniş kalmasını sağlar.',
+      'Bölge, Ankara–Polatlı aksında tarım ve yerleşim alanlarıyla çevrilidir ve ana yol bağlantılarına yakındır. Eskişehir Yolu’na 2 km mesafe, hem Ankara merkezine hem de Polatlı’ya ulaşımı kolaylaştırır; çevrede parsel bazlı gelişimin başladığı görülür.',
+      'Kooperatif payı, tapuda müstakil bir parsel değil, kooperatif ortaklığı üzerinden sahip olunan bir haktır. Bu nedenle pay almadan önce kooperatifin ana sözleşmesini, genel kurul kararlarını ve ödeme planını incelemenizi öneririm. Kontrol edilmesi gereken başlıkları “Kooperatif Hissesi Alırken Kontrol Edilmesi Gereken 10 Madde” yazımda bulabilirsiniz.',
     ],
     facts: [
       { label: 'Toplam Alan', value: '31,6 dönüm' },
@@ -50,6 +53,10 @@ const projects = [
       'Kuzey İngiltere’de, Hartlepool’da social housing (sosyal konut) modeline uygun hale getirilmiş, aile kiracı profiline yönelik terraced house tipi konutlar. Mülkler yenilenip kurumsal kiralamaya hazır şekilde teslim edilir.',
       'Kiracı doğrudan İngiliz belediyesidir: kira, şahıslarla değil belediyeyle yapılan 7 yıllık sözleşmeye (lease) bağlıdır ve İngiltere’nin enflasyon endeksi CPI’a göre artar. Kira geliri sterlin bazlıdır; mülk yönetimi profesyonel olarak yürütülür.',
       'Tapu freehold’dur: konutla birlikte oturduğu arsanın da tam mülkiyeti yatırımcıya geçer. 3 odalı ve 2 odalı iki mülk tipi bulunur, ikisinin de fiyatı ve kirası aynıdır.',
+      'Social housing, düşük gelirli bireyler, aileler ya da özel destek ihtiyacı olan kişiler için oluşturulan uzun dönemli bir konut modelidir. İngiltere’de bu sistem devlet destekli kuruluşlar, housing association’lar ve kurumsal operatörler tarafından yönetilir. Yatırımcı açısından bu, kiracıyı tek tek bulmak ve yönetmek yerine kurumsal bir kiralama yapısı anlamına gelir.',
+      'Yatırım süreci dört adımdan oluşur: talebi yüksek bir lokasyonda mülkün seçilip satın alınması; anlaşmalı şirket tarafından social housing standartlarına göre yenilenmesi; kurumsal kiralamaya verilmesi ve son olarak yatırımcıya düzenli, sterlin bazlı kira ödemesinin başlaması.',
+      'Hartlepool, Kuzey İngiltere’de rejenerasyon (kentsel yenileme) bölgelerinden biridir. Londra ve güney bölgelerine göre giriş maliyeti düşük, kira talebi ise artan bir piyasadır. £119.000’lık toplam maliyete karşı yıllık £11.400 brüt kira, yatırımın yaklaşık 10 yılda kira geliriyle karşılanması anlamına gelir; vergi, sigorta ve yönetim giderleri bu hesaba dahil değildir.',
+      'Almadan önce kira sözleşmesinin tarafını ve süresini, mülk yönetim şirketinin hizmet bedelini, İngiltere’deki vergi yükümlülüklerini ve sterlin/TL kur riskini yazılı olarak netleştirmenizi öneririm. Uygunluk durumuna göre İngiltere’de kredi (mortgage) seçenekleri de değerlendirilebilir.',
     ],
     facts: [
       { label: 'Satış Fiyatı', value: '£119.000 (masraflar dahil)' },
@@ -79,6 +86,9 @@ const projects = [
       'Infinity Çandarlı, İzmir Dikili’ye bağlı Çandarlı Mahallesi’nde, 6.189,99 m² arsa üzerinde 9 blok ve 153 daireden oluşan bir site projesidir. Projenin önü deniz manzaralı, arkası zeytinliktir. Bloklar 4 katlıdır; 1+1 ve 2+1 daire seçenekleri bulunur.',
       'Sitede açık havuz ve havuz başı bar, zeytin ağaçlı peyzaj, her blokta elektrikli araç şarj istasyonu, 7/24 güvenlik ve concierge hizmeti planlanmıştır. Site sakinleri için özel sahil kullanımı ve sahile servis (shuttle) sunulur.',
       'Projenin tapusu ve yapı ruhsatı hazırdır; teslim Nisan–Temmuz 2027 olarak planlanmıştır. Lansmana özel esnek ödeme planları mevcuttur.',
+      'Çandarlı, Dikili’ye bağlı, denizle doğanın iç içe olduğu sakin bir kıyı yerleşimidir. Proje kuzeyde Ayvalık, Altınoluk ve Edremit hattına, güneyde İzmir’e ulaşılabilir bir noktadadır: Ayvalık 63 km, İzmir 98 km, Edremit Havalimanı 98 km, Adnan Menderes Havalimanı 130 km uzaklıktadır. İstanbul’a 417 km, Ankara’ya 672 km mesafededir.',
+      '1+1 ve 2+1 daire seçenekleri farklı ihtiyaçlara hitap eder: Ege’de yazlık ya da ikinci konut arayanlar, emeklilik için sakin bir kıyı yerleşimi düşünenler ve daireyi kiraya vermeyi planlayanlar için ayrı ayrı değerlendirilebilir.',
+      'Satın almadan önce dairenin kat planını, cephesini ve manzarasını, teslim tarihini ve ödeme planını sözleşmede yazılı olarak görmenizi öneririm. Tapu harcı, hizmet bedeli ve döner sermaye gibi alım masraflarını satış masrafı hesaplayıcısıyla önceden hesaplayabilirsiniz.',
     ],
     facts: [
       { label: 'Daire Tipleri', value: '1+1 ve 2+1' },
@@ -98,6 +108,11 @@ const projects = [
       { label: 'İzmir', value: '98 km' },
       { label: 'Edremit Havalimanı', value: '98 km' },
       { label: 'Adnan Menderes Havalimanı', value: '130 km' },
+      { label: 'Edremit Merkez', value: '105 km' },
+      { label: 'Altınoluk', value: '120 km' },
+      { label: 'Çeşme', value: '200 km' },
+      { label: 'İstanbul', value: '417 km' },
+      { label: 'Ankara', value: '672 km' },
     ],
     cover: '/projects/infinity-candarli/kus-bakisi.jpg',
     gallery: [
@@ -121,6 +136,10 @@ const projects = [
       'Montenegro Zeta, Karadağ’ın başkenti Podgorica’ya 15 km, Podgorica Havalimanı’na 9 km ve Skadar Gölü’ne 5 km mesafedeki Zeta bölgesinde 135 m²’lik arsa hisseleri sunan bir projedir.',
       'Karadağ, Euro kullanan ve Avrupa Birliği’ne resmi aday ülke olan bir Balkan ülkesidir. Ülke topraklarının yaklaşık %70’i dağlık, ormanlık ve koruma alanı olduğundan yapılaşmaya uygun düz arazi sınırlıdır (yaklaşık %15–20).',
       'Arazi şu an imarsızdır; Zeta, başkente ve havalimanına yakınlığıyla imar beklenen bir gelişim bölgesidir. Proje, Türk lirasıyla erişilebilir bir bütçeyle Avrupa’da uzun vadeli bir toprak yatırımı olarak kurgulanmıştır.',
+      'Karadağ yaklaşık 13.812 km² yüzölçümüne ve 620 bin civarında nüfusa sahip, turizm odaklı büyüyen bir ekonomidir. Adriyatik kıyısındaki Bar Limanı ülkenin en büyük ticari limanı ve Balkanlar’a açılan lojistik kapısıdır; Kotor cruise turizminin, Porto Montenegro ise süper yat marinasıyla lüks turizmin merkezidir.',
+      'Balkan ülkeleri arasındaki ulaşım ve ticaret bağlantısını güçlendirmeyi hedefleyen Adriyatik–İyonya Otoyolu projesi, Karadağ’ın bölgesel önemini artırabilecek altyapı projeleri arasında gösterilir. Avrupa Birliği uyum süreci kapsamında ülkeye reform ve kalkınma destekleri de sağlanmaktadır.',
+      'Zeta, başkent Podgorica, havalimanı ve Skadar Gölü arasında, şehir erişimi ile doğal yaşamın kesiştiği bir konumdadır. Bölgedeki imar ve yapılaşma süreçleri yakından takip edilmektedir; ancak bu süreçler resmi kurum kararlarına bağlıdır ve kesinlik içermez.',
+      'Yurt dışında arsa hissesi alırken tapu kaydının kimin adına ve nasıl tutulacağını, hissenin ileride nasıl devredilebileceğini, Karadağ’daki vergi yükümlülüklerini ve Euro/TL kur riskini yazılı olarak öğrenmenizi öneririm.',
     ],
     facts: [
       { label: 'Fiyat', value: '750.000 TL' },
@@ -161,6 +180,8 @@ export const listings = [
       'S.S. Sur Yaşam Konut Yapı Kooperatifi bünyesinde, Gölbaşı Koparan’da 53.682 m² (yaklaşık 54 dönüm) arazi üzerinde 100 hisselik bir planlama. Her hisse 500 m² net pay sunar.',
       'Arazi çevre yolunun yanında; İncek ve Tulumtaş gibi gelişmekte olan bölgelere komşu ve mevcut imar sınırına yakın konumdadır.',
       'Kooperatif yapısı sayesinde ada-parsel ve teknik detaylar sorgulanabilir. Orta ve uzun vadeli bir toprak yatırımı olarak değerlendirilmelidir.',
+      'Toplam 100 hisseden oluşan yapı, her ortağa 500 m² gibi geniş bir pay düşmesini sağlar. Arazi Gölbaşı Koparan’da, 124653 ada 14 parselde yer alır; ada-parsel bilgisiyle tapu ve imar durumunu ilgili kurumlardan kendiniz de sorgulayabilirsiniz.',
+      'Kooperatifin yönetiminde yer aldığım için hisse, ödeme ve kooperatif işleyişiyle ilgili sorularınıza doğrudan cevap verebilirim. Kooperatif payı tapuda müstakil bir parsel değil, ortaklık üzerinden sahip olunan bir haktır; pay almadan önce ana sözleşmeyi, genel kurul kararlarını ve aidat durumunu incelemenizi öneririm. Kontrol listesini “Kooperatif Hissesi Alırken Kontrol Edilmesi Gereken 10 Madde” yazımda bulabilirsiniz.',
     ],
     facts: [
       { label: 'Peşin Fiyat', value: '899.000 TL' },
