@@ -56,7 +56,9 @@ const projects = [
       'Social housing, düşük gelirli bireyler, aileler ya da özel destek ihtiyacı olan kişiler için oluşturulan uzun dönemli bir konut modelidir. İngiltere’de bu sistem devlet destekli kuruluşlar, housing association’lar ve kurumsal operatörler tarafından yönetilir. Yatırımcı açısından bu, kiracıyı tek tek bulmak ve yönetmek yerine kurumsal bir kiralama yapısı anlamına gelir.',
       'Yatırım süreci dört adımdan oluşur: talebi yüksek bir lokasyonda mülkün seçilip satın alınması; anlaşmalı şirket tarafından social housing standartlarına göre yenilenmesi; kurumsal kiralamaya verilmesi ve son olarak yatırımcıya düzenli, sterlin bazlı kira ödemesinin başlaması.',
       'Hartlepool, Kuzey İngiltere’de rejenerasyon (kentsel yenileme) bölgelerinden biridir. Londra ve güney bölgelerine göre giriş maliyeti düşük, kira talebi ise artan bir piyasadır. £119.000’lık toplam maliyete karşı yıllık £11.400 brüt kira, yatırımın yaklaşık 10 yılda kira geliriyle karşılanması anlamına gelir; vergi, sigorta ve yönetim giderleri bu hesaba dahil değildir.',
-      'Türkiye’de yaşayan biri İngiltere’deki ilk mülkünü mortgage ile alamaz; ilk mülk peşin olarak alınır. İlk mülk alındıktan sonra ise refinance modeliyle bu mülk teminat (ipotek) gösterilerek ikinci mülk için finansman sağlanabilir. Böylece portföy, ek sermaye koymadan ikinci bir sterlin gelirli konutla büyütülebilir.',
+      'Türkiye’de yaşayan biri İngiltere’deki ilk mülkünü mortgage ile alamaz; ilk mülk peşin olarak alınır. İlk mülk alındıktan sonra ise refinance modeliyle bu mülk teminat gösterilerek ikinci mülk için finansman sağlanabilir.',
+      'Refinance modelinde bankalar mülkü genellikle yıllık kiranın 8–10 katı üzerinden değerler. Yıllık £11.400 kiralı bir mülk için bu yaklaşık £114.000 değerleme demektir; bu değerin %70’i olan yaklaşık £79.800 mortgage ile çekilebilir. £119.000’lık ikinci evin kalan kısmı için yaklaşık £40.000–55.000 yeni nakit gerekir. Böylece toplam £159.000–174.000 yatırımla iki tapulu mülke sahip olunur.',
+      'Bu örnekte ikinci evin £11.400’lük yıllık kirasının yaklaşık £5.700’ü krediye gider, £5.700’ü yatırımcıda kalır. İlk evin kirasıyla birlikte toplam yıllık gelir yaklaşık £17.100 olur; kredi taksidi kira gelirinden karşılanır. Rakamlar örnek hesaptır; kesin tutarlar bankanın değerlemesine, faiz oranına ve kur koşullarına göre değişir.',
     ],
     facts: [
       { label: 'Satış Fiyatı', value: '£119.000 (masraflar dahil)' },
@@ -71,6 +73,7 @@ const projects = [
     cover: '/projects/ingiltere-hartlepool/konut.jpg',
     gallery: [
       { src: '/projects/ingiltere-hartlepool/konut.jpg', caption: 'Hartlepool’daki konutlardan biri' },
+      { src: '/projects/ingiltere-hartlepool/refinance-modeli.jpg', caption: 'Refinance modeli – örnek hesap' },
     ],
     instagramUrl: 'https://www.instagram.com/reel/DZcbrgEIs2u/',
     note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Belirtilen getiri brüttür; İngiltere’deki vergiler, sigorta ve yönetim giderleri ile döviz kuru riski ayrıca değerlendirilmelidir. Bilgiler genel tanıtım amaçlıdır ve yatırım tavsiyesi değildir.',
