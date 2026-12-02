@@ -71,6 +71,21 @@ function pickTool(post) {
 }
 
 const ptComponents = {
+  types: {
+    image: ({ value }) => {
+      if (!value?.asset) return null;
+      return (
+        <figure className="post-figure" style={{ margin: '32px 0' }}>
+          <img
+            src={urlFor(value).width(1400).url()}
+            alt={value.alt || ''}
+            loading="lazy"
+            style={{ width: '100%', height: 'auto', borderRadius: 8, display: 'block' }}
+          />
+        </figure>
+      );
+    },
+  },
   marks: {
     link: ({ value, children }) => {
       const raw = value?.href || '';

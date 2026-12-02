@@ -263,6 +263,10 @@ export default function SatisMasrafi() {
           </section>
         )}
 
+        <p className="ka-note" style={{ margin: '0 0 24px' }}>
+          📌 Yeni yılda neler değişiyor? <a href="/blog/2027-tapu-masraflari" style={{ color: '#e5484d' }}>2027'de tapu masrafları nasıl değişecek →</a>
+        </p>
+
         <section className="ka-card ka-faq">
           <h2 className="ka-h2">Sık sorulan sorular</h2>
           {SSS.map((s) => (
