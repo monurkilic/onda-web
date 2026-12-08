@@ -70,6 +70,23 @@ function pickTool(post) {
   return TOOLS.getiri;
 }
 
+// Yazının ortasına hesaplayıcı kutusu: ilk görselden (ve onu izleyen listeden) sonra,
+// görsel yoksa yazının ortasında bir liste dışı noktada
+function splitForToolBox(blocks) {
+  if (!Array.isArray(blocks) || blocks.length < 6) return [blocks, []];
+  const isList = (b) => b && b._type === 'block' && b.listItem;
+  let i = blocks.findIndex((b) => b && b._type === 'image');
+  if (i >= 0) {
+    i += 1;
+    while (i < blocks.length && isList(blocks[i])) i += 1;
+  } else {
+    i = Math.floor(blocks.length / 2);
+    while (i < blocks.length && (isList(blocks[i - 1]) || isList(blocks[i]))) i += 1;
+  }
+  if (i <= 0 || i >= blocks.length) return [blocks, []];
+  return [blocks.slice(0, i), blocks.slice(i)];
+}
+
 const ptComponents = {
   types: {
     image: ({ value }) => {
@@ -209,6 +226,14 @@ export default function PostDetail({ post, related = [] }) {
         .rel-card.tool span { color: #c4c4c4; }
         @media (max-width: 768px) { .rel-grid { grid-template-columns: 1fr; } }
 
+        /* Yazı ortası hesaplayıcı kutusu */
+        .post-content a.mid-tool { display: block; margin: 10px 0 40px 0; padding: 26px 28px; background: #1a1a1a; border-left: 5px solid #bd1e24; color: #fff; text-decoration: none; border-radius: 4px; transition: transform .2s, box-shadow .2s; }
+        .post-content a.mid-tool:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+        .mid-tool small { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 1.5px; color: #e5484d; text-transform: uppercase; margin-bottom: 6px; }
+        .mid-tool b { display: block; font-size: 1.15rem; line-height: 1.4; margin-bottom: 6px; }
+        .mid-tool span { display: block; font-size: 0.95rem; line-height: 1.55; color: #c4c4c4; }
+        .mid-tool em { display: inline-block; margin-top: 12px; font-style: normal; font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; color: #e5484d; }
+
         /* Yazı sonu iletişim kutusu */
         .post-cta { margin-top: 70px; padding: 32px; background: #1a1a1a; border: 1px solid rgba(189, 30, 36, 0.35); border-left: 5px solid #bd1e24; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
         .post-cta-title { font-size: 1.35rem; font-weight: 800; margin: 0 0 8px 0; color: #fff; }
@@ -252,7 +277,24 @@ export default function PostDetail({ post, related = [] }) {
         )}
 
         <article className="post-content">
-          <PortableText value={normalizeBody(post.body)} components={ptComponents} />
+          {(() => {
+            const [first, rest] = splitForToolBox(normalizeBody(post.body));
+            const tool = pickTool(post);
+            return (
+              <>
+                <PortableText value={first} components={ptComponents} />
+                {rest.length > 0 && (
+                  <a href={tool.href} className="mid-tool">
+                    <small>Ücretsiz hesaplayıcı</small>
+                    <b>Kendi rakamlarınızı hesaplayın: {tool.title}</b>
+                    <span>{tool.text}</span>
+                    <em>HESAPLA →</em>
+                  </a>
+                )}
+                <PortableText value={rest} components={ptComponents} />
+              </>
+            );
+          })()}
         </article>
 
         <section className="rel" aria-label="İlgili içerikler">
