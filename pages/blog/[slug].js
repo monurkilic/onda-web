@@ -62,6 +62,24 @@ const TOOLS = {
   getiri: { href: '/kira-getirisi-hesaplama', title: 'Kira Getirisi Hesaplama', text: 'Bir evin net kira getirisini ve amortisman süresini hesaplayın.' },
   kredi: { href: '/konut-kredisi-hesaplama', title: 'Konut Kredisi Hesaplama', text: 'Aylık taksit, toplam geri ödeme ve yıl yıl kalan borç.' },
 };
+// "Sık sorulan sorular" başlığının altındaki H3 soru + paragraf cevaplarından FAQPage şeması
+function extractFaq(blocks) {
+  if (!Array.isArray(blocks)) return [];
+  const txt = (b) => (b.children || []).map((c) => c.text || '').join('').trim();
+  const start = blocks.findIndex((b) => b._type === 'block' && b.style === 'h2' && /sık sorulan/i.test(txt(b)));
+  if (start < 0) return [];
+  const out = [];
+  let cur = null;
+  for (let i = start + 1; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b._type !== 'block') continue;
+    if (b.style === 'h2') break;
+    if (b.style === 'h3') { cur = { q: txt(b), a: [] }; out.push(cur); continue; }
+    if (cur && txt(b)) cur.a.push(txt(b));
+  }
+  return out.filter((f) => f.q && f.a.length);
+}
+
 // WhatsApp butonu gösterilmeyecek yazılar
 const NO_WA_SLUGS = ['2027-tapu-masraflari'];
 
@@ -155,6 +173,12 @@ export default function PostDetail({ post, related = [] }) {
         <meta key="og:image" property="og:image" content={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).fit('crop').url() : `${SITE_URL}/paylasim-onur-kilic.jpg`} />
         <meta key="og:type" property="og:type" content="article" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+        {(() => { const faq = extractFaq(post.body); return faq.length > 0 && (
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+            '@context': 'https://schema.org', '@type': 'FAQPage',
+            mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') } })),
+          }) }} />
+        ); })()}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb([{ name: 'Ana Sayfa', path: '/' }, { name: 'Yazılar', path: '/blog' }, { name: post.title, path: `/blog/${post.slug?.current || ''}` }])) }} />
       </Head>
 
