@@ -2,6 +2,7 @@ import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
 import { PortableText } from '@portabletext/react';
+import { BLOG_FAQ } from '../../data/blogFaq';
 import { waLink } from '../../lib/whatsapp';
 import { breadcrumb } from '../../lib/jsonld';
 
@@ -173,7 +174,7 @@ export default function PostDetail({ post, related = [] }) {
         <meta key="og:image" property="og:image" content={post.mainImage ? urlFor(post.mainImage).width(1200).height(630).fit('crop').url() : `${SITE_URL}/paylasim-onur-kilic.jpg`} />
         <meta key="og:type" property="og:type" content="article" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-        {(() => { const faq = extractFaq(post.body); return faq.length > 0 && (
+        {(() => { const faq = [...extractFaq(post.body), ...(BLOG_FAQ[post.slug?.current] || []).map((f) => ({ q: f.q, a: [f.a] }))]; return faq.length > 0 && (
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
             '@context': 'https://schema.org', '@type': 'FAQPage',
             mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') } })),
@@ -261,6 +262,13 @@ export default function PostDetail({ post, related = [] }) {
         .mid-tool span { display: block; font-size: 0.95rem; line-height: 1.55; color: #c4c4c4; }
         .mid-tool em { display: inline-block; margin-top: 12px; font-style: normal; font-weight: 800; font-size: 0.85rem; letter-spacing: 1px; color: #e5484d; }
 
+        /* Yazı sonu SSS */
+        .post-faq { margin-top: 50px; }
+        .post-faq h2 { color: #bd1e24; font-size: 2rem; font-weight: 800; margin: 0 0 20px 0; border-left: 5px solid #bd1e24; padding-left: 20px; }
+        .post-faq details { border-bottom: 1px solid rgba(0,0,0,0.1); padding: 18px 0; }
+        .post-faq summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; color: #111; }
+        .post-faq p { margin: 12px 0 0 0; font-size: 1.1rem; line-height: 1.75; color: #333; }
+
         /* Yazı sonu iletişim kutusu */
         .post-cta { margin-top: 70px; padding: 32px; background: #1a1a1a; border: 1px solid rgba(189, 30, 36, 0.35); border-left: 5px solid #bd1e24; display: flex; gap: 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
         .post-cta-title { font-size: 1.35rem; font-weight: 800; margin: 0 0 8px 0; color: #fff; }
@@ -323,6 +331,18 @@ export default function PostDetail({ post, related = [] }) {
             );
           })()}
         </article>
+
+        {(BLOG_FAQ[post.slug?.current] || []).length > 0 && (
+          <section className="post-faq" aria-label="Sık sorulan sorular">
+            <h2>Sık sorulan sorular</h2>
+            {BLOG_FAQ[post.slug.current].map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </section>
+        )}
 
         <section className="rel" aria-label="İlgili içerikler">
           <p className="rel-h">Bunlar da işinize yarayabilir</p>
