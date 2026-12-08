@@ -62,6 +62,9 @@ const TOOLS = {
   getiri: { href: '/kira-getirisi-hesaplama', title: 'Kira Getirisi Hesaplama', text: 'Bir evin net kira getirisini ve amortisman süresini hesaplayın.' },
   kredi: { href: '/konut-kredisi-hesaplama', title: 'Konut Kredisi Hesaplama', text: 'Aylık taksit, toplam geri ödeme ve yıl yıl kalan borç.' },
 };
+// WhatsApp butonu gösterilmeyecek yazılar
+const NO_WA_SLUGS = ['2027-tapu-masraflari'];
+
 function pickTool(post) {
   const t = `${post.title || ''} ${post.excerpt || ''}`.toLocaleLowerCase('tr-TR');
   if (/kira (art|zam)|kiracı|ev sahibi|tüfe/.test(t)) return TOOLS.kira;
@@ -320,7 +323,9 @@ export default function PostDetail({ post, related = [] }) {
           </div>
           <div className="post-cta-buttons">
             <a href="/valuation" className="post-cta-btn primary">ÜCRETSİZ DEĞERLEME</a>
-            <a href={waLink(`blog/${post.slug?.current || 'yazi'}`, `Merhaba Onur Bey, "${post.title}" yazınızı okudum, bir sorum var.`)} target="_blank" rel="noopener" className="post-cta-btn wa">WHATSAPP'TAN YAZ</a>
+{!NO_WA_SLUGS.includes(post.slug?.current) && (
+                        <a href={waLink(`blog/${post.slug?.current || 'yazi'}`, `Merhaba Onur Bey, "${post.title}" yazınızı okudum, bir sorum var.`)} target="_blank" rel="noopener" className="post-cta-btn wa">WHATSAPP'TAN YAZ</a>
+            )}
           </div>
         </aside>
 
