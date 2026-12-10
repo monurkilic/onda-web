@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { waLink } from '../lib/whatsapp';
 import { CONTACT_JSONLD } from '../lib/jsonld';
+import ContactForm from '../components/ContactForm';
 
 const OFFICES = [
   { name: 'Beytepe Ofisi', address: 'Kanuni Sultan Süleyman Blv 18/AA D:1, 06800 Çankaya/Ankara', query: 'Keller Williams Borsa Beytepe, Kanuni Sultan Süleyman Bulvarı 18, Çankaya, Ankara' },
@@ -57,9 +58,13 @@ export default function Contact() {
           <div className="contact-info">
             <h1>İLETİŞİM</h1>
             <p style={{ color: '#ccc', lineHeight: '1.7', fontSize: '1.1rem', marginBottom: '40px', maxWidth: '450px', fontWeight: '500' }}>
-              Mülkünüzü satmak, yatırım yapmak ya da sadece fikir almak için bana WhatsApp’tan, telefonla veya e-postayla ulaşabilirsiniz.
+              Mülkünüzü satmak, yatırım yapmak ya da sadece fikir almak için aşağıdaki formdan bana yazabilir ya da telefonla, e-postayla veya WhatsApp’tan ulaşabilirsiniz.
             </p>
             
+            <div style={{ marginBottom: '40px' }}>
+              <ContactForm source="iletisim" title="Mesaj gönderin" intro="Adınızı, telefonunuzu ve kısaca konuyu yazın; size en kısa sürede dönüş yapayım." />
+            </div>
+
             <div className="info-item">
               <h3>İLETİŞİM KİŞİSİ</h3>
               <p>M. Onur Kılıç</p>

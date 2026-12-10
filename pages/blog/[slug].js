@@ -5,6 +5,7 @@ import { PortableText } from '@portabletext/react';
 import { BLOG_FAQ } from '../../data/blogFaq';
 import { waLink } from '../../lib/whatsapp';
 import { breadcrumb } from '../../lib/jsonld';
+import ContactForm from '../../components/ContactForm';
 
 const client = createClient({
   projectId: 'k8cd67dp',
@@ -372,6 +373,10 @@ export default function PostDetail({ post, related = [] }) {
             )}
           </div>
         </aside>
+
+        <section className="post-form" style={{ marginTop: '28px' }} aria-label="İletişim formu">
+          <ContactForm source={`blog/${post.slug?.current || 'yazi'}`} title="Sorunuz mu var?" intro="Yazıyla ilgili sorunuzu ya da aklınızdaki mülkü yazın, size dönüş yapayım." />
+        </section>
 
         <footer className="post-footer">
           <a href="/blog" className="back-btn">← TÜM YAZILAR</a>
