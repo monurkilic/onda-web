@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 // Web3Forms: formdan gelen mesajlar hello@monurkilic.com adresine e-posta olarak gelir.
 // Bu anahtar herkese açık olabilir; sadece bu adrese mesaj göndermeye yarar.
-export const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '';
+export const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '6802af6c-b19b-4557-9ed3-076aed4c29d4';
 
 export default function ContactForm({ source = 'site', title, intro }) {
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '', kvkk: false, botcheck: false });
