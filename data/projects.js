@@ -162,6 +162,7 @@ const projects = [
       { src: '/projects/ac-infinity/daire-plani.jpg', caption: 'Brüt 40 m² 1+1 örnek mobilya yerleşimi' },
       { src: '/projects/ac-infinity/blok.jpg', caption: 'Blok görünümü – mimari görselleştirme' },
     ],
+    instagramUrl: 'https://www.instagram.com/reel/Dgu56K9o0pt/',
     note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Proje görselleri mimari görselleştirme, iç mekân görselleri örnek dekorasyon önerisidir; nihai uygulama farklılık gösterebilir. Güncel stok, fiyat ve ödeme koşulları için iletişime geçiniz.',
   },
   {
