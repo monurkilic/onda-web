@@ -92,7 +92,7 @@ export default function KiraArtis() {
   return (
     <>
       <Head>
-        <title>{`${title} | M. Onur Kılıç`}</title>
+        <title>{title}</title>
         <meta name="description" content={desc} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={desc} />

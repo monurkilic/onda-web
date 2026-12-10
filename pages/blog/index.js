@@ -11,7 +11,7 @@ export default function BlogIndex({ posts }) {
     <>
       <Head>
         <title>Yazılar | M. Onur Kılıç</title>
-        <meta name="description" content="Gayrimenkul alım-satımı, arsa ve yatırım üzerine yazılar." />
+        <meta name="description" content="Gayrimenkul alım-satımı, arsa, 2B ve yatırım üzerine rehberler; tapu masrafları, kooperatif ve bölge incelemeleriyle doğru kararı verin." />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `

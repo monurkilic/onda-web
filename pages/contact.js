@@ -19,7 +19,7 @@ export default function Contact() {
       <style dangerouslySetInnerHTML={{ __html: `
         .contact-container { max-width: 1100px; margin: 120px auto; padding: 0 20px; font-family: 'Inter', sans-serif; }
         .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 50px; align-items: start; }
-        .contact-info h2 { color: #e5484d; font-size: 2.5rem; font-weight: 800; letter-spacing: 4px; margin-bottom: 30px; text-transform: uppercase; }
+        .contact-info h1 { color: #e5484d; font-size: 2.5rem; font-weight: 800; letter-spacing: 4px; margin-bottom: 30px; text-transform: uppercase; }
         .info-item { margin-bottom: 30px; border-left: 3px solid #bd1e24; padding-left: 15px; }
         .info-item h3 { color: #fff; font-size: 0.8rem; letter-spacing: 2px; margin-bottom: 8px; opacity: 0.75; text-transform: uppercase; }
         .info-item p, .info-item a { color: #ffffff; font-size: 1.2rem; text-decoration: none; display: block; font-weight: 600; line-height: 1.5; }
@@ -43,7 +43,7 @@ export default function Contact() {
         @media (max-width: 768px) {
           .contact-container { margin: 60px auto; }
           .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-          .contact-info h2 { font-size: 1.8rem; }
+          .contact-info h1 { font-size: 1.8rem; }
           .map-wrapper { height: 220px; }
           .offices { margin-top: 10px; }
           .info-item p, .info-item a { font-size: 1.1rem; }
@@ -55,7 +55,7 @@ export default function Contact() {
           
           {/* İLETİŞİM BİLGİLERİ */}
           <div className="contact-info">
-            <h2>İLETİŞİM</h2>
+            <h1>İLETİŞİM</h1>
             <p style={{ color: '#ccc', lineHeight: '1.7', fontSize: '1.1rem', marginBottom: '40px', maxWidth: '450px', fontWeight: '500' }}>
               Mülkünüzü satmak, yatırım yapmak ya da sadece fikir almak için bana WhatsApp’tan, telefonla veya e-postayla ulaşabilirsiniz.
             </p>

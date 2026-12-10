@@ -155,6 +155,13 @@ const post = {
       validation: (Rule) => Rule.required(),
     },
     {
+      name: 'seoTitle',
+      title: 'SEO Başlığı (opsiyonel)',
+      type: 'string',
+      description: 'Google ve tarayıcı sekmesinde görünecek kısa başlık. Boş bırakılırsa blog başlığı kullanılır. En fazla 60 karakter önerilir.',
+      validation: (Rule) => Rule.max(70).warning('60 karakteri geçmemesi önerilir.'),
+    },
+    {
       name: 'slug',
       title: 'Blog Linki (Slug)',
       type: 'slug',
@@ -201,7 +208,18 @@ const post = {
       type: 'array',
       of: [
         { type: 'block' },
-        { type: 'image', options: { hotspot: true } }
+        {
+          type: 'image',
+          options: { hotspot: true },
+          fields: [
+            {
+              name: 'alt',
+              title: 'Alternatif metin',
+              type: 'string',
+              description: 'Görseli kısaca anlatın (Google ve ekran okuyucular için). Örn: Kocagöl’de gün batımı, Kapıkargın Dalaman',
+            },
+          ],
+        },
       ],
     },
   ],

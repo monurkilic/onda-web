@@ -134,7 +134,7 @@ export default function KiraGetirisi() {
   return (
     <>
       <Head>
-        <title>Kira Getirisi Hesaplama: Brüt ve Net Getiri, Amortisman | M. Onur Kılıç</title>
+        <title>Kira Getirisi Hesaplama: Brüt ve Net Getiri, Amortisman</title>
         <meta name="description" content="Bir evin brüt ve net kira getirisini, kendini kaç yılda amorti edeceğini tapu harcı, hizmet bedeli, boş kalma süresi ve yıllık giderlerle birlikte hesaplayın." />
         <meta property="og:title" content="Kira Getirisi Hesaplama: Brüt ve Net Getiri, Amortisman" />
         <meta property="og:description" content="Bir evin net kira getirisini ve amortisman süresini masraflarla birlikte hesaplayın." />

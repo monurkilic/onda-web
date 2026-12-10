@@ -82,7 +82,7 @@ function extractFaq(blocks) {
 }
 
 // WhatsApp butonu gösterilmeyecek yazılar
-const NO_WA_SLUGS = ['2027-tapu-masraflari'];
+const NO_WA_SLUGS = ['2027-tapu-masraflari', '2b-arazi-nedir-alinir-mi', 'dalaman-gol-manzarali-2b-arazi'];
 
 function pickTool(post) {
   const t = `${post.title || ''} ${post.excerpt || ''}`.toLocaleLowerCase('tr-TR');
@@ -167,7 +167,7 @@ export default function PostDetail({ post, related = [] }) {
   return (
     <>
       <Head>
-        <title>{post.title} | M. Onur Kılıç</title>
+        <title>{post.seoTitle || ((post.title || '').length > 45 ? post.title : `${post.title} | M. Onur Kılıç`)}</title>
         <meta name="description" content={post.excerpt} />
         {/* Open Graph / Sosyal Medya Paylaşımları İçin */}
         <meta property="og:title" content={post.title} />
@@ -387,6 +387,7 @@ export async function getServerSideProps({ params }) {
   const post = await client.fetch(`
     *[_type == "post" && slug.current == $slug][0]{
       title,
+      seoTitle,
       "slug": slug,
       _updatedAt,
       publishedAt,

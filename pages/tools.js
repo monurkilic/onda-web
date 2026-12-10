@@ -26,7 +26,7 @@ export default function Tools() {
   return (
     <>
       <Head>
-        <title>Emlak Hesaplayıcıları: Kira Artışı, Satış Masrafı, Konut Kredisi, Kira Getirisi | M. Onur Kılıç</title>
+        <title>Emlak Hesaplayıcıları: Kira, Masraf, Kredi | M. Onur Kılıç</title>
         <meta name="description" content="Ücretsiz emlak hesaplayıcıları: kira artış oranı, ev satış masrafı (tapu harcı, komisyon, vergi), konut kredisi taksiti ve kira getirisi hesaplama." />
         <meta property="og:title" content="Emlak Hesaplayıcıları | M. Onur Kılıç" />
       </Head>
