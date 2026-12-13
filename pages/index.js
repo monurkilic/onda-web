@@ -25,6 +25,17 @@ const DOORS = [
 
 
 
+// Ana sayfada en fazla 4 kart: önce öne çıkan projeler, sonra kendi ilanlar, sonra diğerleri
+const FEATURED = ['ac-infinity', 'dalaman-2b', 'infinity-candarli'];
+function homeCards(listings, properties, projects) {
+  const proj = (p) => ({ key: 'p-' + p.slug, href: `/projects/${p.slug}`, img: p.cover, title: p.title, location: p.location, sub: p.type, badge: true });
+  const featured = FEATURED.map((slug) => projects.find((p) => p.slug === slug)).filter(Boolean).map(proj);
+  const own = listings.map((l) => ({ key: 'l-' + l.slug, href: `/portfolio/${l.slug}`, img: l.cover, title: l.title, location: l.location, sub: l.price }));
+  const sanity = (properties || []).map((pr) => ({ key: 's-' + pr._id, href: `/portfolio/${pr.slug.current}`, img: urlFor(pr.mainImage).width(600).url(), title: pr.title, location: pr.location, sub: `${pr.price} ${pr.currency}` }));
+  const rest = projects.filter((p) => !FEATURED.includes(p.slug)).map(proj);
+  return [...featured, ...own, ...sanity, ...rest].slice(0, 4);
+}
+
 const TRUST = ['Keller Williams Borsa', 'MYK Seviye 5 belgeli', 'Beytepe ve Oran (One Tower) ofisleri', 'Yurt içi ve yurt dışı projeler'];
 
 export default function Home({ posts, igPosts, properties }) {
@@ -50,11 +61,11 @@ export default function Home({ posts, igPosts, properties }) {
   return (
     <>
       <Head>
-        <title>M. Onur Kılıç | Keller Williams Borsa · Gayrimenkul ve Yatırım</title>
+        <title>M. Onur Kılıç | Gayrimenkul Uzmanı</title>
         <meta name="description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. M. Onur Kılıç ile arsa, konut ve Keller Williams Borsa’nın yurt içi/yurt dışı yatırım projeleri." />
         
         {/* WhatsApp, Facebook ve Sosyal Medya Ön İzleme (Open Graph) Ayarları */}
-        <meta property="og:title" content="M. Onur Kılıç | Keller Williams Borsa · Gayrimenkul ve Yatırım" />
+        <meta property="og:title" content="M. Onur Kılıç | Gayrimenkul Uzmanı" />
         <meta property="og:description" content="Mülkünü doğru fiyata sat, doğru yatırımı bul. M. Onur Kılıç ile arsa, konut ve Keller Williams Borsa’nın yurt içi/yurt dışı yatırım projeleri." />
         <meta property="og:url" content="https://www.monurkilic.com" />
         <meta key="og:type" property="og:type" content="website" />
@@ -88,19 +99,26 @@ export default function Home({ posts, igPosts, properties }) {
         /* Premium Scroll Reveal Alt Yapısı */
         .reveal-sec {
           opacity: 0;
-          transform: translateY(40px);
-          transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+          transform: translateY(16px);
+          transition: opacity 0.45s ease-out, transform 0.45s ease-out;
         }
         .reveal-sec.visible {
           opacity: 1;
           transform: translateY(0);
         }
 
+        .hero-me { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 26px 0; padding: 8px 18px 8px 8px; background: rgba(17,17,17,0.55); border: 1px solid rgba(255,255,255,0.15); border-radius: 999px; text-align: left; }
+        .hero-me img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid #bd1e24; }
+        .hero-me strong { display: block; color: #fff; font-size: 1rem; font-weight: 800; }
+        .hero-me span { display: block; color: #ddd; font-size: 0.8rem; font-weight: 600; margin-top: 2px; }
+        .hero-credit { position: absolute; z-index: 3; right: 16px; bottom: 14px; color: #ddd; font-size: 0.75rem; text-decoration: none; background: rgba(17,17,17,0.6); padding: 6px 12px; border-radius: 999px; }
+        .hero-credit b { color: #fff; }
+        .hero-credit:hover { color: #fff; }
         /* Hero */
-        @keyframes fadeUp { 0% { opacity: 0; transform: translateY(24px); } 100% { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeUp { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
         .hero-container { position: relative; min-height: 78vh; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; background-size: cover; background-position: center; }
         .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0.8) 100%); z-index: 2; }
-        .hero-content { position: relative; z-index: 3; padding: 80px 20px; text-align: center; max-width: 900px; animation: fadeUp 1.2s cubic-bezier(0.25, 1, 0.5, 1) both; }
+        .hero-content { position: relative; z-index: 3; padding: 80px 20px; text-align: center; max-width: 900px; animation: fadeUp 0.35s ease-out both; }
         .hero-eyebrow { color: #e5484d; font-weight: 800; letter-spacing: 3px; font-size: 0.8rem; text-transform: uppercase; margin: 0 0 22px 0; }
         .hero-t { font-size: 3.4rem; font-weight: 800; line-height: 1.15; margin: 0 0 22px 0; color: #fff; letter-spacing: -0.5px; }
         .hero-sub { color: #ddd; font-size: 1.15rem; line-height: 1.7; font-weight: 500; margin: 0 auto 36px auto; max-width: 640px; }
@@ -207,7 +225,14 @@ export default function Home({ posts, igPosts, properties }) {
           .hero-t { font-size: 2.1rem; }
           .hero-sub { font-size: 1rem; }
           .hero-container { min-height: 70vh; }
-          .doors { grid-template-columns: 1fr; margin: 50px auto; }
+          .doors { grid-template-columns: 1fr; margin: 40px auto; gap: 12px; }
+          .door { padding: 22px 22px; }
+          .door-title { font-size: 1.15rem; margin-bottom: 6px; }
+          .door-text { font-size: 0.88rem; line-height: 1.55; margin-bottom: 12px; }
+          .hero-credit { left: 50%; right: auto; transform: translateX(-50%); white-space: nowrap; }
+          .ig-grid { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+          .ig-grid .window-media { height: auto !important; }
+          .ig-grid .window-info { display: none; }
         }
       `}} />
 
@@ -218,10 +243,13 @@ export default function Home({ posts, igPosts, properties }) {
         <em>Hesapla →</em>
       </a>
 
-      <section className="hero-container" style={{ backgroundImage: 'url(/hero1.jpg)' }}>
+      <section className="hero-container" style={{ backgroundImage: 'url(/projects/ac-infinity/dis-cephe-aksam.jpg)' }}>
         <div className="hero-overlay" />
         <div className="hero-content">
-          <p className="hero-eyebrow">M. Onur Kılıç · <span lang="en">Keller Williams</span> Borsa</p>
+          <div className="hero-me">
+            <img src="/onur-kilic-ceket.jpg" alt="M. Onur Kılıç" width="64" height="64" />
+            <div><strong>M. Onur Kılıç</strong><span>Gayrimenkul Uzmanı · MYK Seviye 5</span></div>
+          </div>
           <h1 className="hero-t">Mülkünü doğru fiyata sat,<br />doğru yatırımı bul.</h1>
           <p className="hero-sub">Arsa, konut ve yurt içi / yurt dışı yatırım projelerinde şeffaf bilgi, hesaba dayalı karar.</p>
           <div className="hero-actions">
@@ -229,6 +257,7 @@ export default function Home({ posts, igPosts, properties }) {
             <a href={WA_GENERAL} target="_blank" rel="noreferrer" className="hero-btn ghost">WhatsApp’tan yaz</a>
           </div>
         </div>
+        <a href="/projects/ac-infinity" className="hero-credit">Görseldeki proje: <b>AC Infinity</b> · Yapracık →</a>
       </section>
 
       {/* GÜVEN ŞERİDİ */}
@@ -253,52 +282,28 @@ export default function Home({ posts, igPosts, properties }) {
         <section className="window-section reveal-sec" style={{ borderTop: '1px solid rgba(189,30,36,0.1)', paddingTop: '100px' }}>
           <h3 className="kw-style-title" style={{ fontSize: '1.6rem', marginBottom: '40px' }}>PORTFÖY VE PROJELER</h3>
           <div className="window-grid">
-            {listings.map((item) => (
-              <a key={item.slug} href={`/portfolio/${item.slug}`} className="window-card">
+            {homeCards(listings, properties, projects).map((c) => (
+              <a key={c.key} href={c.href} className="window-card">
                 <div className="window-media" style={{ height: '220px' }}>
-                  <img src={item.cover} alt={item.title} />
+                  {c.badge && <span className="project-badge">KW BORSA PROJESİ</span>}
+                  <img src={c.img} alt={c.title} loading="lazy" />
                 </div>
                 <div className="window-info">
-                  <h4 className="window-card-title">{item.title}</h4>
-                  <p className="window-card-meta">{item.location}</p>
-                  <p className="window-card-meta" style={{color: '#e5484d', fontWeight: '800'}}>{item.price}</p>
-                </div>
-              </a>
-            ))}
-            {(properties || []).slice(0, 3).map((prop) => (
-              <a key={prop._id} href={`/portfolio/${prop.slug.current}`} className="window-card">
-                <div className="window-media" style={{ height: '220px' }}>
-                  <img src={urlFor(prop.mainImage).width(600).url()} alt={prop.title} loading="lazy" />
-                </div>
-                <div className="window-info">
-                  <h4 className="window-card-title">{prop.title}</h4>
-                  <p className="window-card-meta">{prop.location}</p>
-                  <p className="window-card-meta" style={{color: '#e5484d', fontWeight: '800'}}>{prop.price} {prop.currency}</p>
-                </div>
-              </a>
-            ))}
-            {projects.slice(0, 5).map((project) => (
-              <a key={project.slug} href={`/projects/${project.slug}`} className="window-card">
-                <div className="window-media" style={{ height: '220px' }}>
-                  <span className="project-badge">KW BORSA PROJESİ</span>
-                  <img src={project.cover} alt={project.title} />
-                </div>
-                <div className="window-info">
-                  <h4 className="window-card-title">{project.title}</h4>
-                  <p className="window-card-meta">{project.location}</p>
-                  <p className="window-card-meta" style={{color: '#e5484d', fontWeight: '800'}}>{project.type}</p>
+                  <h4 className="window-card-title">{c.title}</h4>
+                  <p className="window-card-meta">{c.location}</p>
+                  <p className="window-card-meta" style={{color: '#e5484d', fontWeight: '800'}}>{c.sub}</p>
                 </div>
               </a>
             ))}
           </div>
-          <a href="/portfolio" className="view-all-btn">TÜMÜNÜ İNCELE</a>
+          <a href="/portfolio" className="view-all-btn">TÜM PORTFÖYÜ GÖR</a>
         </section>
       )}
 
       {/* BEN KİMİM */}
       <section className="profile-section reveal-sec">
         <div className="profile-img-box">
-          <img src="/onur-kilic.jpg" className="profile-img" alt="M. Onur Kılıç" onError={(e) => { e.target.src = "/hero1.jpg"; }} />
+          <img src="/onur-kilic-ceket.jpg" className="profile-img" alt="M. Onur Kılıç" onError={(e) => { e.target.src = "/hero1.jpg"; }} />
         </div>
         <div className="profile-content">
           <h2>Merhaba, ben Onur</h2>
@@ -317,7 +322,7 @@ export default function Home({ posts, igPosts, properties }) {
       {igPosts && igPosts.length > 0 && (
         <section className="window-section reveal-sec" style={{ borderTop: '1px solid rgba(189,30,36,0.1)', paddingTop: '100px' }}>
           <h3 className="kw-style-title" style={{ fontSize: '1.4rem', marginBottom: '40px' }}>INSTAGRAM’DA NELER PAYLAŞIYORUM</h3>
-          <div className="window-grid">
+          <div className="window-grid ig-grid">
             {igPosts.slice(0, 3).map((post) => (
               <a key={post.id} href={post.permalink} target="_blank" rel="noreferrer" className="window-card">
                 <div className="window-media" style={{aspectRatio: '1/1', height: '300px'}}>

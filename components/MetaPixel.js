@@ -50,7 +50,11 @@ export default function MetaPixel({ disabled }) {
   useEffect(() => {
     if (disabled) return;
     // Kendi ziyaretlerini sayım dışı bırakan tarayıcıda (?analitik=kapat) Pixel de yüklenmez
-    let own = false; try { own = window.localStorage.getItem('mk-analitik-kapali') === '1'; } catch {}
+    let own = false;
+    try {
+      own = window.localStorage.getItem('mk-analitik-kapali') === '1' ||
+        new URLSearchParams(window.location.search).get('analitik') === 'kapat';
+    } catch {}
     if (own) { setChoice('kendi'); return; }
     const c = readChoice();
     setChoice(c || null);
