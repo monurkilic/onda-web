@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-const UPDATED = '28 Kasım 2026';
+const UPDATED = '13 Aralık 2026';
 
 const Section = ({ title, children }) => (
   <section className="kv-sec">
@@ -93,7 +93,16 @@ export default function PrivacyPolicy() {
           </p>
           <p>
             Ana sayfadaki Instagram bölümünde, Instagram Graph API aracılığıyla yalnızca kendi Instagram paylaşımlarımız gösterilir; bu süreçte
-            ziyaretçilerden kişisel veri toplanmaz. Sitemiz reklam veya yeniden hedefleme amaçlı çerez kullanmaz.
+            ziyaretçilerden kişisel veri toplanmaz.
+          </p>
+          <p>
+            <strong>Meta Pixel (yalnızca onayınızla):</strong> Sitemize ilk girişinizde gösterilen çerez bildiriminde “Kabul et” seçeneğini
+            seçerseniz, Meta Platforms Ireland Ltd. tarafından sağlanan Meta Pixel aracı yüklenir. Bu araç; ziyaret ettiğiniz sayfaları, tarayıcı
+            ve cihaz bilgilerinizi ve Meta’nın sizi tanımasını sağlayan çerez kimliklerini Meta’ya iletir. Amacımız, Facebook ve Instagram
+            reklamlarımızın etkisini ölçmek ve sitemizi ziyaret etmiş kişilere ilgili içerikleri gösterebilmektir. Bu işleme KVKK’nın 5/1 ve
+            9. maddeleri uyarınca açık rızanıza dayanır ve veriler yurt dışına aktarılabilir. “Reddet” seçerseniz Meta Pixel hiç yüklenmez.
+            Verdiğiniz onayı, tarayıcınızın site verilerini (çerez ve yerel depolama) temizleyerek her zaman geri alabilirsiniz; bildirim
+            sonraki ziyaretinizde yeniden gösterilir.
           </p>
         </Section>
 

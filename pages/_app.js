@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Inter } from 'next/font/google';
 import Layout from '../components/Layout';
+import MetaPixel from '../components/MetaPixel';
 
 // Yazı tipi sitenin kendi dosyalarından sunulur (Google'a ek istek yok, sayfalar daha hafif)
 const inter = Inter({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700', '800', '900'], display: 'swap' });
@@ -36,6 +37,7 @@ function MyApp({ Component, pageProps, router }) {
       <style dangerouslySetInnerHTML={{ __html: `:root{--font-inter:${inter.style.fontFamily};}` }} />
       <Component {...pageProps} />
       {analytics}
+      <MetaPixel />
     </Layout>
   );
 }
