@@ -1,3 +1,4 @@
+import { trackMeta } from '../components/MetaPixel';
 import { useState } from 'react';
 import Head from 'next/head';
 import { waLink } from '../lib/whatsapp';
@@ -54,6 +55,7 @@ export default function Valuation() {
     });
     // Tüm mesaj güvenle kodlanır; &, #, + gibi karakterler mesajı bölmez
     const url = waLink('degerleme', lines.join('\n'));
+    trackMeta('Lead', { content_name: 'degerleme-formu' });
     window.open(url, '_blank', 'noopener');
   };
 

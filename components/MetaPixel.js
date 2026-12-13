@@ -14,6 +14,21 @@ function saveChoice(v) {
   try { window.localStorage.setItem(KEY, v); } catch {}
 }
 
+// Onay verilmişse Meta'ya olay gönderir; aksi halde hiçbir şey yapmaz
+export function trackMeta(event, params) {
+  try {
+    if (typeof window === 'undefined' || !window.fbq) return;
+    if (window.localStorage.getItem(KEY) !== 'evet') return;
+    if (window.localStorage.getItem('mk-analitik-kapali') === '1') return;
+    window.fbq('track', event, params || {});
+  } catch {}
+}
+
+function projectView(path) {
+  const m = path.split('?')[0].match(/^\/(projects|portfolio)\/([^/]+)/);
+  if (m) trackMeta('ViewContent', { content_type: 'proje', content_name: m[2] });
+}
+
 function loadPixel() {
   if (window.fbq) return;
   /* eslint-disable */
@@ -25,6 +40,7 @@ function loadPixel() {
   /* eslint-enable */
   window.fbq('init', PIXEL_ID);
   window.fbq('track', 'PageView');
+  projectView(window.location.pathname);
 }
 
 export default function MetaPixel({ disabled }) {
@@ -44,9 +60,18 @@ export default function MetaPixel({ disabled }) {
   // Sayfa geçişlerinde (tam yenileme olmadan) PageView gönder
   useEffect(() => {
     if (disabled) return;
-    const onRoute = () => { if (readChoice() === 'evet' && window.fbq && window.localStorage.getItem('mk-analitik-kapali') !== '1') window.fbq('track', 'PageView'); };
+    const onRoute = (url) => { trackMeta('PageView'); projectView(url); };
+    // WhatsApp ve telefon tıklamaları = iletişim (paylaş linkleri hariç)
+    const onClick = (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      const h = a.getAttribute('href') || '';
+      if (h.startsWith('/wa/') || /wa\.me\/\d|api\.whatsapp\.com\/send\?phone/.test(h)) trackMeta('Contact', { content_name: 'whatsapp', content_category: window.location.pathname });
+      else if (h.startsWith('tel:')) trackMeta('Contact', { content_name: 'telefon', content_category: window.location.pathname });
+    };
     router.events.on('routeChangeComplete', onRoute);
-    return () => router.events.off('routeChangeComplete', onRoute);
+    document.addEventListener('click', onClick, true);
+    return () => { router.events.off('routeChangeComplete', onRoute); document.removeEventListener('click', onClick, true); };
   }, [router.events, disabled]);
 
   if (disabled || choice !== null) return null;

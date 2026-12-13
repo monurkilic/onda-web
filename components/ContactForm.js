@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { trackMeta } from './MetaPixel';
 
 // Web3Forms: formdan gelen mesajlar hello@monurkilic.com adresine e-posta olarak gelir.
 // Bu anahtar herkese açık olabilir; sadece bu adrese mesaj göndermeye yarar.
@@ -37,6 +38,7 @@ export default function ContactForm({ source = 'site', title, intro }) {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success !== false) {
         setState('ok');
+        trackMeta('Lead', { content_name: 'iletisim-formu', content_category: String(source || '') });
         setForm({ name: '', phone: '', email: '', message: '', kvkk: false, botcheck: false });
       } else {
         setState('error');
