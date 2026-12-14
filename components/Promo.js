@@ -32,6 +32,10 @@ const CSS = `
 .ns small { color: #e5484d; font-weight: 800; font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; }
 .ns b { font-size: 0.98rem; line-height: 1.3; }
 .ns span { color: #aaa; font-size: 0.85rem; line-height: 1.45; }
+
+.blog-post-page .fp-h { color: #1a1a1a; }
+.blog-post-page .fp-sub { color: #555; }
+.blog-post-page .fp-all { color: #bd1e24; }
 @media (max-width: 640px) { .fp-grid { grid-template-columns: 1fr; } .ns img { width: 70px; height: 56px; } }
 `;
 
