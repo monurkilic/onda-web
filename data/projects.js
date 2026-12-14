@@ -196,6 +196,7 @@ const projects = [
       { src: '/projects/dalaman-2b/neden-dalaman.jpg', caption: 'Neden Dalaman?' },
       { src: '/projects/dalaman-2b/hisseli-alim.jpg', caption: 'Hisseli alım veya tek parça' },
     ],
+    instagramUrl: 'https://www.instagram.com/reel/Dg4u9rvIln2/',
     note: 'Bu proje Keller Williams Borsa ofisinin pazarlamasını yaptığı bir projedir. Değer artışı yasal düzenlemelere ve bölgesel gelişmelere bağlı bir potansiyeldir, garanti değildir. Bilgiler genel tanıtım amaçlıdır ve yatırım tavsiyesi değildir. Detaylı bilgi için blogdaki “Dalaman’da Göl Manzaralı Arazi Sahibi Olmak” yazısına da göz atabilirsiniz.',
   },
   {
