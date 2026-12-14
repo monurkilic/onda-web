@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /studio
 Disallow: /wa/
+Disallow: /git/
 
 Sitemap: https://www.monurkilic.com/sitemap.xml

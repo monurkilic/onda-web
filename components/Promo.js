@@ -1,13 +1,14 @@
 // Bilgi sayfalarından (blog, hesaplayıcılar) projelere geçiş.
 // WhatsApp butonu yok: okuyanı doğrudan mesaja değil, proje sayfasına götürür.
-// Bağlantılardaki utm_* değerleri Vercel Analytics'te hangi sayfadan kaç kişinin
-// projeye geçtiğini gösterir (utmCampaign / utmContent kırılımı).
+// Bağlantılar /git/<hedef>/<tür>/<kaynak> ara sayfasından geçer; Vercel Analytics'te
+// requestPath kırılımıyla hangi sayfadan kaç kişinin projeye geçtiği görünür.
 import projects from '../data/projects';
 
 export const kart = (src) => (src && src.startsWith('/') && src.endsWith('.jpg') ? src.replace(/\.jpg$/, '-k.jpg') : src);
 
-const ic = (href, campaign, kaynak) =>
-  `${href}?utm_source=site&utm_medium=ic&utm_campaign=${campaign}&utm_content=${encodeURIComponent(kaynak || 'sayfa')}`;
+const HEDEF = (href) => (href === '/portfolio' ? 'portfoy' : href === '/valuation' ? 'degerleme' : href.replace('/projects/', ''));
+const ic = (href, tur, kaynak) =>
+  `/git/${HEDEF(href)}/${tur}/${String(kaynak || 'sayfa').split('/').map(encodeURIComponent).join('/')}`;
 
 const ONE_CIKAN = ['ac-infinity', 'dalaman-2b'];
 
@@ -54,7 +55,7 @@ export function FeaturedProjects({ kaynak, title = 'Güncel projeler', sub = 'Sa
       <p className="fp-sub">{sub}</p>
       <div className="fp-grid">
         {list.map((p) => (
-          <a key={p.slug} href={ic(`/projects/${p.slug}`, 'proje-seridi', kaynak)} className="fp-card">
+          <a key={p.slug} href={ic(`/projects/${p.slug}`, 'serit', kaynak)} className="fp-card">
             <img src={kart(p.cover)} alt={p.title} loading="lazy" width="800" height="450" />
             <div className="fp-body">
               <small>{p.location}</small>
@@ -65,7 +66,7 @@ export function FeaturedProjects({ kaynak, title = 'Güncel projeler', sub = 'Sa
           </a>
         ))}
       </div>
-      <a href={ic('/portfolio', 'proje-seridi', kaynak)} className="fp-all">TÜM PORTFÖYÜ GÖR →</a>
+      <a href={ic('/portfolio', 'serit', kaynak)} className="fp-all">TÜM PORTFÖYÜ GÖR →</a>
     </section>
   );
 }
@@ -75,7 +76,7 @@ export function NextStep({ kaynak, href, img, label, title, text }) {
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
-      <a href={ic(href, 'sonraki-adim', kaynak)} className="ns">
+      <a href={ic(href, 'oneri', kaynak)} className="ns">
         {img && <img src={kart(img)} alt="" loading="lazy" />}
         <div>
           <small>{label}</small>
