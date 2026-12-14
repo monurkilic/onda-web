@@ -6,6 +6,7 @@ import { BLOG_FAQ } from '../../data/blogFaq';
 import { waLink } from '../../lib/whatsapp';
 import { breadcrumb } from '../../lib/jsonld';
 import ContactForm from '../../components/ContactForm';
+import { FeaturedProjects } from '../../components/Promo';
 
 const client = createClient({
   projectId: 'k8cd67dp',
@@ -344,6 +345,8 @@ export default function PostDetail({ post, related = [] }) {
             ))}
           </section>
         )}
+
+        <FeaturedProjects kaynak={`blog/${post.slug?.current || 'yazi'}`} />
 
         <section className="rel" aria-label="İlgili içerikler">
           <p className="rel-h">Bunlar da işinize yarayabilir</p>

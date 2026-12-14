@@ -3,6 +3,7 @@ import { createClient } from "next-sanity";
 import imageUrlBuilder from "@sanity/image-url";
 import Head from 'next/head';
 import projects, { listings } from '../data/projects';
+import { kart } from '../components/Promo';
 
 const hiddenSlugs = listings.map((l) => l.legacySanitySlug).filter(Boolean);
 
@@ -36,7 +37,7 @@ function Card({ href, img, title, location, type, price, badge, cta }) {
   return (
     <a href={href} className="p-card">
       <div className="p-tag">{badge}</div>
-      {img && <img src={img} className="p-img" alt={title} loading="lazy" />}
+      {img && <img src={kart(img)} className="p-img" alt={title} loading="lazy" />}
       <div className="p-info">
         {type && <span className="p-type">{type}</span>}
         <h3 className="p-title">{title}</h3>

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { KIRA_ORANI } from '../data/kira';
+import { FeaturedProjects } from '../components/Promo';
 
 // Tüm hesaplayıcıların giriş sayfası
 const fmtRate = (n) => n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -12,6 +13,13 @@ const TOOLS = [
   { href: '/konut-kredisi-hesaplama', title: 'Konut Kredisi Hesaplama', text: 'Aylık taksit, toplam geri ödeme ve yıl yıl kalan borç.', tag: 'Alıcı' },
   { href: '/kira-getirisi-hesaplama', title: 'Kira Getirisi Hesaplama', text: 'Bir evin brüt ve net kira getirisi, masraflarla birlikte amortisman süresi.', tag: 'Yatırımcı' },
 ];
+
+const TOOLS_JSONLD = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Ücretsiz emlak hesaplayıcıları',
+  itemListElement: TOOLS.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `https://www.monurkilic.com${t.href}` })),
+};
 
 export default function Tools() {
   const router = useRouter();
@@ -29,6 +37,7 @@ export default function Tools() {
         <title>Emlak Hesaplayıcıları: Kira, Masraf, Kredi | M. Onur Kılıç</title>
         <meta name="description" content="Ücretsiz emlak hesaplayıcıları: kira artış oranı, ev satış masrafı (tapu harcı, komisyon, vergi), konut kredisi taksiti ve kira getirisi hesaplama." />
         <meta property="og:title" content="Emlak Hesaplayıcıları | M. Onur Kılıç" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(TOOLS_JSONLD) }} />
       </Head>
 
       <style dangerouslySetInnerHTML={{ __html: `
@@ -51,7 +60,7 @@ export default function Tools() {
       `}} />
 
       <main className="hub">
-        <h1>Hesaplayıcılar</h1>
+        <h1>Emlak Hesaplayıcıları</h1>
         <p className="hub-lead">Alırken, satarken ya da kiralarken ihtiyaç duyacağınız hesaplar. Ücretsiz, kayıt gerektirmez; sonucu tek tıkla paylaşabilirsiniz.</p>
         <div className="hub-grid">
           {TOOLS.map((t) => (
@@ -63,6 +72,7 @@ export default function Tools() {
             </a>
           ))}
         </div>
+        <FeaturedProjects kaynak="tools" sub="Hesabınızı yaptıysanız satıştaki projelerden ikisine de göz atın." />
       </main>
     </>
   );

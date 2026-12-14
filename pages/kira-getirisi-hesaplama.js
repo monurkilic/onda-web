@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import Head from 'next/head';
 import { waLink } from '../lib/whatsapp';
+import { FeaturedProjects, NextStep } from '../components/Promo';
 import { useRouter } from 'next/router';
 
 
@@ -288,9 +289,12 @@ export default function KiraGetirisi() {
                 <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-wa">BU HESABI DANIŞMANLA DEĞERLENDİR</a>
                 <button type="button" className="btn-ghost" onClick={copyLink}>{copied ? 'KOPYALANDI ✓' : 'BAĞLANTIYI KOPYALA'}</button>
               </div>
+              <NextStep kaynak="kira-getirisi" href="/projects/ac-infinity" img={'/projects/ac-infinity/dis-cephe-aksam.jpg'} label="Yatırımlık" title="AC Infinity · kompakt 1+1 daireler" text="Yapracık’ta kamu personeli ve üniversite kaynaklı kira talebine yakın, brüt 40 m² 1+1’ler." />
             </div>
           </div>
         </section>
+
+        <FeaturedProjects kaynak="kira-getirisi" />
 
         <section className="tool-card faq">
           <h2 className="tool-header">Sık sorulan sorular</h2>

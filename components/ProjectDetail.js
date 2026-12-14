@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Head from 'next/head';
 import { waLink } from '../lib/whatsapp';
 import { allItems } from '../data/projects';
+import { kart } from './Promo';
 
 const SITE_URL = 'https://www.monurkilic.com';
 
@@ -120,13 +121,13 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
 
         <div className={`pj-gallery${images.length === 1 ? ' single' : ''}`}>
           <figure className="pj-fig" onClick={() => setOpenIndex(0)}>
-            <img src={images[0].src} alt={images[0].caption || `${project.title} - ana görsel`} />
+            <img src={images[0].src} srcSet={images[0].src.endsWith('.jpg') ? `${kart(images[0].src)} 800w, ${images[0].src} 1600w` : undefined} sizes="(max-width: 768px) 100vw, 66vw" alt={images[0].caption || `${project.title} - ana görsel`} />
             {images[0].caption && <figcaption>{images[0].caption}</figcaption>}
           </figure>
           {images.length > 1 && <div className="pj-side">
             {images.slice(1, 3).map((img, i) => (
               <figure className="pj-fig" key={img.src} onClick={() => setOpenIndex(i + 1)}>
-                <img src={img.src} alt={img.caption || `${project.title} - görsel ${i + 2}`} />
+                <img src={kart(img.src)} alt={img.caption || `${project.title} - görsel ${i + 2}`} loading="lazy" />
                 {img.caption && <figcaption>{img.caption}</figcaption>}
               </figure>
             ))}
@@ -177,7 +178,7 @@ export default function ProjectDetail({ project, kind = 'proje' }) {
             <div className="pj-others-grid">
               {others.map((o) => (
                 <a key={o.slug} href={o.kind === 'ilan' ? `/portfolio/${o.slug}` : `/projects/${o.slug}`} className="pj-other">
-                  <img src={o.cover} alt={o.title} loading="lazy" />
+                  <img src={kart(o.cover)} alt={o.title} loading="lazy" />
                   <div>
                     <span className="pj-other-type">{o.type}</span>
                     <b>{o.title}</b>

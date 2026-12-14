@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { waLink } from '../lib/whatsapp';
+import { FeaturedProjects, NextStep } from '../components/Promo';
 
 const SITE_URL = 'https://www.monurkilic.com';
 const VADELER = [12, 24, 36, 48, 60, 72, 84, 96, 108, 120];
@@ -197,6 +198,7 @@ export default function KonutKredisi() {
                 <a className="ka-wa" href={waLink('konut-kredisi', mesaj)} target="_blank" rel="noopener">WHATSAPP'TAN SOR</a>
                 <button type="button" className="ka-ghost" onClick={paylas}>HESABI PAYLAŞ</button>
               </div>
+              <NextStep kaynak="konut-kredisi" href="/projects/ac-infinity" img={'/projects/ac-infinity/dis-cephe-aksam.jpg'} label="Örnek proje" title="AC Infinity · Yapracık’ta 1+1 daireler" text="Brüt 40 m², tamamı balkonlu · Temmuz 2029 anahtar teslim. Güncel fiyat ve ödeme planı için proje sayfasına göz atın." />
             </div>
           </div>
         </section>
@@ -216,6 +218,8 @@ export default function KonutKredisi() {
             </div>
           </section>
         )}
+
+        <FeaturedProjects kaynak="konut-kredisi" />
 
         <section className="ka-card ka-faq">
           <h2 className="ka-h2">Sık sorulan sorular</h2>

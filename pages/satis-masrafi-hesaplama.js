@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { waLink } from '../lib/whatsapp';
+import { FeaturedProjects, NextStep } from '../components/Promo';
 import { MASRAF_2026 as M, gelirVergisi } from '../data/masraf';
 
 const SITE_URL = 'https://www.monurkilic.com';
@@ -245,6 +246,7 @@ export default function SatisMasrafi() {
                 <a className="ka-wa" href={waLink('satis-masrafi', mesaj)} target="_blank" rel="noopener">WHATSAPP'TAN SOR</a>
                 <button type="button" className="ka-ghost" onClick={paylas}>HESABI PAYLAŞ</button>
               </div>
+              <NextStep kaynak="satis-masrafi" href="/valuation" label="Sonraki adım" title="Satış fiyatınız emsallere uygun mu?" text="Mülkünüzün bölgedeki güncel değerini ücretsiz çıkaralım; doğru fiyat satışı hızlandırır." />
             </div>
           </div>
         </section>
@@ -266,6 +268,8 @@ export default function SatisMasrafi() {
         <p className="ka-note" style={{ margin: '0 0 24px' }}>
           📌 Yeni yılda neler değişiyor? <a href="/blog/2027-tapu-masraflari" style={{ color: '#e5484d' }}>2027'de tapu masrafları nasıl değişecek →</a>
         </p>
+
+        <FeaturedProjects kaynak="satis-masrafi" sub="Alım düşünüyorsanız satıştaki projelerden ikisi; detaylar proje sayfalarında." />
 
         <section className="ka-card ka-faq">
           <h2 className="ka-h2">Sık sorulan sorular</h2>

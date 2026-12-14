@@ -5,6 +5,7 @@ import Head from 'next/head';
 import { PERSON_JSONLD, WEBSITE_JSONLD } from '../lib/jsonld';
 import { waLink } from '../lib/whatsapp';
 import projects, { listings } from '../data/projects';
+import { kart } from '../components/Promo';
 import { KIRA_ORANI } from '../data/kira';
 
 const hiddenSlugs = listings.map((l) => l.legacySanitySlug).filter(Boolean);
@@ -116,6 +117,7 @@ export default function Home({ posts, igPosts, properties }) {
         .hero-credit:hover { color: #fff; }
         /* Hero */
         @keyframes fadeUp { 0% { opacity: 0; transform: translateY(10px); } 100% { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { .hero-container { background-image: url(/projects/ac-infinity/dis-cephe-aksam-k.jpg) !important; } }
         .hero-container { position: relative; min-height: 78vh; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; background-size: cover; background-position: center; }
         .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0.8) 100%); z-index: 2; }
         .hero-content { position: relative; z-index: 3; padding: 80px 20px; text-align: center; max-width: 900px; animation: fadeUp 0.35s ease-out both; }
@@ -286,7 +288,7 @@ export default function Home({ posts, igPosts, properties }) {
               <a key={c.key} href={c.href} className="window-card">
                 <div className="window-media" style={{ height: '220px' }}>
                   {c.badge && <span className="project-badge">KW BORSA PROJESİ</span>}
-                  <img src={c.img} alt={c.title} loading="lazy" />
+                  <img src={kart(c.img)} alt={c.title} loading="lazy" />
                 </div>
                 <div className="window-info">
                   <h4 className="window-card-title">{c.title}</h4>

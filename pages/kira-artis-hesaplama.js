@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { waLink } from '../lib/whatsapp';
+import { FeaturedProjects, NextStep } from '../components/Promo';
 import { KIRA_ORANI } from '../data/kira';
 
 const SITE_URL = 'https://www.monurkilic.com';
@@ -208,6 +209,7 @@ export default function KiraArtis() {
                 <a className="ka-wa" href={waLink('kira-artis', mesaj)} target="_blank" rel="noopener">WHATSAPP'TAN SOR</a>
                 <button type="button" className="ka-ghost" onClick={paylas}>HESABI PAYLAŞ</button>
               </div>
+              <NextStep kaynak="kira-artis" href="/projects/ac-infinity" img={'/projects/ac-infinity/dis-cephe-aksam.jpg'} label="Kira yerine" title="Ev sahibi olmayı düşünüyor musunuz?" text="AC Infinity, Yapracık: brüt 40 m² 1+1 daireler, Temmuz 2029 anahtar teslim." />
             </div>
           </div>
         </section>
@@ -224,6 +226,8 @@ export default function KiraArtis() {
             </tbody>
           </table>
         </section>
+
+        <FeaturedProjects kaynak="kira-artis" />
 
         <section className="ka-card ka-faq">
           <h2 className="ka-h2">Sık sorulan sorular</h2>
