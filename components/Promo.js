@@ -18,7 +18,7 @@ const CSS = `
 .fp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .fp-card { display: flex; flex-direction: column; background: #111; border: 1px solid rgba(189,30,36,0.3); text-decoration: none; color: #fff; overflow: hidden; transition: border-color .25s, transform .25s; }
 .fp-card:hover { border-color: #bd1e24; transform: translateY(-3px); }
-.fp-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.fp-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .fp-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .fp-body small { color: #e5484d; font-weight: 800; font-size: 0.72rem; letter-spacing: 1px; text-transform: uppercase; }
 .fp-body b { font-size: 1.05rem; line-height: 1.3; }
